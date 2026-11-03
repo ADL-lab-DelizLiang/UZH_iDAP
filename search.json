@@ -1430,7 +1430,7 @@
     "href": "parts/sessions/L12.html#an-overall-statistical-analysis-workflow-when-x-is-discrete-or-categorical-data",
     "title": "12. Outliers and Transformations",
     "section": "An Overall Statistical Analysis Workflow when x is discrete or categorical data",
-    "text": "An Overall Statistical Analysis Workflow when x is discrete or categorical data\n\nDefine research question and hypotheses\nDesign the experiment (controls and replicates)\nCollect the data\nVisualize the data and transform if necessary\n\n&lt;! FIX: not clear which type before and which type after!!!! &gt;\n\nDetermine descriptive statistics and error metrics\nAssess normality\nIf normal, test variance. If non-normal, test for outliers (if any are removed, re-assess normality and variance, but do NOT detect outliers again)\nAssess inferential statistics (including power and effect size)\nVisualize data with inferential statistics\nFormulate conclusions\nReport methods, results, and conclusions\n\nIn later sessions, we will create parallel workflows for data with continuous input variables (correlation, regression).\n\n\n\n\n\n\n\nTipKey takeaways\n\n\n\n\nIdentify outliers with IQR fences, Grubbs, or the MAD rule (robust to multiple outliers / masking).\nRemove outliers only with documented justification; re-check assumptions afterward and do not re-detect.\nCommon transforms: background subtraction, min–max scaling, and z-score (required before PCA).\nIn Python: pg.madmedianrule(...), mark with np.nan, then StandardScaler (z-score) or min–max scaling.",
+    "text": "An Overall Statistical Analysis Workflow when x is discrete or categorical data\n\nDefine research question and hypotheses\nDesign the experiment (controls and replicates)\nCollect the data\nVisualize the data and transform if necessary\nDetermine descriptive statistics and error metrics\nAssess normality\nIf normal, test variance. If non-normal, test for outliers (if any are removed, re-assess normality and variance, but do NOT detect outliers again)\nAssess inferential statistics (including power and effect size)\nVisualize data with inferential statistics\nFormulate conclusions\nReport methods, results, and conclusions\n\nIn later sessions, we will create parallel workflows for data with continuous input variables (correlation, regression).\n\n\n\n\n\n\n\nTipKey takeaways\n\n\n\n\nIdentify outliers with IQR fences, Grubbs, or the MAD rule (robust to multiple outliers / masking).\nRemove outliers only with documented justification; re-check assumptions afterward and do not re-detect.\nCommon transforms: background subtraction, min–max scaling, and z-score (required before PCA).\nIn Python: pg.madmedianrule(...), mark with np.nan, then StandardScaler (z-score) or min–max scaling.",
     "crumbs": [
       "Inferential Statistics",
       "<span class='chapter-number'>14</span>  <span class='chapter-title'>12. Outliers  and Transformations</span>"
@@ -1610,6 +1610,16 @@
     "crumbs": [
       "Inferential Statistics",
       "<span class='chapter-number'>16</span>  <span class='chapter-title'>14. Bayesian Statistics: An Alternative to Hypothesis Testing</span>"
+    ]
+  },
+  {
+    "objectID": "parts/sessions/L15-18.html",
+    "href": "parts/sessions/L15-18.html",
+    "title": "15. Reproducible coding workshop",
+    "section": "",
+    "text": "For the reproducible coding workshop, please find the materials on this githib site.",
+    "crumbs": [
+      "15. Reproducible coding workshop"
     ]
   },
   {

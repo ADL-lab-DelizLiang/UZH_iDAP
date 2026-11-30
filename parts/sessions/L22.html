@@ -468,14 +468,14 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSdW4gdGhpcyBjZWxsIGZp
 <p>A linear model fits a straight line, which is fine for an unbounded continous outcome. But probability has to stay between 0 and 1. Logistic regression instead fits an <strong>S-shaped (sigmoid) curve</strong> that is bounded at 0 and 1:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="../images/statistics/L22/images/logistic_vs_linear.png" class="img-fluid figure-img" style="width:75.0%"></p>
+<p><img src="../images/statistics/L22/images/logistic_v_linear.png" class="img-fluid figure-img" style="width:75.0%"></p>
 <figcaption>A straight line predicts impossible probabilities below 0 and above 1. The logistic S-curve stays within the range 0 to 1.</figcaption>
 </figure>
 </div>
 <p>Each of the three output types in the table above has a characteristic shape:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="../images/statistics/L22/images/logistic_types.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<p><img src="../images/statistics/L22/images/logistic_types_python.png" class="img-fluid figure-img" style="width:100.0%"></p>
 <figcaption>Binary fits one S-curve (the probability of the positive class). Nominal fits one curve per unordered class, and the curves sum to 1 at every value of x. Ordinal respects the order of the levels, modeling the probability of reaching each successive level.</figcaption>
 </figure>
 </div>
@@ -523,7 +523,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSdW4gdGhpcyBjZWxsIGZp
 <p>Probability is squeezed into the range 0 to 1, and odds into 0 to infinity, but the <strong>log-odds run from minus infinity to plus infinity</strong>. That is what lets us fit a <em>straight line</em> to them. Logistic regression is linear on the log-odds scale, and the S-curve is simply that line mapped back onto a probability.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="../images/statistics/L22/logit_transformation.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<p><img src="../images/statistics/L22/images/logit_transformation.png" class="img-fluid figure-img" style="width:100.0%"></p>
 <figcaption>On the probability scale the relationship is an S-curve bounded by 0 and 1. On the log-odds scale the same relationship is a straight line, which is what the model actually fits.</figcaption>
 </figure>
 </div>

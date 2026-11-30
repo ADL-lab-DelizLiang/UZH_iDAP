@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-11-16">
+<meta name="dcterms.date" content="2026-11-30">
 
 <title>22. Analysis of Categorical and Discrete Outcomes – Introduction to Data Analytics and Python</title>
 <style>
@@ -78,6 +78,35 @@ ul.task-list li input[type="checkbox"] {
 <script type="module" src="../../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
 <link href="../../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -325,8 +354,32 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#where-we-are-in-the-decision-tree" id="toc-where-we-are-in-the-decision-tree" class="nav-link active" data-scroll-target="#where-we-are-in-the-decision-tree">Where We Are in the Decision Tree</a></li>
+  <li><a href="#logistic-regression" id="toc-logistic-regression" class="nav-link" data-scroll-target="#logistic-regression">Logistic Regression</a>
+  <ul class="collapse">
+  <li><a href="#what-does-a-logistic-model-look-like" id="toc-what-does-a-logistic-model-look-like" class="nav-link" data-scroll-target="#what-does-a-logistic-model-look-like">What does a logistic model look like?</a></li>
+  </ul></li>
+  <li><a href="#interpreting-logistic-regression" id="toc-interpreting-logistic-regression" class="nav-link" data-scroll-target="#interpreting-logistic-regression">Interpreting Logistic Regression</a>
+  <ul class="collapse">
+  <li><a href="#the-confusion-matrix" id="toc-the-confusion-matrix" class="nav-link" data-scroll-target="#the-confusion-matrix">The confusion matrix</a></li>
+  <li><a href="#visualizing-the-roc-curve" id="toc-visualizing-the-roc-curve" class="nav-link" data-scroll-target="#visualizing-the-roc-curve">Visualizing the ROC curve</a></li>
+  </ul></li>
+  <li><a href="#chi-squared-test" id="toc-chi-squared-test" class="nav-link" data-scroll-target="#chi-squared-test">Chi-Squared Test</a></li>
+  <li><a href="#log-linear-models" id="toc-log-linear-models" class="nav-link" data-scroll-target="#log-linear-models">Log-Linear Models</a></li>
+  <li><a href="#summary-when-to-use-each-method" id="toc-summary-when-to-use-each-method" class="nav-link" data-scroll-target="#summary-when-to-use-each-method">Summary: When to Use Each Method</a></li>
+  <li><a href="#categorical-outcomes-in-python" id="toc-categorical-outcomes-in-python" class="nav-link" data-scroll-target="#categorical-outcomes-in-python">Categorical Outcomes in Python</a>
+  <ul class="collapse">
+  <li><a href="#logistic-regression-1" id="toc-logistic-regression-1" class="nav-link" data-scroll-target="#logistic-regression-1">Logistic regression</a></li>
+  <li><a href="#chi-squared-test-1" id="toc-chi-squared-test-1" class="nav-link" data-scroll-target="#chi-squared-test-1">Chi-squared test</a></li>
+  </ul></li>
+  <li><a href="#in-person" id="toc-in-person" class="nav-link" data-scroll-target="#in-person">In Person</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -344,7 +397,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 16, 2026</p>
+      <p class="date">November 30, 2026</p>
     </div>
   </div>
   
@@ -357,24 +410,302 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>This session covers analysis of <strong>categorical and discrete outcomes</strong>: logistic regression, the chi-squared test, and log-linear models.</p>
+<p>General imports</p>
+<div>
+<div id="pyodide-1" class="exercise-cell">
+
+</div>
+<script type="pyodide-1-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSdW4gdGhpcyBjZWxsIGZpcnN0IOKAlCBsb2FkcyB0aGUgbGlicmFyaWVzIHVzZWQgaW4gdGhpcyBzZXNzaW9uXG5pbXBvcnQgbWljcm9waXBcbmF3YWl0IG1pY3JvcGlwLmluc3RhbGwoW1wibnVtcHlcIiwgXCJzY2lweVwiLCBcInBhbmRhc1wiLCBcIm1hdHBsb3RsaWJcIiwgXCJzdGF0c21vZGVsc1wiLCBcInNjaWtpdC1sZWFyblwiLCBcInBhbmRhc19mbGF2b3JcIiwgXCJ0YWJ1bGF0ZVwiXSlcbmF3YWl0IG1pY3JvcGlwLmluc3RhbGwoXCJwaW5nb3Vpbj09MC41LjVcIiwgZGVwcz1GYWxzZSlcbmltcG9ydCBudW1weSBhcyBucFxuaW1wb3J0IHBhbmRhcyBhcyBwZFxuaW1wb3J0IHBpbmdvdWluIGFzIHBnXG5mcm9tIHNrbGVhcm4ubGluZWFyX21vZGVsIGltcG9ydCBMb2dpc3RpY1JlZ3Jlc3Npb25cbmZyb20gc2tsZWFybi5tZXRyaWNzIGltcG9ydCByb2NfYXVjX3Njb3JlXG5wcmludChcIkNvbXBsZXRlXCIpIn0=
+</script>
+</div>
 <hr>
-<div class="callout callout-style-default callout-note callout-titled">
+<section id="where-we-are-in-the-decision-tree" class="level2">
+<h2 class="anchored" data-anchor-id="where-we-are-in-the-decision-tree">Where We Are in the Decision Tree</h2>
+<p>All sessions so far have dealt with <strong>continuous outcome variables</strong>. This session covers the part of the decision tree that handles <strong>categorical or discrete outcome variables</strong>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/Decision_tree_parametric.png" class="img-fluid figure-img"></p>
+<figcaption>Decision tree</figcaption>
+</figure>
+</div>
+<p><strong>Exam note:</strong> for this session, you need to understand <em>when</em> to use each of the methods that we discuss.</p>
+<hr>
+</section>
+<section id="logistic-regression" class="level2">
+<h2 class="anchored" data-anchor-id="logistic-regression">Logistic Regression</h2>
+<p><strong>Logistic regression</strong> models the <em>probability</em> of a categorical outcome as a function of one or more continuous input variables. It is the analogue of linear regression when the outcome is categorical.</p>
+<p><strong>Types of logistic regression:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Output type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Binary</strong> (2 categories)</td>
+<td>Alive vs.&nbsp;dead; reaction succeeded vs.&nbsp;failed</td>
+</tr>
+<tr class="even">
+<td><strong>Nominal</strong> (&gt;2 unordered categories)</td>
+<td>Zurich vs.&nbsp;Zug vs.&nbsp;Bern</td>
+</tr>
+<tr class="odd">
+<td><strong>Ordinal</strong> (&gt;2 ordered categories)</td>
+<td>Low, medium, high yield</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example:</strong> predicting a diabetes diagnosis (yes/no) based on age, BMI, and family history.</p>
+<section id="what-does-a-logistic-model-look-like" class="level3">
+<h3 class="anchored" data-anchor-id="what-does-a-logistic-model-look-like">What does a logistic model look like?</h3>
+<p>A linear model fits a straight line, which is fine for an unbounded continous outcome. But probability has to stay between 0 and 1. Logistic regression instead fits an <strong>S-shaped (sigmoid) curve</strong> that is bounded at 0 and 1:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/statistics/L22/images/logistic_vs_linear.png" class="img-fluid figure-img" style="width:75.0%"></p>
+<figcaption>A straight line predicts impossible probabilities below 0 and above 1. The logistic S-curve stays within the range 0 to 1.</figcaption>
+</figure>
+</div>
+<p>Each of the three output types in the table above has a characteristic shape:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/statistics/L22/images/logistic_types.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Binary fits one S-curve (the probability of the positive class). Nominal fits one curve per unordered class, and the curves sum to 1 at every value of x. Ordinal respects the order of the levels, modeling the probability of reaching each successive level.</figcaption>
+</figure>
+</div>
+<p>We will work with the <strong>binary</strong> case in this session. Nominal and ordinal use the same idea but with more curves.</p>
+<p><strong>Assumptions:</strong></p>
+<ul>
+<li>Independent observations</li>
+<li>Linear relationship between the predictors and the <strong>log-odds</strong> of the outcome (not the outcome itself)</li>
+</ul>
+<p><em>What are the log-odds?</em></p>
+<p>The <strong>odds</strong> of an event are the probability that it happens divided by the probability that it does not:</p>
+<p><span class="math display">\[\text{odds} = \frac{P}{1 - P}\]</span></p>
+<p>The <strong>log-odds</strong> (also called the <em>logit</em>) are just the natural log of the odds. A few example values:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Probability <span class="math inline">\(P\)</span></th>
+<th>Odds <span class="math inline">\(P/(1-P)\)</span></th>
+<th>Log-odds <span class="math inline">\(\ln[P/(1-P)]\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.5</td>
+<td>1.0</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<td>0.8</td>
+<td>4.0</td>
+<td>+1.39</td>
+</tr>
+<tr class="odd">
+<td>0.2</td>
+<td>0.25</td>
+<td><span class="math inline">\(-1.39\)</span></td>
+</tr>
+<tr class="even">
+<td>0.95</td>
+<td>19.0</td>
+<td>+2.94</td>
+</tr>
+</tbody>
+</table>
+<p>Probability is squeezed into the range 0 to 1, and odds into 0 to infinity, but the <strong>log-odds run from minus infinity to plus infinity</strong>. That is what lets us fit a <em>straight line</em> to them. Logistic regression is linear on the log-odds scale, and the S-curve is simply that line mapped back onto a probability.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/statistics/L22/logit_transformation.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>On the probability scale the relationship is an S-curve bounded by 0 and 1. On the log-odds scale the same relationship is a straight line, which is what the model actually fits.</figcaption>
+</figure>
+</div>
+<hr>
+</section>
+</section>
+<section id="interpreting-logistic-regression" class="level2">
+<h2 class="anchored" data-anchor-id="interpreting-logistic-regression">Interpreting Logistic Regression</h2>
+<p>Logistic regression works with <strong>odds</strong> and <strong>log-odds</strong>:</p>
+<p><span class="math display">\[\text{Odds} = \frac{P(\text{event})}{1 - P(\text{event})}\]</span></p>
+<p><span class="math display">\[\text{Log-odds} = \ln\left(\frac{P}{1-P}\right) = \beta_0 + \beta_1 x_1 + \cdots\]</span></p>
+<p>The model coefficients (<span class="math inline">\(\beta\)</span>) describe changes in log-odds:</p>
+<ul>
+<li><span class="math inline">\(\beta\)</span> = 0: odds ratio = 1, indicates no effect of the predictor</li>
+<li><span class="math inline">\(\beta\)</span> &gt; 0: odds ratio &gt; 1, indicates predictor increases the odds of the outcome</li>
+<li><span class="math inline">\(\beta\)</span> &lt; 0: odds ratio &lt; 1, indicates predictor decreases the odds of the outcome</li>
+</ul>
+<p><strong>Evaluation metrics:</strong></p>
+<ul>
+<li><strong>Confusion matrix:</strong> tabulates true positives, false positives, true negatives, false negatives</li>
+<li><strong>AUC-ROC</strong> (area under the receiver operating characteristic curve): 0.5 = random prediction; 1.0 = perfect prediction</li>
+</ul>
+<p>The ROC curve plots the true positive rate against the false positive rate at every possible decision threshold. A model that performs no better than random chance produces a diagonal line (AUC = 0.5). A perfect model has AUC = 1.0. In practice, AUC values above 0.7 are generally considered acceptable, above 0.8 good, and above 0.9 excellent, but the appropriate threshold depends on the consequences of false positives vs.&nbsp;false negatives in your specific application.</p>
+<section id="the-confusion-matrix" class="level3">
+<h3 class="anchored" data-anchor-id="the-confusion-matrix">The confusion matrix</h3>
+<p>The rates in the ROC curve are built from four prediction counts, collected in a <strong>confusion matrix</strong>. Every prediction falls into one of four boxes, depending on whether it was correct and what the true class was:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/statistics/L22/images/confusion_matrix.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>Every prediction falls into one of four cells. The two blue cells are correct predictions. The two orange cells are the two kinds of error.</figcaption>
+</figure>
+</div>
+<p>The two rates that the ROC curve uses come straight from this table:</p>
+<ul>
+<li><strong>True positive rate</strong> (sensitivity): <span class="math inline">\(\text{TPR} = \dfrac{TP}{TP + FN}\)</span>. Of all the real positives, how many did we catch?</li>
+<li><strong>False positive rate:</strong> <span class="math inline">\(\text{FPR} = \dfrac{FP}{FP + TN}\)</span>. Of all the real negatives, how many did we wrongly flag?</li>
+</ul>
+<p>Which error matters more depends on the application, because a missed positive (FN) and a false alarm (FP) can have very different costs.</p>
+</section>
+<section id="visualizing-the-roc-curve" class="level3">
+<h3 class="anchored" data-anchor-id="visualizing-the-roc-curve">Visualizing the ROC curve</h3>
+<p>The model outputs a probability, so we pick a <strong>threshold</strong> to turn it into a yes or no decision. Each threshold gives one (FPR, TPR) point, and sweeping the threshold from strict to lenient traces out the ROC curve. The area under that curve (<strong>AUC</strong>) is the single-number summary:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/statistics/L22/images/roc_curve.png" class="img-fluid figure-img" style="width:65.0%"></p>
+<figcaption>A random model sits on the diagonal (AUC = 0.5). A perfect model reaches the top-left corner (AUC = 1.0). The more the curve bows toward the top-left, the better the model.</figcaption>
+</figure>
+</div>
+<hr>
+</section>
+</section>
+<section id="chi-squared-test" class="level2">
+<h2 class="anchored" data-anchor-id="chi-squared-test">Chi-Squared Test</h2>
+<p>The <strong>chi-squared (<span class="math inline">\(\chi^2\)</span>) test</strong> evaluates whether there is a statistically significant difference between the <strong>observed</strong> and <strong>expected</strong> frequencies of categorical outcomes, OR tests the independence between two categorical variables.</p>
+<p><strong>Assumptions:</strong></p>
+<ul>
+<li>Independent observations</li>
+<li>Expected frequency in each cell &gt; 5 (for small tables, Fisher’s exact test is an alternative)</li>
+<li>Random sampling</li>
+</ul>
+<p><strong>Effect size:</strong> Cramer’s V</p>
+<p><strong>Chemistry example:</strong> testing whether the distribution of reaction products matches a theoretically predicted stoichiometric ratio.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/statistics/L21/images/slide12_img1.png" class="img-fluid figure-img"></p>
+<figcaption>Chi-squared analysis of binary plant growth outcome as a function of light exposure.</figcaption>
+</figure>
+</div>
+<hr>
+</section>
+<section id="log-linear-models" class="level2">
+<h2 class="anchored" data-anchor-id="log-linear-models">Log-Linear Models</h2>
+<p><strong>Log-linear models</strong> extend the chi-squared test to situations with <strong>three or more categorical variables</strong>, allowing the analysis of higher-order interactions between variables.</p>
+<p><strong>Example:</strong> analyzing the interaction between catalyst type (Pt, Ni, Pd), reactant class (alkene, alkyne, aromatic), and conversion level (high, medium, low).</p>
+<p><strong>Assumptions:</strong></p>
+<ul>
+<li>Independent observations</li>
+<li>Random sampling</li>
+<li>Large datasets with adequate cell frequencies (&gt;5)</li>
+</ul>
+<p><strong>Evaluation:</strong> F-test, AIC, BIC (same as regression model comparison)</p>
+<p>If you have two categorical variables and want to know whether they are independent, use chi-squared. If you have three or more categorical variables and want to model their interactions, log-linear is appropriate. The distinction parallels the t-test vs.&nbsp;ANOVA progression: as the number of groups increases, a more general framework is needed to control error rates and model interactions.</p>
+<hr>
+</section>
+<section id="summary-when-to-use-each-method" class="level2">
+<h2 class="anchored" data-anchor-id="summary-when-to-use-each-method">Summary: When to Use Each Method</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>Output</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Continuous</td>
+<td>Continuous (linear)</td>
+<td>Linear regression</td>
+</tr>
+<tr class="even">
+<td>Continuous</td>
+<td>Continuous (nonlinear)</td>
+<td>Nonlinear regression</td>
+</tr>
+<tr class="odd">
+<td>Continuous</td>
+<td>Binary/categorical</td>
+<td><strong>Logistic regression</strong></td>
+</tr>
+<tr class="even">
+<td>Categorical</td>
+<td>Categorical (2 variables)</td>
+<td><strong>Chi-squared</strong></td>
+</tr>
+<tr class="odd">
+<td>Categorical</td>
+<td>Categorical (3+ variables)</td>
+<td><strong>Log-linear</strong></td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="categorical-outcomes-in-python" class="level2">
+<h2 class="anchored" data-anchor-id="categorical-outcomes-in-python">Categorical Outcomes in Python</h2>
+<p>Two practical tools: <strong>logistic regression</strong> (continuous predictors -&gt; a categorical outcome) and the <strong>chi-squared test</strong> (two categorical variables).</p>
+<section id="logistic-regression-1" class="level3">
+<h3 class="anchored" data-anchor-id="logistic-regression-1">Logistic regression</h3>
+<div>
+<div id="pyodide-2" class="exercise-cell">
+
+</div>
+<script type="pyodide-2-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyByZWFjdGlvbiBzdWNjZXNzICgxKSBvciBmYWlsdXJlICgwKSB2cy4gdGVtcGVyYXR1cmUgKMKwQylcbnRlbXAgICAgPSBucC5hcnJheShbMjAsIDIyLCAyNSwgMjcsIDMwLCAzMiwgMzUsIDM3LCA0MCwgNDIsIDQ1LCA0NywgNTAsIDUyLCA1NSwgNTddKS5yZXNoYXBlKC0xLCAxKVxuc3VjY2VzcyA9IG5wLmFycmF5KFswLCAgMCwgIDAsICAxLCAgMCwgIDEsICAwLCAgMSwgIDEsICAxLCAgMSwgIDEsICAxLCAgMSwgIDEsICAxXSlcblxubW9kZWwgPSBMb2dpc3RpY1JlZ3Jlc3Npb24oKS5maXQodGVtcCwgc3VjY2VzcylcbnByb2IgID0gbW9kZWwucHJlZGljdF9wcm9iYSh0ZW1wKVs6LCAxXSAgICAgICMgcHJvYmFiaWxpdHkgb2Ygc3VjY2Vzc1xuXG5wcmludChmXCJDb2VmZmljaWVudCAobG9nLW9kZHMgcGVyIMKwQyk6IHttb2RlbC5jb2VmX1swLCAwXTouM2Z9XCIpXG5wcmludChmXCJBVUMtUk9DOiB7cm9jX2F1Y19zY29yZShzdWNjZXNzLCBwcm9iKTouM2Z9XCIpIn0=
+</script>
+</div>
+<p>A positive coefficient means higher temperature raises the <strong>odds</strong> of success; an AUC near 1 means the model separates the two classes well (0.5 would be random).</p>
+</section>
+<section id="chi-squared-test-1" class="level3">
+<h3 class="anchored" data-anchor-id="chi-squared-test-1">Chi-squared test</h3>
+<div>
+<div id="pyodide-3" class="exercise-cell">
+
+</div>
+<script type="pyodide-3-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyByYXcgb2JzZXJ2YXRpb25zOiBjYXRhbHlzdCAoQS9CKSB2cy4gb3V0Y29tZSAoc3VjY2Vzcy9mYWlsKVxub2JzID0gcGQuRGF0YUZyYW1lKHtcbiAgICBcImNhdGFseXN0XCI6IFtcIkFcIl0gKiAyMCArIFtcIkJcIl0gKiAyMCxcbiAgICBcIm91dGNvbWVcIjogIChbXCJzdWNjZXNzXCJdICogNiArIFtcImZhaWxcIl0gKiAxNCkgKyAoW1wic3VjY2Vzc1wiXSAqIDE1ICsgW1wiZmFpbFwiXSAqIDUpLFxufSlcblxuZXhwZWN0ZWQsIG9ic2VydmVkLCBzdGF0cyA9IHBnLmNoaTJfaW5kZXBlbmRlbmNlKGRhdGE9b2JzLCB4PVwiY2F0YWx5c3RcIiwgeT1cIm91dGNvbWVcIilcbnByaW50KHN0YXRzW1tcInRlc3RcIiwgXCJjaGkyXCIsIFwiZG9mXCIsIFwicHZhbFwiLCBcImNyYW1lclwiXV0ucm91bmQoNCkuaGVhZCgxKSkifQ==
+</script>
+</div>
+<p>A small p-value means the two categorical variables are <strong>not</strong> independent (here, catalyst identity affects the outcome); <strong>Cramer’s V</strong> is the effect size.</p>
+<hr>
+<div class="callout callout-style-default callout-tip callout-titled" title="Key takeaways">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note
+<span class="screen-reader-only">Tip</span>Key takeaways
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>This session will be released later in the semester.</p>
+<ul>
+<li>Categorical outcome from continuous inputs: logistic regression (works on log-odds; evaluate with AUC-ROC, confusion matrix).</li>
+<li>Two categorical variables: chi-squared (expected counts &gt; 5; Fisher’s exact if small); effect size = Cramer’s V.</li>
+<li>Three or more categorical variables: log-linear models.</li>
+<li>In Python: <code>sklearn.LogisticRegression</code> (+ <code>roc_auc_score</code>) and <code>pg.chi2_independence(...)</code>.</li>
+</ul>
 </div>
 </div>
+<hr>
+</section>
+</section>
+<section id="in-person" class="level2">
+<h2 class="anchored" data-anchor-id="in-person">In Person</h2>
+<p>TBD</p>
 
 
+<script type="pyodide-data">
+eyJvcHRpb25zIjp7ImVudiI6eyJQTE9UTFlfUkVOREVSRVIiOiJwbG90bHlfbWltZXR5cGUifSwiaW5kZXhVUkwiOiJodHRwczovL2Nkbi5qc2RlbGl2ci5uZXQvcHlvZGlkZS92MC4yOC4xL2Z1bGwvIn0sInBhY2thZ2VzIjp7InBrZ3MiOlsicHlvZGlkZV9odHRwIiwibWljcm9waXAiLCJpcHl0aG9uIiwibnVtcHkiLCJwYW5kYXMiLCJtYXRwbG90bGliIiwic2VhYm9ybiIsInNjaXB5Iiwic2Npa2l0LWxlYXJuIiwic3RhdHNtb2RlbHMiLCJtaWNyb3BpcCJdfX0=
+</script>
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W119
+eyJjb250ZW50cyI6W3siY2VsbE5hbWUiOiJweW9kaWRlLTMiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF9weW9kaWRlX2VkaXRvcl8zID0ge1xuICBjb25zdCB7IFB5b2RpZGVFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuXG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwicHlvZGlkZS0zLWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHB5b2RpZGUtMy1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBQeW9kaWRlRXhlcmNpc2VFZGl0b3IoXG4gICAgcHlvZGlkZU9qcy5weW9kaWRlUHJvbWlzZSxcbiAgICBibG9jay5jb2RlLFxuICAgIG9wdGlvbnNcbiAgKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl9weW9kaWRlX3ZhbHVlXzMgPSBweW9kaWRlT2pzLnByb2Nlc3MoX3B5b2RpZGVfZWRpdG9yXzMsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJweW9kaWRlLTIiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF9weW9kaWRlX2VkaXRvcl8yID0ge1xuICBjb25zdCB7IFB5b2RpZGVFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuXG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwicHlvZGlkZS0yLWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHB5b2RpZGUtMi1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBQeW9kaWRlRXhlcmNpc2VFZGl0b3IoXG4gICAgcHlvZGlkZU9qcy5weW9kaWRlUHJvbWlzZSxcbiAgICBibG9jay5jb2RlLFxuICAgIG9wdGlvbnNcbiAgKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl9weW9kaWRlX3ZhbHVlXzIgPSBweW9kaWRlT2pzLnByb2Nlc3MoX3B5b2RpZGVfZWRpdG9yXzIsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJweW9kaWRlLTEiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF9weW9kaWRlX2VkaXRvcl8xID0ge1xuICBjb25zdCB7IFB5b2RpZGVFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuXG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwicHlvZGlkZS0xLWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHB5b2RpZGUtMS1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBQeW9kaWRlRXhlcmNpc2VFZGl0b3IoXG4gICAgcHlvZGlkZU9qcy5weW9kaWRlUHJvbWlzZSxcbiAgICBibG9jay5jb2RlLFxuICAgIG9wdGlvbnNcbiAgKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl9weW9kaWRlX3ZhbHVlXzEgPSBweW9kaWRlT2pzLnByb2Nlc3MoX3B5b2RpZGVfZWRpdG9yXzEsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJweW9kaWRlLXByZWx1ZGUiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJweW9kaWRlT2pzID0ge1xuICBjb25zdCB7XG4gICAgUHlvZGlkZUV2YWx1YXRvcixcbiAgICBQeW9kaWRlRW52aXJvbm1lbnRNYW5hZ2VyLFxuICAgIHNldHVwUHl0aG9uLFxuICAgIHN0YXJ0UHlvZGlkZVdvcmtlcixcbiAgICBiNjREZWNvZGUsXG4gICAgY29sbGFwc2VQYXRoLFxuICB9ID0gd2luZG93Ll9leGVyY2lzZV9vanNfcnVudGltZTtcblxuICBjb25zdCBzdGF0dXNDb250YWluZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChcImV4ZXJjaXNlLWxvYWRpbmctc3RhdHVzXCIpO1xuICBjb25zdCBpbmRpY2F0b3JDb250YWluZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChcImV4ZXJjaXNlLWxvYWRpbmctaW5kaWNhdG9yXCIpO1xuICBpbmRpY2F0b3JDb250YWluZXIuY2xhc3NMaXN0LnJlbW92ZShcImQtbm9uZVwiKTtcblxuICBsZXQgc3RhdHVzVGV4dCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoXCJkaXZcIilcbiAgc3RhdHVzVGV4dC5jbGFzc0xpc3QgPSBcImV4ZXJjaXNlLWxvYWRpbmctZGV0YWlsc1wiO1xuICBzdGF0dXNUZXh0ID0gc3RhdHVzQ29udGFpbmVyLmFwcGVuZENoaWxkKHN0YXR1c1RleHQpO1xuICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYEluaXRpYWxpc2VgO1xuXG4gIC8vIEhvaXN0IGluZGljYXRvciBvdXQgZnJvbSBmaW5hbCBzbGlkZSB3aGVuIHJ1bm5pbmcgdW5kZXIgcmV2ZWFsXG4gIGNvbnN0IHJldmVhbFN0YXR1cyA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoXCIucmV2ZWFsIC5leGVyY2lzZS1sb2FkaW5nLWluZGljYXRvclwiKTtcbiAgaWYgKHJldmVhbFN0YXR1cykge1xuICAgIHJldmVhbFN0YXR1cy5yZW1vdmUoKTtcbiAgICBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKFwiLnJldmVhbCA+IC5zbGlkZXNcIikuYXBwZW5kQ2hpbGQocmV2ZWFsU3RhdHVzKTtcbiAgfVxuXG4gIC8vIE1ha2UgYW55IHJldmVhbCBzbGlkZXMgd2l0aCBsaXZlIGNlbGxzIHNjcm9sbGFibGVcbiAgZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbChcIi5yZXZlYWwgLmV4ZXJjaXNlLWNlbGxcIikuZm9yRWFjaCgoZWwpID0+IHtcbiAgICBlbC5jbG9zZXN0KCdzZWN0aW9uLnNsaWRlJykuY2xhc3NMaXN0LmFkZChcInNjcm9sbGFibGVcIik7XG4gIH0pXG5cbiAgLy8gUHlvZGlkZSBzdXBwbGVtZW50YWwgZGF0YSBhbmQgb3B0aW9uc1xuICBjb25zdCBkYXRhQ29udGVudCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYHNjcmlwdFt0eXBlPVxcXCJweW9kaWRlLWRhdGFcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBkYXRhID0gSlNPTi5wYXJzZShiNjREZWNvZGUoZGF0YUNvbnRlbnQpKTtcblxuICAvLyBHcmFiIGxpc3Qgb2YgcmVzb3VyY2VzIHRvIGJlIGRvd25sb2FkZWRcbiAgY29uc3QgZmlsZXNDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcInZmcy1maWxlXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgZmlsZXMgPSBKU09OLnBhcnNlKGI2NERlY29kZShmaWxlc0NvbnRlbnQpKTtcblxuICBsZXQgcHlvZGlkZVByb21pc2UgPSAoYXN5bmMgKCkgPT4ge1xuICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgRG93bmxvYWRpbmcgUHlvZGlkZWA7XG4gICAgY29uc3QgcHlvZGlkZSA9IGF3YWl0IHN0YXJ0UHlvZGlkZVdvcmtlcihkYXRhLm9wdGlvbnMpO1xuXG4gICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBEb3dubG9hZGluZyBwYWNrYWdlOiBtaWNyb3BpcGA7XG4gICAgYXdhaXQgcHlvZGlkZS5sb2FkUGFja2FnZShcIm1pY3JvcGlwXCIpO1xuICAgIGNvbnN0IG1pY3JvcGlwID0gYXdhaXQgcHlvZGlkZS5weWltcG9ydChcIm1pY3JvcGlwXCIpO1xuICAgIGF3YWl0IGRhdGEucGFja2FnZXMucGtncy5tYXAoKHBrZykgPT4gKCkgPT4ge1xuICAgICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBEb3dubG9hZGluZyBwYWNrYWdlOiAke3BrZ31gO1xuICAgICAgcmV0dXJuIG1pY3JvcGlwLmluc3RhbGwocGtnKTtcbiAgICB9KS5yZWR1Y2UoKGN1ciwgbmV4dCkgPT4gY3VyLnRoZW4obmV4dCksIFByb21pc2UucmVzb2x2ZSgpKTtcbiAgICBhd2FpdCBtaWNyb3BpcC5kZXN0cm95KCk7XG5cbiAgICAvLyBEb3dubG9hZCBhbmQgaW5zdGFsbCByZXNvdXJjZXNcbiAgICBhd2FpdCBmaWxlcy5tYXAoKGZpbGUpID0+IGFzeW5jICgpID0+IHtcbiAgICAgIGNvbnN0IG5hbWUgPSBmaWxlLnN1YnN0cmluZyhmaWxlLmxhc3RJbmRleE9mKCcvJykgKyAxKTtcbiAgICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgRG93bmxvYWRpbmcgcmVzb3VyY2U6ICR7bmFtZX1gO1xuICAgICAgY29uc3QgcmVzcG9uc2UgPSBhd2FpdCBmZXRjaChmaWxlKTtcbiAgICAgIGlmICghcmVzcG9uc2Uub2spIHtcbiAgICAgICAgdGhyb3cgbmV3IEVycm9yKGBDYW4ndCBkb3dubG9hZCBcXGAke2ZpbGV9XFxgLiBFcnJvciAke3Jlc3BvbnNlLnN0YXR1c306IFwiJHtyZXNwb25zZS5zdGF0dXNUZXh0fVwiLmApO1xuICAgICAgfVxuICAgICAgY29uc3QgZGF0YSA9IGF3YWl0IHJlc3BvbnNlLmFycmF5QnVmZmVyKCk7XG5cbiAgICAgIC8vIFN0b3JlIFVSTHMgaW4gdGhlIGN3ZCB3aXRob3V0IGFueSBzdWJkaXJlY3Rvcnkgc3RydWN0dXJlXG4gICAgICBpZiAoZmlsZS5pbmNsdWRlcyhcIjovL1wiKSkge1xuICAgICAgICBmaWxlID0gbmFtZTtcbiAgICAgIH1cblxuICAgICAgLy8gQ29sbGFwc2UgaGlnaGVyIGRpcmVjdG9yeSBzdHJ1Y3R1cmVcbiAgICAgIGZpbGUgPSBjb2xsYXBzZVBhdGgoZmlsZSk7XG5cbiAgICAgIC8vIENyZWF0ZSBkaXJlY3RvcnkgdHJlZSwgaWdub3JpbmcgXCJkaXJlY3RvcnkgZXhpc3RzXCIgVkZTIGVycm9yc1xuICAgICAgY29uc3QgcGFydHMgPSBmaWxlLnNwbGl0KCcvJykuc2xpY2UoMCwgLTEpO1xuICAgICAgbGV0IHBhdGggPSAnJztcbiAgICAgIHdoaWxlIChwYXJ0cy5sZW5ndGggPiAwKSB7XG4gICAgICAgIHBhdGggKz0gcGFydHMuc2hpZnQoKSArICcvJztcbiAgICAgICAgdHJ5IHtcbiAgICAgICAgICBhd2FpdCBweW9kaWRlLkZTLm1rZGlyKHBhdGgpO1xuICAgICAgICB9IGNhdGNoIChlKSB7XG4gICAgICAgICAgaWYgKGUubmFtZSAhPT0gXCJFcnJub0Vycm9yXCIpIHRocm93IGU7XG4gICAgICAgICAgaWYgKGUuZXJybm8gIT09IDIwKSB7XG4gICAgICAgICAgICBjb25zdCBlcnJvclRleHRQdHIgPSBhd2FpdCBweW9kaWRlLl9tb2R1bGUuX3N0cmVycm9yKGUuZXJybm8pO1xuICAgICAgICAgICAgY29uc3QgZXJyb3JUZXh0ID0gYXdhaXQgcHlvZGlkZS5fbW9kdWxlLlVURjhUb1N0cmluZyhlcnJvclRleHRQdHIpO1xuICAgICAgICAgICAgdGhyb3cgbmV3IEVycm9yKGBGaWxlc3lzdGVtIEVycm9yICR7ZS5lcnJub30gXCIke2Vycm9yVGV4dH1cIi5gKTtcbiAgICAgICAgICB9XG4gICAgICAgIH1cbiAgICAgIH1cblxuICAgICAgLy8gV3JpdGUgdGhpcyBmaWxlIHRvIHRoZSBWRlNcbiAgICAgIHRyeSB7XG4gICAgICAgIHJldHVybiBhd2FpdCBweW9kaWRlLkZTLndyaXRlRmlsZShmaWxlLCBuZXcgVWludDhBcnJheShkYXRhKSk7XG4gICAgICB9IGNhdGNoIChlKSB7XG4gICAgICAgIGlmIChlLm5hbWUgIT09IFwiRXJybm9FcnJvclwiKSB0aHJvdyBlO1xuICAgICAgICBjb25zdCBlcnJvclRleHRQdHIgPSBhd2FpdCBweW9kaWRlLl9tb2R1bGUuX3N0cmVycm9yKGUuZXJybm8pO1xuICAgICAgICBjb25zdCBlcnJvclRleHQgPSBhd2FpdCBweW9kaWRlLl9tb2R1bGUuVVRGOFRvU3RyaW5nKGVycm9yVGV4dFB0cik7XG4gICAgICAgIHRocm93IG5ldyBFcnJvcihgRmlsZXN5c3RlbSBFcnJvciAke2UuZXJybm99IFwiJHtlcnJvclRleHR9XCIuYCk7XG4gICAgICB9XG4gICAgfSkucmVkdWNlKChjdXIsIG5leHQpID0+IGN1ci50aGVuKG5leHQpLCBQcm9taXNlLnJlc29sdmUoKSk7XG5cbiAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYFB5b2RpZGUgZW52aXJvbm1lbnQgc2V0dXBgO1xuICAgIGF3YWl0IHNldHVwUHl0aG9uKHB5b2RpZGUpO1xuXG4gICAgc3RhdHVzVGV4dC5yZW1vdmUoKTtcbiAgICBpZiAoc3RhdHVzQ29udGFpbmVyLmNoaWxkcmVuLmxlbmd0aCA9PSAwKSB7XG4gICAgICBzdGF0dXNDb250YWluZXIucGFyZW50Tm9kZS5yZW1vdmUoKTtcbiAgICB9XG4gICAgcmV0dXJuIHB5b2RpZGU7XG4gIH0pKCkuY2F0Y2goKGVycikgPT4ge1xuICAgIHN0YXR1c1RleHQuc3R5bGUuY29sb3IgPSBcInZhcigtLWV4ZXJjaXNlLWVkaXRvci1obC1lciwgI0FEMDAwMClcIjtcbiAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gZXJyLm1lc3NhZ2U7XG4gICAgLy9pbmRpY2F0b3JDb250YWluZXIucXVlcnlTZWxlY3RvcihcIi5zcGlubmVyLWdyb3dcIikuY2xhc3NMaXN0LmFkZChcImQtbm9uZVwiKTtcbiAgICB0aHJvdyBlcnI7XG4gIH0pO1xuXG4gIC8vIEtlZXAgdHJhY2sgb2YgaW5pdGlhbCBPSlMgYmxvY2sgcmVuZGVyXG4gIGNvbnN0IHJlbmRlcmVkT2pzID0ge307XG5cbiAgY29uc3QgcHJvY2VzcyA9IGFzeW5jIChjb250ZXh0LCBpbnB1dHMpID0+IHtcbiAgICBjb25zdCBweW9kaWRlID0gYXdhaXQgcHlvZGlkZVByb21pc2U7XG4gICAgY29uc3QgZXZhbHVhdG9yID0gbmV3IFB5b2RpZGVFdmFsdWF0b3IocHlvZGlkZSwgY29udGV4dCk7XG4gICAgYXdhaXQgZXZhbHVhdG9yLnByb2Nlc3MoaW5wdXRzKTtcbiAgICByZXR1cm4gZXZhbHVhdG9yLmNvbnRhaW5lcjtcbiAgfVxuXG4gIHJldHVybiB7XG4gICAgcHlvZGlkZVByb21pc2UsXG4gICAgcmVuZGVyZWRPanMsXG4gICAgcHJvY2VzcyxcbiAgfTtcbn1cbiJ9XX0=
 </script>
 <div id="exercise-loading-indicator" class="exercise-loading-indicator d-none d-flex align-items-center gap-2">
 <div id="exercise-loading-status" class="d-flex gap-2">
@@ -387,6 +718,7 @@ eyJjb250ZW50cyI6W119
 <script type="vfs-file">
 W10=
 </script>
+</section>
 
 </main> <!-- /main -->
 <script type="ojs-module-contents">

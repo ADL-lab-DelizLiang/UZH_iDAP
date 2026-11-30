@@ -1824,7 +1824,95 @@
     "href": "parts/sessions/L22.html",
     "title": "22. Analysis of Categorical and Discrete Outcomes",
     "section": "",
-    "text": "This session covers analysis of categorical and discrete outcomes: logistic regression, the chi-squared test, and log-linear models.\n\n\n\n\n\n\n\nNote\n\n\n\nThis session will be released later in the semester.",
+    "text": "Where We Are in the Decision Tree\nThis session covers analysis of categorical and discrete outcomes: logistic regression, the chi-squared test, and log-linear models.\nGeneral imports\nAll sessions so far have dealt with continuous outcome variables. This session covers the part of the decision tree that handles categorical or discrete outcome variables.\nExam note: for this session, you need to understand when to use each of the methods that we discuss.",
+    "crumbs": [
+      "Modeling & Regression",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>22. Analysis of Categorical and Discrete Outcomes</span>"
+    ]
+  },
+  {
+    "objectID": "parts/sessions/L22.html#where-we-are-in-the-decision-tree",
+    "href": "parts/sessions/L22.html#where-we-are-in-the-decision-tree",
+    "title": "22. Analysis of Categorical and Discrete Outcomes",
+    "section": "",
+    "text": "Decision tree",
+    "crumbs": [
+      "Modeling & Regression",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>22. Analysis of Categorical and Discrete Outcomes</span>"
+    ]
+  },
+  {
+    "objectID": "parts/sessions/L22.html#logistic-regression",
+    "href": "parts/sessions/L22.html#logistic-regression",
+    "title": "22. Analysis of Categorical and Discrete Outcomes",
+    "section": "Logistic Regression",
+    "text": "Logistic Regression\nLogistic regression models the probability of a categorical outcome as a function of one or more continuous input variables. It is the analogue of linear regression when the outcome is categorical.\nTypes of logistic regression:\n\n\n\n\n\n\n\nOutput type\nExample\n\n\n\n\nBinary (2 categories)\nAlive vs. dead; reaction succeeded vs. failed\n\n\nNominal (&gt;2 unordered categories)\nZurich vs. Zug vs. Bern\n\n\nOrdinal (&gt;2 ordered categories)\nLow, medium, high yield\n\n\n\nExample: predicting a diabetes diagnosis (yes/no) based on age, BMI, and family history.\n\nWhat does a logistic model look like?\nA linear model fits a straight line, which is fine for an unbounded continous outcome. But probability has to stay between 0 and 1. Logistic regression instead fits an S-shaped (sigmoid) curve that is bounded at 0 and 1:\n\n\n\nA straight line predicts impossible probabilities below 0 and above 1. The logistic S-curve stays within the range 0 to 1.\n\n\nEach of the three output types in the table above has a characteristic shape:\n\n\n\nBinary fits one S-curve (the probability of the positive class). Nominal fits one curve per unordered class, and the curves sum to 1 at every value of x. Ordinal respects the order of the levels, modeling the probability of reaching each successive level.\n\n\nWe will work with the binary case in this session. Nominal and ordinal use the same idea but with more curves.\nAssumptions:\n\nIndependent observations\nLinear relationship between the predictors and the log-odds of the outcome (not the outcome itself)\n\nWhat are the log-odds?\nThe odds of an event are the probability that it happens divided by the probability that it does not:\n\\[\\text{odds} = \\frac{P}{1 - P}\\]\nThe log-odds (also called the logit) are just the natural log of the odds. A few example values:\n\n\n\nProbability \\(P\\)\nOdds \\(P/(1-P)\\)\nLog-odds \\(\\ln[P/(1-P)]\\)\n\n\n\n\n0.5\n1.0\n0.00\n\n\n0.8\n4.0\n+1.39\n\n\n0.2\n0.25\n\\(-1.39\\)\n\n\n0.95\n19.0\n+2.94\n\n\n\nProbability is squeezed into the range 0 to 1, and odds into 0 to infinity, but the log-odds run from minus infinity to plus infinity. That is what lets us fit a straight line to them. Logistic regression is linear on the log-odds scale, and the S-curve is simply that line mapped back onto a probability.\n\n\n\nOn the probability scale the relationship is an S-curve bounded by 0 and 1. On the log-odds scale the same relationship is a straight line, which is what the model actually fits.",
+    "crumbs": [
+      "Modeling & Regression",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>22. Analysis of Categorical and Discrete Outcomes</span>"
+    ]
+  },
+  {
+    "objectID": "parts/sessions/L22.html#interpreting-logistic-regression",
+    "href": "parts/sessions/L22.html#interpreting-logistic-regression",
+    "title": "22. Analysis of Categorical and Discrete Outcomes",
+    "section": "Interpreting Logistic Regression",
+    "text": "Interpreting Logistic Regression\nLogistic regression works with odds and log-odds:\n\\[\\text{Odds} = \\frac{P(\\text{event})}{1 - P(\\text{event})}\\]\n\\[\\text{Log-odds} = \\ln\\left(\\frac{P}{1-P}\\right) = \\beta_0 + \\beta_1 x_1 + \\cdots\\]\nThe model coefficients (\\(\\beta\\)) describe changes in log-odds:\n\n\\(\\beta\\) = 0: odds ratio = 1, indicates no effect of the predictor\n\\(\\beta\\) &gt; 0: odds ratio &gt; 1, indicates predictor increases the odds of the outcome\n\\(\\beta\\) &lt; 0: odds ratio &lt; 1, indicates predictor decreases the odds of the outcome\n\nEvaluation metrics:\n\nConfusion matrix: tabulates true positives, false positives, true negatives, false negatives\nAUC-ROC (area under the receiver operating characteristic curve): 0.5 = random prediction; 1.0 = perfect prediction\n\nThe ROC curve plots the true positive rate against the false positive rate at every possible decision threshold. A model that performs no better than random chance produces a diagonal line (AUC = 0.5). A perfect model has AUC = 1.0. In practice, AUC values above 0.7 are generally considered acceptable, above 0.8 good, and above 0.9 excellent, but the appropriate threshold depends on the consequences of false positives vs. false negatives in your specific application.\n\nThe confusion matrix\nThe rates in the ROC curve are built from four prediction counts, collected in a confusion matrix. Every prediction falls into one of four boxes, depending on whether it was correct and what the true class was:\n\n\n\nEvery prediction falls into one of four cells. The two blue cells are correct predictions. The two orange cells are the two kinds of error.\n\n\nThe two rates that the ROC curve uses come straight from this table:\n\nTrue positive rate (sensitivity): \\(\\text{TPR} = \\dfrac{TP}{TP + FN}\\). Of all the real positives, how many did we catch?\nFalse positive rate: \\(\\text{FPR} = \\dfrac{FP}{FP + TN}\\). Of all the real negatives, how many did we wrongly flag?\n\nWhich error matters more depends on the application, because a missed positive (FN) and a false alarm (FP) can have very different costs.\n\n\nVisualizing the ROC curve\nThe model outputs a probability, so we pick a threshold to turn it into a yes or no decision. Each threshold gives one (FPR, TPR) point, and sweeping the threshold from strict to lenient traces out the ROC curve. The area under that curve (AUC) is the single-number summary:\n\n\n\nA random model sits on the diagonal (AUC = 0.5). A perfect model reaches the top-left corner (AUC = 1.0). The more the curve bows toward the top-left, the better the model.",
+    "crumbs": [
+      "Modeling & Regression",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>22. Analysis of Categorical and Discrete Outcomes</span>"
+    ]
+  },
+  {
+    "objectID": "parts/sessions/L22.html#chi-squared-test",
+    "href": "parts/sessions/L22.html#chi-squared-test",
+    "title": "22. Analysis of Categorical and Discrete Outcomes",
+    "section": "Chi-Squared Test",
+    "text": "Chi-Squared Test\nThe chi-squared (\\(\\chi^2\\)) test evaluates whether there is a statistically significant difference between the observed and expected frequencies of categorical outcomes, OR tests the independence between two categorical variables.\nAssumptions:\n\nIndependent observations\nExpected frequency in each cell &gt; 5 (for small tables, Fisher’s exact test is an alternative)\nRandom sampling\n\nEffect size: Cramer’s V\nChemistry example: testing whether the distribution of reaction products matches a theoretically predicted stoichiometric ratio.\n\n\n\nChi-squared analysis of binary plant growth outcome as a function of light exposure.",
+    "crumbs": [
+      "Modeling & Regression",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>22. Analysis of Categorical and Discrete Outcomes</span>"
+    ]
+  },
+  {
+    "objectID": "parts/sessions/L22.html#log-linear-models",
+    "href": "parts/sessions/L22.html#log-linear-models",
+    "title": "22. Analysis of Categorical and Discrete Outcomes",
+    "section": "Log-Linear Models",
+    "text": "Log-Linear Models\nLog-linear models extend the chi-squared test to situations with three or more categorical variables, allowing the analysis of higher-order interactions between variables.\nExample: analyzing the interaction between catalyst type (Pt, Ni, Pd), reactant class (alkene, alkyne, aromatic), and conversion level (high, medium, low).\nAssumptions:\n\nIndependent observations\nRandom sampling\nLarge datasets with adequate cell frequencies (&gt;5)\n\nEvaluation: F-test, AIC, BIC (same as regression model comparison)\nIf you have two categorical variables and want to know whether they are independent, use chi-squared. If you have three or more categorical variables and want to model their interactions, log-linear is appropriate. The distinction parallels the t-test vs. ANOVA progression: as the number of groups increases, a more general framework is needed to control error rates and model interactions.",
+    "crumbs": [
+      "Modeling & Regression",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>22. Analysis of Categorical and Discrete Outcomes</span>"
+    ]
+  },
+  {
+    "objectID": "parts/sessions/L22.html#summary-when-to-use-each-method",
+    "href": "parts/sessions/L22.html#summary-when-to-use-each-method",
+    "title": "22. Analysis of Categorical and Discrete Outcomes",
+    "section": "Summary: When to Use Each Method",
+    "text": "Summary: When to Use Each Method\n\n\n\nInput\nOutput\nMethod\n\n\n\n\nContinuous\nContinuous (linear)\nLinear regression\n\n\nContinuous\nContinuous (nonlinear)\nNonlinear regression\n\n\nContinuous\nBinary/categorical\nLogistic regression\n\n\nCategorical\nCategorical (2 variables)\nChi-squared\n\n\nCategorical\nCategorical (3+ variables)\nLog-linear",
+    "crumbs": [
+      "Modeling & Regression",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>22. Analysis of Categorical and Discrete Outcomes</span>"
+    ]
+  },
+  {
+    "objectID": "parts/sessions/L22.html#categorical-outcomes-in-python",
+    "href": "parts/sessions/L22.html#categorical-outcomes-in-python",
+    "title": "22. Analysis of Categorical and Discrete Outcomes",
+    "section": "Categorical Outcomes in Python",
+    "text": "Categorical Outcomes in Python\nTwo practical tools: logistic regression (continuous predictors -&gt; a categorical outcome) and the chi-squared test (two categorical variables).\n\nLogistic regression\n\n\n\n\n\n\nA positive coefficient means higher temperature raises the odds of success; an AUC near 1 means the model separates the two classes well (0.5 would be random).\n\n\nChi-squared test\n\n\n\n\n\n\nA small p-value means the two categorical variables are not independent (here, catalyst identity affects the outcome); Cramer’s V is the effect size.\n\n\n\n\n\n\n\nTipKey takeaways\n\n\n\n\nCategorical outcome from continuous inputs: logistic regression (works on log-odds; evaluate with AUC-ROC, confusion matrix).\nTwo categorical variables: chi-squared (expected counts &gt; 5; Fisher’s exact if small); effect size = Cramer’s V.\nThree or more categorical variables: log-linear models.\nIn Python: sklearn.LogisticRegression (+ roc_auc_score) and pg.chi2_independence(...).",
+    "crumbs": [
+      "Modeling & Regression",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>22. Analysis of Categorical and Discrete Outcomes</span>"
+    ]
+  },
+  {
+    "objectID": "parts/sessions/L22.html#in-person",
+    "href": "parts/sessions/L22.html#in-person",
+    "title": "22. Analysis of Categorical and Discrete Outcomes",
+    "section": "In Person",
+    "text": "In Person\nTBD",
     "crumbs": [
       "Modeling & Regression",
       "<span class='chapter-number'>21</span>  <span class='chapter-title'>22. Analysis of Categorical and Discrete Outcomes</span>"

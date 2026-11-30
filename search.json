@@ -1868,7 +1868,7 @@
     "href": "parts/sessions/L22.html#chi-squared-test",
     "title": "22. Analysis of Categorical and Discrete Outcomes",
     "section": "Chi-Squared Test",
-    "text": "Chi-Squared Test\nThe chi-squared (\\(\\chi^2\\)) test evaluates whether there is a statistically significant difference between the observed and expected frequencies of categorical outcomes, OR tests the independence between two categorical variables.\nAssumptions:\n\nIndependent observations\nExpected frequency in each cell &gt; 5 (for small tables, Fisher’s exact test is an alternative)\nRandom sampling\n\nEffect size: Cramer’s V\nChemistry example: testing whether the distribution of reaction products matches a theoretically predicted stoichiometric ratio.\n\n\n\nChi-squared analysis of binary plant growth outcome as a function of light exposure.",
+    "text": "Chi-Squared Test\nThe chi-squared (\\(\\chi^2\\)) test evaluates whether there is a statistically significant difference between the observed and expected frequencies of categorical outcomes, OR tests the independence between two categorical variables.\nAssumptions:\n\nIndependent observations\nExpected frequency in each cell &gt; 5 (for small tables, Fisher’s exact test is an alternative)\nRandom sampling\n\nEffect size: Cramer’s V\nPractical example: testing whether the distribution of reaction products matches a theoretically predicted stoichiometric ratio.",
     "crumbs": [
       "Modeling & Regression",
       "<span class='chapter-number'>21</span>  <span class='chapter-title'>22. Analysis of Categorical and Discrete Outcomes</span>"

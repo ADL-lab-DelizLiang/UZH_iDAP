@@ -644,9 +644,14 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSdW4gdGhpcyBjZWxsIGZp
 </section>
 <section id="categorical-outcomes-in-python" class="level2">
 <h2 class="anchored" data-anchor-id="categorical-outcomes-in-python">Categorical Outcomes in Python</h2>
-<p>Two practical tools: <strong>logistic regression</strong> (continuous predictors -&gt; a categorical outcome) and the <strong>chi-squared test</strong> (two categorical variables).</p>
+<p>So far every outcome in this course has been a <strong>number</strong>: a concentration, a yield, a rate. In today’s session, the thing we measure is instead a <strong>category</strong>: a reaction succeeded or failed, a sample is type A or type B, a treatment worked or did not. In python, we will cover two tools to perform analyses with these kinds of data:</p>
+<ul>
+<li><strong>Logistic regression</strong>: when continuous predictors drive a <strong>categorical outcome</strong> (does temperature predict success?).</li>
+<li><strong>The chi-squared test</strong>: when we ask whether <strong>two categorical variables</strong> are related (does the choice of catalyst affect the outcome?).</li>
+</ul>
 <section id="logistic-regression-1" class="level3">
 <h3 class="anchored" data-anchor-id="logistic-regression-1">Logistic regression</h3>
+<p>We cannot use ordinary linear regression on a yes/no outcome. A straight line is not bounded between 0 and 1, so it would predict impossible probabilities. Logistic regression instead fits the <strong>S-shaped curve</strong> from the reading above, modeling the <strong>probability</strong> of the outcome. The fit returns a coefficient on the <strong>log-odds</strong> scale, which tells us <em>how the odds of success change as the predictor increases</em>.</p>
 <div>
 <div id="pyodide-2" class="exercise-cell">
 
@@ -655,10 +660,12 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSdW4gdGhpcyBjZWxsIGZp
 eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyByZWFjdGlvbiBzdWNjZXNzICgxKSBvciBmYWlsdXJlICgwKSB2cy4gdGVtcGVyYXR1cmUgKMKwQylcbnRlbXAgICAgPSBucC5hcnJheShbMjAsIDIyLCAyNSwgMjcsIDMwLCAzMiwgMzUsIDM3LCA0MCwgNDIsIDQ1LCA0NywgNTAsIDUyLCA1NSwgNTddKS5yZXNoYXBlKC0xLCAxKVxuc3VjY2VzcyA9IG5wLmFycmF5KFswLCAgMCwgIDAsICAxLCAgMCwgIDEsICAwLCAgMSwgIDEsICAxLCAgMSwgIDEsICAxLCAgMSwgIDEsICAxXSlcblxubW9kZWwgPSBMb2dpc3RpY1JlZ3Jlc3Npb24oKS5maXQodGVtcCwgc3VjY2VzcylcbnByb2IgID0gbW9kZWwucHJlZGljdF9wcm9iYSh0ZW1wKVs6LCAxXSAgICAgICMgcHJvYmFiaWxpdHkgb2Ygc3VjY2Vzc1xuXG5wcmludChmXCJDb2VmZmljaWVudCAobG9nLW9kZHMgcGVyIMKwQyk6IHttb2RlbC5jb2VmX1swLCAwXTouM2Z9XCIpXG5wcmludChmXCJBVUMtUk9DOiB7cm9jX2F1Y19zY29yZShzdWNjZXNzLCBwcm9iKTouM2Z9XCIpIn0=
 </script>
 </div>
-<p>A positive coefficient means higher temperature raises the <strong>odds</strong> of success; an AUC near 1 means the model separates the two classes well (0.5 would be random).</p>
+<p><strong>Reading the output</strong> The coefficient here is about <strong>0.27 log-odds per °C</strong>. Log-odds are hard to feel directly, so we <strong>exponentiate</strong> them: <span class="math inline">\(e^{0.27} \approx 1.31\)</span>. That means every extra degree multiplies the <strong>odds</strong> of success by about 1.31, a roughly 31 percent increase in the odds per °C. The sign is what matters most at a glance: positive means warmer raises the chance of success, and negative would mean it lowers it. The fitted curve crosses 50 percent probability near 31 °C, so below that temperature success is unlikely and above it success becomes the norm.</p>
+<p>The <strong>AUC-ROC is about 0.95</strong>. AUC runs from 0.5 (no better than a coin flip) to 1.0 (perfect separation of successes from failures), so 0.95 means the model separates the two classes well. Two cautions for honest reporting: this AUC is measured on the <strong>same 16 points used to fit</strong> the model, so it is optimistic, and the sample is small. With real data you would also print a <strong>confusion matrix</strong> (from the reading) to see <em>where</em> the errors fall, not just a single summary number.</p>
 </section>
 <section id="chi-squared-test-1" class="level3">
 <h3 class="anchored" data-anchor-id="chi-squared-test-1">Chi-squared test</h3>
+<p>Logistic regression needs a continuous predictor. When <strong>both</strong> variables are categorical, we ask a simpler question: are they <strong>associated</strong>, or <strong>independent</strong>? The chi-squared test answers this by comparing the counts we actually observed against the counts we would <strong>expect if the two variables were independent</strong>.</p>
 <div>
 <div id="pyodide-3" class="exercise-cell">
 
@@ -667,7 +674,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyByZWFjdGlvbiBzdWNjZXNz
 eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyByYXcgb2JzZXJ2YXRpb25zOiBjYXRhbHlzdCAoQS9CKSB2cy4gb3V0Y29tZSAoc3VjY2Vzcy9mYWlsKVxub2JzID0gcGQuRGF0YUZyYW1lKHtcbiAgICBcImNhdGFseXN0XCI6IFtcIkFcIl0gKiAyMCArIFtcIkJcIl0gKiAyMCxcbiAgICBcIm91dGNvbWVcIjogIChbXCJzdWNjZXNzXCJdICogNiArIFtcImZhaWxcIl0gKiAxNCkgKyAoW1wic3VjY2Vzc1wiXSAqIDE1ICsgW1wiZmFpbFwiXSAqIDUpLFxufSlcblxuZXhwZWN0ZWQsIG9ic2VydmVkLCBzdGF0cyA9IHBnLmNoaTJfaW5kZXBlbmRlbmNlKGRhdGE9b2JzLCB4PVwiY2F0YWx5c3RcIiwgeT1cIm91dGNvbWVcIilcbnByaW50KHN0YXRzW1tcInRlc3RcIiwgXCJjaGkyXCIsIFwiZG9mXCIsIFwicHZhbFwiLCBcImNyYW1lclwiXV0ucm91bmQoNCkuaGVhZCgxKSkifQ==
 </script>
 </div>
-<p>A small p-value means the two categorical variables are <strong>not</strong> independent (here, catalyst identity affects the outcome); <strong>Cramer’s V</strong> is the effect size.</p>
+<p><strong>What the data say:</strong> Catalyst A succeeded in 6 of 20 runs (30 percent), while catalyst B succeeded in 15 of 20 (75 percent). If the catalyst made no difference, we would expect the same success rate in both rows, about 10.5 successes each. The gap between the observed successes (6 and 15) and those expected counts (10.5 and 10.5) is what the test measures.</p>
+<p><strong>Reading the output:</strong> The test gives <span class="math inline">\(\chi^2 \approx 6.42\)</span> with 1 degree of freedom and a <strong>p-value of about 0.011</strong>. Because p is below 0.05, we <strong>reject independence</strong>: the catalyst and the outcome are related, so which catalyst you use really does change the success rate. The p-value tells you <em>whether</em> there is an association, but not <em>how strong</em> it is. That is the job of <strong>Cramer’s V</strong>, the effect size, which here is about <strong>0.40</strong>. Cramer’s V runs from 0 (no association) to 1 (a perfect one), so 0.40 is a moderate-to-strong effect, matching the clear 30-versus-75 percent split. One assumption to check: the expected counts should be above about 5 (here they are all near 10, so we are fine); when they are smaller, use <strong>Fisher’s exact test</strong> instead.</p>
 <hr>
 <div class="callout callout-style-default callout-tip callout-titled" title="Key takeaways">
 <div class="callout-header d-flex align-content-center">

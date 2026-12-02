@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-11-16">
+<meta name="dcterms.date" content="2026-12-02">
 
 <title>11. Non-normal data – Introduction to Data Analytics and Python</title>
 <style>
@@ -389,7 +389,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 16, 2026</p>
+      <p class="date">December 2, 2026</p>
     </div>
   </div>
   
@@ -477,7 +477,7 @@ Warning
 </section>
 <section id="checking-variance-equality-homoscedasticity" class="level2">
 <h2 class="anchored" data-anchor-id="checking-variance-equality-homoscedasticity">Checking Variance Equality (Homoscedasticity)</h2>
-<p>If the data are normal, the next question is whether the groups have similar variances.</p>
+<p>If the data are normal, the next question is whether the groups have similar variances. If the replicate numbers for each sample are different, you should automatically treat the data as though there are unequal variances. If the replicate numbers are the same, we need to test the variances by a statistical test.</p>
 <ul>
 <li><strong>Bartlett’s test</strong> is standard for normal data;</li>
 <li><strong>Levene’s test</strong> is more robust when normality is uncertain.</li>
@@ -492,7 +492,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoicHJpbnQocGcuaG9tb3NjZWRh
 </div>
 <p>If the data are <strong>normal but heteroscedastic</strong> (unequal variances), apply the <strong>Welch correction</strong>:</p>
 <p><span class="math display">\[t_{\text{Welch}} = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}}\]</span></p>
-<p>The Welch correction adjusts the degrees of freedom for unequal variances; it is also appropriate when the two groups have different sample sizes, even if variances are equal. (In <code>pingouin.ttest</code>, <code>correction="auto"</code> applies it automatically — Session 8.)</p>
+<p>The Welch correction adjusts the degrees of freedom for unequal variances; it is also appropriate when the two groups have different sample sizes, even if variances are equal. (In <code>pingouin.ttest</code>, <code>correction=True</code>; note that <code>correction="auto"</code> will automatically make the correction if the replicate numbers are different)</p>
 <hr>
 </section>
 <section id="non-parametric-tests" class="level2">

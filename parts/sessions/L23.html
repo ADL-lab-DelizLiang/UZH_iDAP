@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-10-05">
+<meta name="dcterms.date" content="2026-12-03">
 
 <title>23. Case Studies II – Introduction to Data Analytics and Python</title>
 <style>
@@ -23,6 +23,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -325,8 +360,18 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#scenario-1-calibration-of-a-uv-vis-assay" id="toc-scenario-1-calibration-of-a-uv-vis-assay" class="nav-link" data-scroll-target="#scenario-1-calibration-of-a-uv-vis-assay">Scenario 1: Calibration of a UV-Vis assay</a></li>
+  <li><a href="#scenario-2-which-factors-drive-reaction-yield" id="toc-scenario-2-which-factors-drive-reaction-yield" class="nav-link" data-scroll-target="#scenario-2-which-factors-drive-reaction-yield">Scenario 2: Which factors drive reaction yield?</a></li>
+  <li><a href="#scenario-3-enzyme-kinetics" id="toc-scenario-3-enzyme-kinetics" class="nav-link" data-scroll-target="#scenario-3-enzyme-kinetics">Scenario 3: Enzyme kinetics</a></li>
+  <li><a href="#scenario-4-crystallization-screening" id="toc-scenario-4-crystallization-screening" class="nav-link" data-scroll-target="#scenario-4-crystallization-screening">Scenario 4: Crystallization screening</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -344,7 +389,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">October 5, 2026</p>
+      <p class="date">December 3, 2026</p>
     </div>
   </div>
   
@@ -356,8 +401,6 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>This session is intended to be completed in person and applies the <strong>regression</strong> toolkit (Sessions 19–22) to three analytical-chemistry case studies: calibration, kinetics, and a multi-part fluorescence analysis. Try each scenario, then check the worked Python solution.</p>
-<hr>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -368,9 +411,112 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>This session will be released later in the semester.</p>
+<p>This session is intended for the in-person class. It brings together the regression and categorical methods from Sessions 19 to 22 in four case studies.</p>
 </div>
 </div>
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>Each scenario below gives you a chemistry setup and corresponding data. Your task is to select and execute the workflow that we have discussed in Sessions 19-22. For every scenario:</p>
+<ol type="1">
+<li><strong>Plot the data first to inspect</strong> (no fit). What does the shape tell you? What choices will you make because of the plot?</li>
+<li>Identify the <strong>type of the outcome and the inputs</strong>, choose the right method from the decision tree, and <strong>justify</strong> the choice.</li>
+<li><strong>Fit</strong> a model.</li>
+<li><strong>Evaluate</strong> the model including the appropriate metrics necessary to fully contextualize how the model describes the data and check assumption of the model.</li>
+<li><strong>Interpret</strong> the result in the context of the experiment.</li>
+<li>Propose a <strong>follow-up</strong> experiment.</li>
+</ol>
+<p>Most of today’s regression tools are in the composite module <code>dsa101_regression.py</code> (imported as <code>reg</code>). Logistic regression uses <code>scikit-learn</code> and the chi-squared test uses <code>pingouin</code>, exactly as in Session 22. Each dataset is given inline below with each scenario.</p>
+</section>
+<section id="scenario-1-calibration-of-a-uv-vis-assay" class="level2">
+<h2 class="anchored" data-anchor-id="scenario-1-calibration-of-a-uv-vis-assay">Scenario 1: Calibration of a UV-Vis assay</h2>
+<p><strong>Background:</strong> You have a compound <strong>C5</strong> that has a strong chromophore (color), and you want to quantify the concentration of <strong>C5</strong> in a sample that you received of unknown concentration. You correctly decide that you need a calibration curve to complete this task. You measured the absorbance of nine standards of known concentration and recorded ten blank (zero-concentration) measurements. Your sample of unknown concentration gives an absorbance of 0.412.</p>
+<p><strong>Data:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>concentration_uM <span class="op">=</span> [<span class="fl">0.0</span>, <span class="fl">1.0</span>, <span class="fl">2.0</span>, <span class="fl">3.0</span>, <span class="fl">4.0</span>, <span class="fl">5.0</span>, <span class="fl">6.0</span>, <span class="fl">8.0</span>, <span class="fl">10.0</span>]</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>absorbance       <span class="op">=</span> [<span class="fl">0.0061</span>, <span class="fl">0.1066</span>, <span class="fl">0.2013</span>, <span class="fl">0.2896</span>, <span class="fl">0.3856</span>, <span class="fl">0.4799</span>, <span class="fl">0.5795</span>, <span class="fl">0.7674</span>, <span class="fl">0.961</span>]</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>blank_absorbance <span class="op">=</span> [<span class="fl">0.0005</span>, <span class="fl">0.0107</span>, <span class="fl">0.0057</span>, <span class="fl">0.008</span>, <span class="fl">0.0056</span>, <span class="fl">0.0049</span>, <span class="fl">0.0074</span>, <span class="fl">0.0085</span>, <span class="fl">0.0054</span>, <span class="fl">0.0055</span>]</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>unknown_absorbance <span class="op">=</span> <span class="fl">0.412</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Tasks:</strong></p>
+<ol type="1">
+<li>Plot absorbance against concentration with no fit. Is a straight line reasonable?</li>
+<li>Which method applies, and which summary function fits it? Justify your choice.</li>
+<li>Model the data and report the model outputs and metrics necessary for a third party to evaluate your fit. Which goodness-of-fit metric is appropriate here?</li>
+<li>Estimate the concentration of the unknown sample using your model.</li>
+<li>Report the limit of detection and the limit of quantification, and explain in one sentence what each one means.</li>
+<li>Deeper thought: what changes could you make to your samples or experiments if your unknown was below the quantification limit? Don’t stress if you cannot answer this.</li>
+</ol>
+</section>
+<section id="scenario-2-which-factors-drive-reaction-yield" class="level2">
+<h2 class="anchored" data-anchor-id="scenario-2-which-factors-drive-reaction-yield">Scenario 2: Which factors drive reaction yield?</h2>
+<p><strong>Background:</strong> You ran 48 reactions and recorded the <strong>yield</strong> together with three continuous inputs: the reaction <strong>temperature</strong>, the cooling-jacket temperature (<strong>coolant_temp</strong>), and the <strong>catalyst_loading</strong>. You want to know which inputs genuinely drive the yield.</p>
+<p><strong>Data:</strong> 48 rows in <code>s2_reaction_yield.csv</code>, with columns <code>temperature</code>, <code>coolant_temp</code>, <code>catalyst_loading</code>, and <code>yield</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"s2_reaction_yield.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Tasks:</strong></p>
+<ol type="1">
+<li>Plot yield against each input with no fit. Which inputs look related to yield?</li>
+<li>Which method applies? Before fitting, check the predictors for <strong>multicollinearity</strong> and report what you find.</li>
+<li>Fit a model and decide which predictors to keep. Compare a simpler model against a more complex one, and justify your choice with a formal comparison.</li>
+<li>Interpret the coefficients of your chosen model. Can you directly interpret the coefficients, why or why not? If not what do you need to do to be able to directly interpret the coefficients?</li>
+<li><strong>Reflection:</strong> each predictor here was varied across many values.</li>
+<li>Deeper thought: Propose a follow-up experiment to confirm the driving factors.</li>
+</ol>
+</section>
+<section id="scenario-3-enzyme-kinetics" class="level2">
+<h2 class="anchored" data-anchor-id="scenario-3-enzyme-kinetics">Scenario 3: Enzyme kinetics</h2>
+<p><strong>Background:</strong> You measured the initial <strong>velocity</strong> of an enzyme at ten <strong>substrate</strong> concentrations. You expect the velocity to rise with substrate and then saturate.</p>
+<p><strong>Data:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>substrate_uM <span class="op">=</span> [<span class="fl">2.0</span>, <span class="fl">5.0</span>, <span class="fl">10.0</span>, <span class="fl">20.0</span>, <span class="fl">40.0</span>, <span class="fl">60.0</span>, <span class="fl">100.0</span>, <span class="fl">150.0</span>, <span class="fl">250.0</span>, <span class="fl">400.0</span>]</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>velocity     <span class="op">=</span> [<span class="fl">0.139</span>, <span class="fl">0.2496</span>, <span class="fl">0.5294</span>, <span class="fl">0.8354</span>, <span class="fl">1.1715</span>, <span class="fl">1.5501</span>, <span class="fl">1.7808</span>, <span class="fl">2.0047</span>, <span class="fl">2.247</span>, <span class="fl">2.2861</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Tasks:</strong></p>
+<ol type="1">
+<li>Plot velocity against substrate with no fit. Is a straight line appropriate? What shape do you see?</li>
+<li>Which method applies, and which model function describes a saturating curve? Justify.</li>
+<li>Fit the model and report its parameters with the necessary outputs and metrics for a third party to evaluate your model.</li>
+</ol>
+</section>
+<section id="scenario-4-crystallization-screening" class="level2">
+<h2 class="anchored" data-anchor-id="scenario-4-crystallization-screening">Scenario 4: Crystallization screening</h2>
+<p><strong>Background:</strong> You are screening crystallization conditions, and you are determining if a crystal formed or not.</p>
+<ul>
+<li><strong>Part A:</strong> for 40 experiments you recorded whether a crystal formed (<code>1</code>) or not (<code>0</code>) as a function of the <strong>cooling_rate</strong> (C/min).</li>
+<li><strong>Part B:</strong> in a separate screen you tested two <strong>solvents</strong> (A and B) and recorded, for 30 experiments each, whether a crystal formed.</li>
+</ul>
+<p><strong>Data Part A:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>cooling_rate <span class="op">=</span> [<span class="fl">0.68</span>, <span class="fl">1.33</span>, <span class="fl">1.58</span>, <span class="fl">1.66</span>, <span class="fl">1.89</span>, <span class="fl">2.04</span>, <span class="fl">2.05</span>, <span class="fl">2.22</span>, <span class="fl">2.37</span>, <span class="fl">2.43</span>, <span class="fl">2.51</span>, <span class="fl">2.95</span>, <span class="fl">3.13</span>, <span class="fl">3.23</span>, <span class="fl">3.24</span>, <span class="fl">3.36</span>, <span class="fl">3.71</span>, <span class="fl">4.35</span>, <span class="fl">4.41</span>, <span class="fl">4.81</span>, <span class="fl">5.47</span>, <span class="fl">5.48</span>, <span class="fl">5.69</span>, <span class="fl">6.36</span>, <span class="fl">6.64</span>, <span class="fl">6.94</span>, <span class="fl">6.99</span>, <span class="fl">7.3</span>, <span class="fl">7.79</span>, <span class="fl">7.84</span>, <span class="fl">8.08</span>, <span class="fl">8.53</span>, <span class="fl">8.64</span>, <span class="fl">9.06</span>, <span class="fl">9.3</span>, <span class="fl">9.43</span>, <span class="fl">9.57</span>, <span class="fl">9.71</span>, <span class="fl">9.78</span>, <span class="fl">9.84</span>]</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>success      <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Data Part B:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Solvent</th>
+<th>Crystal</th>
+<th>None</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>12</td>
+<td>18</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>22</td>
+<td>8</td>
+<td>30</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tasks:</strong></p>
+<ol type="1">
+<li>Part A: plot success against cooling rate with no fit. Why can you not fit a straight line to a 0/1 outcome?</li>
+<li>Part A: which method applies? Fit it, report the coefficient and the AUC-ROC, and interpret the <strong>sign</strong> of the coefficient in plain language.</li>
+<li>Part B: the input and the outcome are both categorical. Which method applies? Run your selected and report the statistic, the p-value, and the effect size.</li>
+<li>Part B: state your conclusion about whether solvent choice affects crystallization, and say what the effect size adds beyond the p-value.</li>
+<li>Deeper thought: Propose a single follow-up experiment that builds on both parts.</li>
+</ol>
 
 
 <script type="ojs-module-contents">
@@ -387,6 +533,7 @@ eyJjb250ZW50cyI6W119
 <script type="vfs-file">
 W10=
 </script>
+</section>
 
 </main> <!-- /main -->
 <script type="ojs-module-contents">

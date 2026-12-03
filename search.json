@@ -1923,7 +1923,62 @@
     "href": "parts/sessions/L23.html",
     "title": "23. Case Studies II",
     "section": "",
-    "text": "This session is intended to be completed in person and applies the regression toolkit (Sessions 19–22) to three analytical-chemistry case studies: calibration, kinetics, and a multi-part fluorescence analysis. Try each scenario, then check the worked Python solution.\n\n\n\n\n\n\n\nNote\n\n\n\nThis session will be released later in the semester.",
+    "text": "Overview\nEach scenario below gives you a chemistry setup and corresponding data. Your task is to select and execute the workflow that we have discussed in Sessions 19-22. For every scenario:\nMost of today’s regression tools are in the composite module dsa101_regression.py (imported as reg). Logistic regression uses scikit-learn and the chi-squared test uses pingouin, exactly as in Session 22. Each dataset is given inline below with each scenario.",
+    "crumbs": [
+      "Modeling & Regression",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>23. Case Studies II</span>"
+    ]
+  },
+  {
+    "objectID": "parts/sessions/L23.html#overview",
+    "href": "parts/sessions/L23.html#overview",
+    "title": "23. Case Studies II",
+    "section": "",
+    "text": "Plot the data first to inspect (no fit). What does the shape tell you? What choices will you make because of the plot?\nIdentify the type of the outcome and the inputs, choose the right method from the decision tree, and justify the choice.\nFit a model.\nEvaluate the model including the appropriate metrics necessary to fully contextualize how the model describes the data and check assumption of the model.\nInterpret the result in the context of the experiment.\nPropose a follow-up experiment.",
+    "crumbs": [
+      "Modeling & Regression",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>23. Case Studies II</span>"
+    ]
+  },
+  {
+    "objectID": "parts/sessions/L23.html#scenario-1-calibration-of-a-uv-vis-assay",
+    "href": "parts/sessions/L23.html#scenario-1-calibration-of-a-uv-vis-assay",
+    "title": "23. Case Studies II",
+    "section": "Scenario 1: Calibration of a UV-Vis assay",
+    "text": "Scenario 1: Calibration of a UV-Vis assay\nBackground: You have a compound C5 that has a strong chromophore (color), and you want to quantify the concentration of C5 in a sample that you received of unknown concentration. You correctly decide that you need a calibration curve to complete this task. You measured the absorbance of nine standards of known concentration and recorded ten blank (zero-concentration) measurements. Your sample of unknown concentration gives an absorbance of 0.412.\nData:\nconcentration_uM = [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0]\nabsorbance       = [0.0061, 0.1066, 0.2013, 0.2896, 0.3856, 0.4799, 0.5795, 0.7674, 0.961]\nblank_absorbance = [0.0005, 0.0107, 0.0057, 0.008, 0.0056, 0.0049, 0.0074, 0.0085, 0.0054, 0.0055]\nunknown_absorbance = 0.412\nTasks:\n\nPlot absorbance against concentration with no fit. Is a straight line reasonable?\nWhich method applies, and which summary function fits it? Justify your choice.\nModel the data and report the model outputs and metrics necessary for a third party to evaluate your fit. Which goodness-of-fit metric is appropriate here?\nEstimate the concentration of the unknown sample using your model.\nReport the limit of detection and the limit of quantification, and explain in one sentence what each one means.\nDeeper thought: what changes could you make to your samples or experiments if your unknown was below the quantification limit? Don’t stress if you cannot answer this.",
+    "crumbs": [
+      "Modeling & Regression",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>23. Case Studies II</span>"
+    ]
+  },
+  {
+    "objectID": "parts/sessions/L23.html#scenario-2-which-factors-drive-reaction-yield",
+    "href": "parts/sessions/L23.html#scenario-2-which-factors-drive-reaction-yield",
+    "title": "23. Case Studies II",
+    "section": "Scenario 2: Which factors drive reaction yield?",
+    "text": "Scenario 2: Which factors drive reaction yield?\nBackground: You ran 48 reactions and recorded the yield together with three continuous inputs: the reaction temperature, the cooling-jacket temperature (coolant_temp), and the catalyst_loading. You want to know which inputs genuinely drive the yield.\nData: 48 rows in s2_reaction_yield.csv, with columns temperature, coolant_temp, catalyst_loading, and yield.\nimport pandas as pd\ndf = pd.read_csv(\"s2_reaction_yield.csv\")\nTasks:\n\nPlot yield against each input with no fit. Which inputs look related to yield?\nWhich method applies? Before fitting, check the predictors for multicollinearity and report what you find.\nFit a model and decide which predictors to keep. Compare a simpler model against a more complex one, and justify your choice with a formal comparison.\nInterpret the coefficients of your chosen model. Can you directly interpret the coefficients, why or why not? If not what do you need to do to be able to directly interpret the coefficients?\nReflection: each predictor here was varied across many values.\nDeeper thought: Propose a follow-up experiment to confirm the driving factors.",
+    "crumbs": [
+      "Modeling & Regression",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>23. Case Studies II</span>"
+    ]
+  },
+  {
+    "objectID": "parts/sessions/L23.html#scenario-3-enzyme-kinetics",
+    "href": "parts/sessions/L23.html#scenario-3-enzyme-kinetics",
+    "title": "23. Case Studies II",
+    "section": "Scenario 3: Enzyme kinetics",
+    "text": "Scenario 3: Enzyme kinetics\nBackground: You measured the initial velocity of an enzyme at ten substrate concentrations. You expect the velocity to rise with substrate and then saturate.\nData:\nsubstrate_uM = [2.0, 5.0, 10.0, 20.0, 40.0, 60.0, 100.0, 150.0, 250.0, 400.0]\nvelocity     = [0.139, 0.2496, 0.5294, 0.8354, 1.1715, 1.5501, 1.7808, 2.0047, 2.247, 2.2861]\nTasks:\n\nPlot velocity against substrate with no fit. Is a straight line appropriate? What shape do you see?\nWhich method applies, and which model function describes a saturating curve? Justify.\nFit the model and report its parameters with the necessary outputs and metrics for a third party to evaluate your model.",
+    "crumbs": [
+      "Modeling & Regression",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>23. Case Studies II</span>"
+    ]
+  },
+  {
+    "objectID": "parts/sessions/L23.html#scenario-4-crystallization-screening",
+    "href": "parts/sessions/L23.html#scenario-4-crystallization-screening",
+    "title": "23. Case Studies II",
+    "section": "Scenario 4: Crystallization screening",
+    "text": "Scenario 4: Crystallization screening\nBackground: You are screening crystallization conditions, and you are determining if a crystal formed or not.\n\nPart A: for 40 experiments you recorded whether a crystal formed (1) or not (0) as a function of the cooling_rate (C/min).\nPart B: in a separate screen you tested two solvents (A and B) and recorded, for 30 experiments each, whether a crystal formed.\n\nData Part A:\ncooling_rate = [0.68, 1.33, 1.58, 1.66, 1.89, 2.04, 2.05, 2.22, 2.37, 2.43, 2.51, 2.95, 3.13, 3.23, 3.24, 3.36, 3.71, 4.35, 4.41, 4.81, 5.47, 5.48, 5.69, 6.36, 6.64, 6.94, 6.99, 7.3, 7.79, 7.84, 8.08, 8.53, 8.64, 9.06, 9.3, 9.43, 9.57, 9.71, 9.78, 9.84]\nsuccess      = [1, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]\nData Part B:\n\n\n\nSolvent\nCrystal\nNone\nTotal\n\n\n\n\nA\n12\n18\n30\n\n\nB\n22\n8\n30\n\n\n\nTasks:\n\nPart A: plot success against cooling rate with no fit. Why can you not fit a straight line to a 0/1 outcome?\nPart A: which method applies? Fit it, report the coefficient and the AUC-ROC, and interpret the sign of the coefficient in plain language.\nPart B: the input and the outcome are both categorical. Which method applies? Run your selected and report the statistic, the p-value, and the effect size.\nPart B: state your conclusion about whether solvent choice affects crystallization, and say what the effect size adds beyond the p-value.\nDeeper thought: Propose a single follow-up experiment that builds on both parts.",
     "crumbs": [
       "Modeling & Regression",
       "<span class='chapter-number'>22</span>  <span class='chapter-title'>23. Case Studies II</span>"

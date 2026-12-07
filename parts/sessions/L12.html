@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-10-28">
+<meta name="dcterms.date" content="2026-12-07">
 
 <title>12. Outliers and Transformations – Introduction to Data Analytics and Python</title>
 <style>
@@ -389,7 +389,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">October 28, 2026</p>
+      <p class="date">December 7, 2026</p>
     </div>
   </div>
   
@@ -559,7 +559,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiYWJzXzM2MG5tID0ge1xuICAg
 <section id="normalizations" class="level4">
 <h4 class="anchored" data-anchor-id="normalizations">normalizations</h4>
 <p><strong>Standard normalization</strong></p>
-<p>Rescales data to mean = 0, standard deviation = 1. Required before PCA (Session 24):</p>
+<p>Divides each value by a meaningful reference value (here the minimum, as an example; in practice a standard or control).</p>
 <div>
 <div id="pyodide-9" class="exercise-cell">
 
@@ -595,15 +595,15 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZDEgPSBbNTguNDgsIDYwLjYw
 
 </div>
 <script type="pyodide-12-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZmlnLCBheGVzID0gcGx0LnN1YnBsb3RzKG5yb3dzPTEsIG5jb2xzPTQsIGZpZ3NpemU9KDEyLCAxLjUpKVxuc25zLmJhcnBsb3QoYXggPSBheGVzWzBdLCB4PSBsaXN0KHJhbmdlKDEsIGxlbihkMSkrMSkpLCB5PSBkMSlcbmF4ZXNbMF0uc2V0X3RpdGxlKFwidW5wcm9jZXNzZWRcIilcbnNucy5iYXJwbG90KGF4ID0gYXhlc1sxXSwgeD0gbGlzdChyYW5nZSgxLCBsZW4oZDEpKzEpKSwgeT0gZDFfc3RhbmRhcmQpXG5heGVzWzFdLnNldF90aXRsZShcInVucHJvY2Vzc2VkXCIpXG5zbnMuYmFycGxvdChheCA9IGF4ZXNbMl0sIHg9IGxpc3QocmFuZ2UoMSwgbGVuKGQxKSsxKSksIHk9IGQxX3pzY29yZWQpXG5heGVzWzJdLnNldF90aXRsZShcInotc2NvcmVkXCIpXG5zbnMuYmFycGxvdChheCA9IGF4ZXNbM10sIHg9IGxpc3QocmFuZ2UoMSwgbGVuKGQxKSsxKSksIHk9IGQxX21pbm1heClcbmF4ZXNbM10uc2V0X3RpdGxlKFwibWluLW1heGVkXCIpXG5wbHQuc2hvdygpIn0=
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZmlnLCBheGVzID0gcGx0LnN1YnBsb3RzKG5yb3dzPTEsIG5jb2xzPTQsIGZpZ3NpemU9KDEyLCAxLjUpKVxuc25zLmJhcnBsb3QoYXggPSBheGVzWzBdLCB4PSBsaXN0KHJhbmdlKDEsIGxlbihkMSkrMSkpLCB5PSBkMSlcbmF4ZXNbMF0uc2V0X3RpdGxlKFwidW5wcm9jZXNzZWRcIilcbnNucy5iYXJwbG90KGF4ID0gYXhlc1sxXSwgeD0gbGlzdChyYW5nZSgxLCBsZW4oZDEpKzEpKSwgeT0gZDFfc3RhbmRhcmQpXG5heGVzWzFdLnNldF90aXRsZShcInN0YW5kYXJkIG5vcm1hbGl6ZWRcIilcbnNucy5iYXJwbG90KGF4ID0gYXhlc1syXSwgeD0gbGlzdChyYW5nZSgxLCBsZW4oZDEpKzEpKSwgeT0gZDFfenNjb3JlZClcbmF4ZXNbMl0uc2V0X3RpdGxlKFwiei1zY29yZWRcIilcbnNucy5iYXJwbG90KGF4ID0gYXhlc1szXSwgeD0gbGlzdChyYW5nZSgxLCBsZW4oZDEpKzEpKSwgeT0gZDFfbWlubWF4KVxuYXhlc1szXS5zZXRfdGl0bGUoXCJtaW4tbWF4ZWRcIilcbnBsdC5zaG93KCkifQ==
 </script>
 </div>
 <p><strong>When to apply:</strong></p>
 <ul>
 <li><strong>Background subtraction:</strong> Use when a blank/control measurement captures assay noise that applies equally to all samples.</li>
 <li><strong>Standard normalization:</strong> When a comparison to a known standard is necessary for clear interpretation.</li>
-<li><strong>Z-score standardization:</strong> When comparing/combining variables measured in different units (often the case in PCA or many ML tasks). Creates normally distributed data if the original is approximately normal.</li>
-<li><strong>Min-max scaling:</strong> Use when you need values bounded between 0 and 1 and are not concerned about outlier sensitivity. Skews the data distribution.</li>
+<li><strong>Z-score standardization:</strong> When comparing/combining variables measured in different units (often the case in PCA or many ML tasks).</li>
+<li><strong>Min-max scaling:</strong> Use when you need values bounded between 0 and 1 and are not concerned about outlier sensitivity. Sensitive to outliers.</li>
 </ul>
 <hr>
 </section>

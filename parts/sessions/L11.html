@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-12-02">
+<meta name="dcterms.date" content="2026-12-07">
 
 <title>11. Non-normal data – Introduction to Data Analytics and Python</title>
 <style>
@@ -364,6 +364,8 @@ window.Quarto = {
   <li><a href="#checking-variance-equality-homoscedasticity" id="toc-checking-variance-equality-homoscedasticity" class="nav-link" data-scroll-target="#checking-variance-equality-homoscedasticity">Checking Variance Equality (Homoscedasticity)</a></li>
   <li><a href="#non-parametric-tests" id="toc-non-parametric-tests" class="nav-link" data-scroll-target="#non-parametric-tests">Non-Parametric Tests</a>
   <ul class="collapse">
+  <li><a href="#what-about-heteroscedasticity-corrections-with-non-parametric-tests" id="toc-what-about-heteroscedasticity-corrections-with-non-parametric-tests" class="nav-link" data-scroll-target="#what-about-heteroscedasticity-corrections-with-non-parametric-tests">What about heteroscedasticity corrections with non-parametric tests?</a></li>
+  <li><a href="#what-about-the-effect-size-for-these-non-parametric-tests" id="toc-what-about-the-effect-size-for-these-non-parametric-tests" class="nav-link" data-scroll-target="#what-about-the-effect-size-for-these-non-parametric-tests">What about the effect size for these non-parametric tests?</a></li>
   <li><a href="#non-parametric-tests-and-power" id="toc-non-parametric-tests-and-power" class="nav-link" data-scroll-target="#non-parametric-tests-and-power">Non-parametric tests and Power</a></li>
   </ul></li>
   <li><a href="#an-overall-statistical-analysis-workflow-when-x-is-discrete-or-categorical-data" id="toc-an-overall-statistical-analysis-workflow-when-x-is-discrete-or-categorical-data" class="nav-link" data-scroll-target="#an-overall-statistical-analysis-workflow-when-x-is-discrete-or-categorical-data">An Overall Statistical Analysis Workflow when x is discrete or categorical data</a></li>
@@ -389,7 +391,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 2, 2026</p>
+      <p class="date">December 7, 2026</p>
     </div>
   </div>
   
@@ -492,12 +494,13 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoicHJpbnQocGcuaG9tb3NjZWRh
 </div>
 <p>If the data are <strong>normal but heteroscedastic</strong> (unequal variances), apply the <strong>Welch correction</strong>:</p>
 <p><span class="math display">\[t_{\text{Welch}} = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}}\]</span></p>
-<p>The Welch correction adjusts the degrees of freedom for unequal variances; it is also appropriate when the two groups have different sample sizes, even if variances are equal. (In <code>pingouin.ttest</code>, <code>correction=True</code>; note that <code>correction="auto"</code> will automatically make the correction if the replicate numbers are different)</p>
+<p>The Welch correction adjusts the degrees of freedom for unequal variances; it is also appropriate when the two groups have different sample sizes, even if variances seem equal by a homoscedasticity test. Why? Because with unequal replicate numbers, the pooled t-test becomes sensitive to even modest variance differences, so Welch correction is a safer choice. (In <code>pingouin.ttest</code>, <code>correction=True</code> for Welch correction; note that <code>correction="auto"</code> will automatically make the correction if the replicate numbers are different)</p>
+<p><em>Note: Many statisticians now recommend using Welch by default instead of testing Homoscedasticity first. Welch loses almost nothing when the variances are equal, and a pre-test followed by a choice of test distorts the error rates. If you decide to follow this principle, you must explicitly state this decision on relevant exam questions.</em></p>
 <hr>
 </section>
 <section id="non-parametric-tests" class="level2">
 <h2 class="anchored" data-anchor-id="non-parametric-tests">Non-Parametric Tests</h2>
-<p>When data are <strong>not normally distributed</strong>, non-parametric tests are used (regardless of homoscedasticity). Instead of directly using measured values, non-parametric tests evaluate <strong>ranked</strong> data.</p>
+<p>When data are <strong>not normally distributed</strong>, non-parametric tests are used. Instead of directly using measured values, non-parametric tests evaluate <strong>ranked</strong> data.</p>
 <p>Converting data to ranks discards information about the magnitude of differences: you only know that one value is larger than another, not by how much. This is why non-parametric tests have lower statistical power than their parametric equivalents. However, when the normality assumption is strongly violated, p-values derived from parametric tests can be unreliable. A valid, lower-powered test is preferable to an invalid, higher-powered one.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -534,10 +537,15 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoicHJpbnQocGcuaG9tb3NjZWRh
 <td><strong>Kruskal-Wallis</strong></td>
 <td>Three or more independent groups</td>
 </tr>
+<tr class="even">
+<td>Tukey or Games Howell</td>
+<td><strong>Dunn’s test</strong></td>
+<td>Non-parametric posthoc</td>
+</tr>
 </tbody>
 </table>
 <ul>
-<li><strong>Mann-Whitney U</strong> tests whether one group’s median differs from another’s.</li>
+<li><strong>Mann-Whitney U</strong> tests whether values from one group tend to be larger than values from the other.</li>
 <li><strong>Wilcoxon signed-rank</strong> is the paired version (same sample measured twice).</li>
 <li><strong>Kruskal-Wallis</strong> generalizes to three or more independent groups.</li>
 </ul>
@@ -546,7 +554,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoicHJpbnQocGcuaG9tb3NjZWRh
 
 </div>
 <script type="pyodide-5-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBNYW5uLVdoaXRuZXkg4oCUIHR3byBpbmRlcGVuZGVudCBncm91cHNcbnByaW50KHBnLm13dShkZltcIlMxXCJdLCBkZltcIlM1XCJdLCBhbHRlcm5hdGl2ZT1cInR3by1zaWRlZFwiKSlcblxuIyBLcnVza2FsLVdhbGxpcyDigJQgYWxsIGdyb3VwcyBhdCBvbmNlXG5wcmludChwZy5rcnVza2FsKGRhdGE9bG9uZywgZHY9XCJ0dXJub3Zlcl9udW1iZXJcIiwgYmV0d2Vlbj1cImNhdGFseXN0XCIpKSJ9
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBNYW5uLVdoaXRuZXk6IHR3byBpbmRlcGVuZGVudCBncm91cHNcbnByaW50KHBnLm13dShkZltcIlMxXCJdLCBkZltcIlM1XCJdLCBhbHRlcm5hdGl2ZT1cInR3by1zaWRlZFwiKSlcblxuIyBLcnVza2FsLVdhbGxpczogYWxsIGdyb3VwcyBhdCBvbmNlXG5wcmludChwZy5rcnVza2FsKGRhdGE9bG9uZywgZHY9XCJ0dXJub3Zlcl9udW1iZXJcIiwgYmV0d2Vlbj1cImNhdGFseXN0XCIpKSJ9
 </script>
 </div>
 <div>
@@ -554,11 +562,12 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBNYW5uLVdoaXRuZXkg4oCU
 
 </div>
 <script type="pyodide-6-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBXaWxjb3hvbiBzaWduZWQtcmFuayDigJQgc2FtZSBzYW1wbGVzIG1lYXN1cmVkIGJlZm9yZSB2cy4gYWZ0ZXJcbmJlZm9yZSA9IFs3LjUsIDYuNCwgMy42LCA1LjEsIDguMiwgNC45XVxuYWZ0ZXIgID0gWzkuMSwgNy4wLCA1LjIsIDYuOCwgOS4wLCA2LjFdXG5wcmludChwZy53aWxjb3hvbihiZWZvcmUsIGFmdGVyLCBhbHRlcm5hdGl2ZT1cInR3by1zaWRlZFwiKSkifQ==
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBXaWxjb3hvbiBzaWduZWQtcmFuazogc2FtZSBzYW1wbGVzIG1lYXN1cmVkIGJlZm9yZSB2cy4gYWZ0ZXJcbmJlZm9yZSA9IFs3LjUsIDYuNCwgMy42LCA1LjEsIDguMiwgNC45XVxuYWZ0ZXIgID0gWzkuMSwgNy4wLCA1LjIsIDYuOCwgOS4wLCA2LjFdXG5wcmludChwZy53aWxjb3hvbihiZWZvcmUsIGFmdGVyLCBhbHRlcm5hdGl2ZT1cInR3by1zaWRlZFwiKSkifQ==
 </script>
 </div>
-<p><em>What about the effect size for these non-parametric tests?</em></p>
-<p>A standard effect size for these three non-parametric tests is the <strong>Common Language Effect Size (CLES)</strong>. The CLES gives the probability a random value from A exceeds a random value from B. A CLES value of 0.5 (or 50%) indicates no effect. Values closer to 0 or 1 have larger effects. In pingouin, the effect size for the non-parametric tests can requested with <code>eftype="CLES"</code> in <code>pg.compute_effsize</code>.</p>
+<section id="what-about-heteroscedasticity-corrections-with-non-parametric-tests" class="level3">
+<h3 class="anchored" data-anchor-id="what-about-heteroscedasticity-corrections-with-non-parametric-tests">What about heteroscedasticity corrections with non-parametric tests?</h3>
+<p>If the variances of the data that is non-normally distributed are significantly different, there are corrections that can be made to non-parametric tests to account for these differences. However, these corrections are beyond the scope of this course.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Levene's test">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -569,11 +578,16 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBXaWxjb3hvbiBzaWduZWQt
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Often students are confused: why would we even perform a Levene’s test if there is no homoscedasticity correction for non-parameteric tests?</p>
-<p>While Bartlett is to assess if modifications to a subsequent test are necessary, Levene’s test is to directly evaluate homoscedasticity.</p>
-<p>Maybe your research question is <em>Which method yields a lower variance in outcome?</em> Then you need a statistical method to evaluate a null hypothesis related directly to comparing variance. If your data is normally distributed, use Barlett’s test, and if the data is non-normally distributed, use Levene’s test.</p>
+<p>Often students are confused: If we are not going to perform corrections to non-parametric tests in this course, when would we even perform a Levene’s test?</p>
+<p>Levene’s test can be necessary to directly evaluate homoscedasticity.</p>
+<p>Maybe your research question is <em>Which method yields a lower variance in outcome?</em> Then you need a statistical method to evaluate a null hypothesis related directly to comparing variance. If your data is normally distributed, use Bartlett’s test, and if the data is non-normally distributed, use Levene’s test.</p>
 </div>
 </div>
+</section>
+<section id="what-about-the-effect-size-for-these-non-parametric-tests" class="level3">
+<h3 class="anchored" data-anchor-id="what-about-the-effect-size-for-these-non-parametric-tests">What about the effect size for these non-parametric tests?</h3>
+<p>A standard effect size for these three non-parametric tests is the <strong>Common Language Effect Size (CLES)</strong>. The CLES gives the probability a random value from A exceeds a random value from B. A CLES value of 0.5 (or 50%) indicates no effect. Values closer to 0 or 1 have larger effects. In pingouin, the effect size for the non-parametric tests can requested with <code>eftype="CLES"</code> in <code>pg.compute_effsize</code>.</p>
+</section>
 <section id="non-parametric-tests-and-power" class="level3">
 <h3 class="anchored" data-anchor-id="non-parametric-tests-and-power">Non-parametric tests and Power</h3>
 <p>Power calculations for non-parametric tests require explicit assumptions about the underlying distribution. Without those assumptions, true sample size calculations are impossible. A common <strong>rule of thumb</strong> is that non-parametric analyses require approximately 15% larger sample sizes than equivalent parametric analyses, but this is a rough approximation and should not replace formal power analysis when it is feasible.</p>
@@ -586,7 +600,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBXaWxjb3hvbiBzaWduZWQt
 <ol type="1">
 <li>Define research question and hypotheses</li>
 <li>Design the experiment (controls and replicates)</li>
-<li>Collect the data</li>
+<li>Collect the data (remove and document any gross errors during experimentation)</li>
 <li>Visualize the data and transform if necessary*</li>
 <li>Determine descriptive statistics and error metrics</li>
 <li>Assess normality</li>

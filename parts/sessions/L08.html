@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-10-05">
+<meta name="dcterms.date" content="2026-12-07">
 
 <title>8. Hypothesis Testing – Introduction to Data Analytics and Python</title>
 <style>
@@ -435,7 +435,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">October 5, 2026</p>
+      <p class="date">December 7, 2026</p>
     </div>
   </div>
   
@@ -600,11 +600,17 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSdW4gdGhpcyBjZWxsIGZp
 <p>The <strong>t-statistic</strong> quantifies how many standard errors the observed difference is from zero (or from the null hypothesis value).</p>
 <p>Mathematically:</p>
 <ul>
-<li>Let <span class="math inline">\(∆\)</span> be the <strong>true</strong> difference between the known value (<span class="math inline">\(\mu\)</span>) and the experimental mean (<span class="math inline">\(\mu_{1}\)</span>): <span class="math inline">\(∆\)</span> = <span class="math inline">\(\mu\)</span> - <span class="math inline">\(\mu_{1}\)</span>.</li>
-<li>Let <span class="math inline">\(\hat{\Delta}\)</span> be the <strong>estimated</strong> difference between the known value and the experimental mean: <span class="math inline">\(\hat{\Delta}\)</span> = <span class="math inline">\(\hat{\mu}\)</span> - <span class="math inline">\(\hat{\mu_1}\)</span>.</li>
+<li>Let <span class="math inline">\(\Delta\)</span> be the <strong>true</strong> difference between the reference value and the population mean of the experimental group: <span class="math inline">\(\Delta = \mu_0 - \mu_1\)</span> (one-sample) or <span class="math inline">\(\Delta = \mu_2 - \mu_1\)</span> (two-sample).</li>
+<li>Let <span class="math inline">\(\hat{\Delta}\)</span> be the <strong>estimated</strong> difference, using the sample mean(s): <span class="math inline">\(\hat{\Delta} = \mu_0 - \bar{x}_1\)</span> (one-sample) or <span class="math inline">\(\hat{\Delta} = \bar{x}_2 - \bar{x}_1\)</span> (two-sample).</li>
 </ul>
-<p><span class="math display">\[t_{stat} = \frac{\bar{\mu} - \bar{\mu}_1}{\sqrt{\dfrac{x\hat{\sigma}^2}{n}}} = \frac{\hat{\Delta}}{\text{SEM}_{\text{pooled}}}\]</span></p>
-<p>Where <span class="math inline">\(x\)</span> is 1 or 2 for the one-sample and two-sample t-test, respectively; and <span class="math inline">\(∆\)</span> = <span class="math inline">\(\mu\)</span> - <span class="math inline">\(\mu_{1}\)</span></p>
+<p><span class="math display">\[t_{stat} = \frac{\hat{\Delta}}{\sqrt{\dfrac{x\,s^2}{n}}} = \frac{\hat{\Delta}}{\text{SE}}\]</span></p>
+<p>Where:</p>
+<ul>
+<li><span class="math inline">\(x = 1\)</span> for the one-sample t-test, and <span class="math inline">\(s^2\)</span> is the sample variance.</li>
+<li><span class="math inline">\(x = 2\)</span> for the two-sample t-test with equal group sizes <span class="math inline">\(n\)</span>, and <span class="math inline">\(s^2\)</span> is the pooled variance, <span class="math inline">\(s_p^2 = \dfrac{s_1^2 + s_2^2}{2}\)</span>. For the two-sample case, <span class="math inline">\(n\)</span> is the size of each group, not the total.</li>
+<li>SE is the standard error of <span class="math inline">\(\hat{\Delta}\)</span>.</li>
+</ul>
+<p><em>Note: this form assumes equal group sizes and equal variances. Unequal sizes only change how the variances are pooled. Unequal variances need a correction (Welch’s t-test), which we will discuss in a later session.</em></p>
 <p>Sometimes it is helpful to visualize what this means in graphical form.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -662,7 +668,7 @@ Important
 <h4 class="anchored" data-anchor-id="the-t-test-in-practice">The t-test in practice</h4>
 <p>Usually, the workflow is as follows:</p>
 <ol start="0" type="1">
-<li>**Generate the alternative and null hypotheses as well as set a threshold.</li>
+<li><strong>Generate the alternative and null hypotheses as well as set a threshold.</strong></li>
 <li>Collect the data.</li>
 <li>Plot the data showing the samples to be compared.</li>
 <li>Inspect the plot visually.</li>
@@ -730,7 +736,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBjaGFuZ2UgdGhlIFwiX19f
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>You can directly extract information from a row and column of a dataframe with the following: <code>df_name.at["row", "column"]</code>. An example is below</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>p_value <span class="op">=</span> result.at[<span class="st">"T_test"</span>, <span class="st">"p_val"</span>]</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>p_value <span class="op">=</span> result.at[<span class="st">"T-test"</span>, <span class="st">"p-val"</span>] <span class="co"># Note: different pg versions may use T_test and p_value instead</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"p-value: </span><span class="sc">{</span>p_value<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> p_value <span class="op">&lt;</span> <span class="fl">0.05</span>:</span>
@@ -773,8 +779,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBvbmUtc2lkZWQsIGluZGVw
 <p>Each statistical test that we will cover in this course holds certain assumptions. It is important to understand these assumptions, so that you know if you need to make variations to the statistical test or change to another statistical test.</p>
 <p>The t-test assumes:</p>
 <ol type="1">
-<li>The data are drawn from a normal (or t-) distribution</li>
-<li>The variances of the two groups are similar (<em>homoscedasticity</em>)</li>
+<li>The data come from normally distributed populations</li>
+<li>The variances of the two groups are similar (<em>homoscedasticity</em>; we will discuss a correction that can be made later in the course.)</li>
 <li>The datasets are sufficiently large to accurately assess normality and homoscedasticity.</li>
 <li>The observations are randomly sampled and independent</li>
 </ol>
@@ -789,7 +795,7 @@ Warning
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>In this session small datasets were used for comparisons owing to the online format. However, with sample sizes less than 20, a correction should normally be applied. We will apply that correction in a later lecture.</p>
+<p>In this session small datasets were used for comparisons owing to the online format. However, with sample sizes (typically &lt; 20), Cohen’s d overestimates the effect size, so a correction to Cohen’s d is applied. This correction will be discussed in the next session.</p>
 </div>
 </div>
 </section>

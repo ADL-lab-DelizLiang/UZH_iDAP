@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-10-05">
+<meta name="dcterms.date" content="2026-12-07">
 
 <title>9. Effect Sizes, p-Values, and Statistical Power – Introduction to Data Analytics and Python</title>
 <style>
@@ -373,7 +373,7 @@ window.Quarto = {
   <li><a href="#power-depends-on-four-parameters" id="toc-power-depends-on-four-parameters" class="nav-link" data-scroll-target="#power-depends-on-four-parameters">Power Depends on Four Parameters</a>
   <ul class="collapse">
   <li><a href="#calculating-required-sample-size" id="toc-calculating-required-sample-size" class="nav-link" data-scroll-target="#calculating-required-sample-size">Calculating Required Sample Size</a></li>
-  <li><a href="#calculating-the-power-of-an-experiment" id="toc-calculating-the-power-of-an-experiment" class="nav-link" data-scroll-target="#calculating-the-power-of-an-experiment">Calculating the power of an experiment</a></li>
+  <li><a href="#power-to-detect-a-meaningful-effect" id="toc-power-to-detect-a-meaningful-effect" class="nav-link" data-scroll-target="#power-to-detect-a-meaningful-effect">Power to detect a meaningful effect</a></li>
   </ul></li>
   <li><a href="#understanding-power" id="toc-understanding-power" class="nav-link" data-scroll-target="#understanding-power">Understanding power</a></li>
   <li><a href="#how-to-gain-power" id="toc-how-to-gain-power" class="nav-link" data-scroll-target="#how-to-gain-power">How to gain power</a></li>
@@ -399,7 +399,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">October 5, 2026</p>
+      <p class="date">December 7, 2026</p>
     </div>
   </div>
   
@@ -421,7 +421,7 @@ window.Quarto = {
 
 </div>
 <script type="pyodide-1-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSdW4gdGhpcyBjZWxsIGZpcnN0XG5pbXBvcnQgbWljcm9waXBcbmF3YWl0IG1pY3JvcGlwLmluc3RhbGwoW1wibnVtcHlcIiwgXCJzY2lweVwiLCBcInBhbmRhc1wiLCBcIm1hdHBsb3RsaWJcIiwgXCJzdGF0c21vZGVsc1wiLCBcInNjaWtpdC1sZWFyblwiLCBcInBhbmRhc19mbGF2b3JcIiwgXCJ0YWJ1bGF0ZVwiXSlcbmF3YWl0IG1pY3JvcGlwLmluc3RhbGwoXCJwaW5nb3Vpbj09MC41LjVcIiwgZGVwcz1GYWxzZSlcbmltcG9ydCBwaW5nb3VpbiBhcyBwZ1xuZnJvbSBzdGF0aXN0aWNzIGltcG9ydCBtZWFuXG5mcm9tIHN0YXRzbW9kZWxzLnN0YXRzLnBvd2VyIGltcG9ydCBUVGVzdEluZFBvd2VyIn0=
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSdW4gdGhpcyBjZWxsIGZpcnN0XG5pbXBvcnQgbWljcm9waXBcbmF3YWl0IG1pY3JvcGlwLmluc3RhbGwoW1wibnVtcHlcIiwgXCJzY2lweVwiLCBcInBhbmRhc1wiLCBcIm1hdHBsb3RsaWJcIiwgXCJzdGF0c21vZGVsc1wiLCBcInNjaWtpdC1sZWFyblwiLCBcInBhbmRhc19mbGF2b3JcIiwgXCJ0YWJ1bGF0ZVwiXSlcbmF3YWl0IG1pY3JvcGlwLmluc3RhbGwoXCJwaW5nb3Vpbj09MC41LjVcIiwgZGVwcz1GYWxzZSlcbmltcG9ydCBwaW5nb3VpbiBhcyBwZ1xuZnJvbSBzdGF0aXN0aWNzIGltcG9ydCBtZWFuXG5mcm9tIHN0YXRzbW9kZWxzLnN0YXRzLnBvd2VyIGltcG9ydCBUVGVzdEluZFBvd2VyXG5pbXBvcnQgbWF0aCJ9
 </script>
 </div>
 </section>
@@ -508,7 +508,7 @@ d = \frac{\hat{\mu}_2 - \hat{\mu}_1}{\sqrt{(s_1^2 + s_2^2)/2}} = \frac{\hat{\Del
 <p>The arbitrary cutoffs for evaluating effect size are often just not relevant to experimental results in chemistry, so these have been removed from the course. Instead, you should consider the values that you obtain relative to similar data.</p>
 </div>
 </div>
-<p>Often with pingouin, when we perform a statistical test, the effect size is included in the output. This is the case for the <a href="https://pingouin-stats.org/generated/pingouin.compute_effsize.html#pingouin.compute_effsize">t-test</a>(target=“blank”).</p>
+<p>Often with pingouin, when we perform a statistical test, the effect size is included in the output. This is the case for the <a href="https://pingouin-stats.org/generated/pingouin.compute_effsize.html#pingouin.compute_effsize" target="blank">t-test</a>.</p>
 <div>
 <div id="pyodide-3" class="exercise-cell">
 
@@ -517,7 +517,7 @@ d = \frac{\hat{\mu}_2 - \hat{\mu}_1}{\sqrt{(s_1^2 + s_2^2)/2}} = \frac{\hat{\Del
 eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoicmVzdWx0ID0gcGcudHRlc3QoY2F0X0EsIGNhdF9CKVxuZGlzcGxheShyZXN1bHQpIn0=
 </script>
 </div>
-<p>Unfortunately, when we directly perform the t-test in pingouin, the effect size metric is fixed as Cohen’s d.&nbsp; Thus, if Hedges’ g is more appropriate, you will need to compute the effect size as indicated below (<a href="https://pingouin-stats.org/generated/pingouin.compute_effsize.html#pingouin.compute_effsize">documentation</a>(target=“blank”)).</p>
+<p>Unfortunately, when we directly perform the t-test in pingouin, the effect size metric is fixed as Cohen’s d.&nbsp; Thus, if Hedges’ g is more appropriate, you will need to compute the effect size as indicated below (<a href="https://pingouin-stats.org/generated/pingouin.compute_effsize.html#pingouin.compute_effsize" target="blank">documentation</a>).</p>
 <div>
 <div id="pyodide-4" class="exercise-cell">
 
@@ -537,7 +537,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZWZmID0gYWJzKHBnLmNvbXB1
 <p><strong>The most common uses of power:</strong></p>
 <ol type="1">
 <li><strong>Prospective (a priori):</strong> after collecting a small preliminary dataset to plan the full experiment to calculate the minimum sample size needed to achieve a target power for the full experiment (given a desired effect size and significance threshold)</li>
-<li><strong>Post-hoc:</strong> after an experiment to assess the power of the study to detect the observed effect</li>
+<li><strong>Post-hoc:</strong> after an experiment to assess the power of the study to detect the observed effect. <em>Note posthoc power calculations are criticized by statistians as circular reasoning. Based on the way it is calculated, what aspect do you think is circular?</em></li>
 </ol>
 <p>The conventional, arbitrary target is 80% power at α = 0.05, but these thresholds are themselves arbitrary.</p>
 <div class="callout callout-style-default callout-warning callout-titled" title="Arbitrary cutoff: power">
@@ -591,20 +591,20 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZWZmID0gYWJzKHBnLmNvbXB1
 <p>If you want to acheive a given power, you can use a selected power value and then calculate the number of replicates needed given the effect size, significance threshold, and the standard deviation.</p>
 <p>For this calculation the equation for a two-sample comparison is</p>
 <p><span class="math display">\[n = \frac{(z_{1-\frac{\alpha}{2}} + z_{1-\beta})^2 \cdot 2s^2}{\delta^2}\]</span></p>
-<p>where δ is the minimum detectable difference between means, <span class="math inline">\(s\)</span> is the estimated standard deviation, and <span class="math inline">\(z_{1-\frac{\alpha}{2}}\)</span> and <span class="math inline">\(z_{1-\beta}\)</span> are derived from the probability density function. In practice, this calculation is always done with software.</p>
+<p>where δ is the minimum detectable difference between means, <span class="math inline">\(s\)</span> is the estimated standard deviation, and <span class="math inline">\(z_{1-\frac{\alpha}{2}}\)</span> and <span class="math inline">\(z_{1-\beta}\)</span> are quantiles of the standard normal distribution (specifically the percent point function, PPF. However, we will not discuss this function in detail in this course). In practice, this calculation is always done with software.</p>
 <p>For this course, I would suggest using a tool from statsmodels <a href="https://www.statsmodels.org/devel/generated/statsmodels.stats.power.TTestIndPower.solve_power.html" target="blank">TTestIndPower().solve_power</a>.</p>
 <div>
 <div id="pyodide-5" class="exercise-cell">
 
 </div>
 <script type="pyodide-5-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyByZXBsaWNhdGVzIHBlciBncm91cCBuZWVkZWQgZm9yIDgwJSBwb3dlciAoc3RhdHNtb2RlbHMgc29sdmVzIGZvciBuIHJlbGlhYmx5KVxubl9uZWVkZWQgPSBUVGVzdEluZFBvd2VyKCkuc29sdmVfcG93ZXIoZWZmZWN0X3NpemU9ZWZmLCBhbHBoYT0wLjA1LCBwb3dlcj0wLjgwLFxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgYWx0ZXJuYXRpdmU9XCJ0d28tc2lkZWRcIilcbnByaW50KGZcIm4gcGVyIGdyb3VwIGZvciA4MCUgcG93ZXI6IHtuX25lZWRlZDouMGZ9XCIpIn0=
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyByZXBsaWNhdGVzIHBlciBncm91cCBuZWVkZWQgZm9yIDgwJSBwb3dlciAoc3RhdHNtb2RlbHMgc29sdmVzIGZvciBuIHJlbGlhYmx5KVxubl9uZWVkZWQgPSBUVGVzdEluZFBvd2VyKCkuc29sdmVfcG93ZXIoZWZmZWN0X3NpemU9ZWZmLCBhbHBoYT0wLjA1LCBwb3dlcj0wLjgwLFxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgYWx0ZXJuYXRpdmU9XCJ0d28tc2lkZWRcIilcbnByaW50KGZcIm4gcGVyIGdyb3VwIGZvciA4MCUgcG93ZXI6IHttYXRoLmNlaWwobl9uZWVkZWQpfVwiKSAjIHJvdW5kIHVwIn0=
 </script>
 </div>
 <p>A critical point: to calculate the required sample size, you need an estimate of both the expected effect size (δ) and the standard deviation (<span class="math inline">\(s\)</span>). <em>This is one reason why exploratory experiments are necessary before confirmatory studies!</em> There is no way to calculate a meaningful sample size without some prior knowledge of the system.</p>
 </section>
-<section id="calculating-the-power-of-an-experiment" class="level3">
-<h3 class="anchored" data-anchor-id="calculating-the-power-of-an-experiment">Calculating the power of an experiment</h3>
+<section id="power-to-detect-a-meaningful-effect" class="level3">
+<h3 class="anchored" data-anchor-id="power-to-detect-a-meaningful-effect">Power to detect a meaningful effect</h3>
 <p>To calculate the power of an experiment, you need the sample size, effect size, significance threshold, and standard deviation.</p>
 <p>This calculation can be done directly in pingouin from the input data.</p>
 <div>
@@ -624,10 +624,10 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBwb3dlciBhdCB0aGUgY3Vy
 <section id="how-to-gain-power" class="level2">
 <h2 class="anchored" data-anchor-id="how-to-gain-power">How to gain power</h2>
 <ol type="1">
-<li><strong>Increase sample size</strong> — most direct, but limited by cost and practicality</li>
-<li><strong>Reduce measurement variability</strong> — better controls, more standardized protocols</li>
-<li><strong>Simplify the research question</strong> — a one-tailed test halves the p-value compared to a two-tailed test for the same direction of effect</li>
-<li><strong>Data blocking</strong> — grouping replicates to remove a known source of variability (covered in Session 17)</li>
+<li><strong>Increase sample size</strong>: most direct, but limited by cost and practicality</li>
+<li><strong>Reduce measurement variability</strong>: better controls, more standardized protocols</li>
+<li><strong>Simplify the research question</strong>: a one-tailed test halves the p-value compared to a two-tailed test for the same direction of effect</li>
+<li><strong>Data blocking</strong>: grouping replicates to remove a known source of variability (no longer covered in this course)</li>
 </ol>
 </section>
 <section id="further-reading" class="level2">

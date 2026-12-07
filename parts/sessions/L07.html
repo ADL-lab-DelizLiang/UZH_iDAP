@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-10-07">
+<meta name="dcterms.date" content="2026-12-07">
 
 <title>7. Statistics by Estimation – Introduction to Data Analytics and Python</title>
 <style>
@@ -428,7 +428,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">October 7, 2026</p>
+      <p class="date">December 7, 2026</p>
     </div>
   </div>
   
@@ -518,7 +518,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZGF0YSA9IFs3OC4yLCA4Mi4x
 </section>
 <section id="standard-error-of-the-mean-sem" class="level3">
 <h3 class="anchored" data-anchor-id="standard-error-of-the-mean-sem">Standard Error of the Mean (SEM)</h3>
-<p>The SEM describes how precisely the sample mean estimates the sample data.</p>
+<p>The SEM describes how precisely the sample mean estimates the population mean.</p>
 <p><span class="math display">\[\text{SEM} = \frac{s}{\sqrt{n}}\]</span></p>
 <ul>
 <li>Describes the <strong>precision of the estimated mean</strong>, not the variability of the data.</li>
@@ -609,12 +609,12 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZGF0YSA9IFs3OC4yLCA4Mi4x
 </section>
 <section id="mathematics-of-cis" class="level4">
 <h4 class="anchored" data-anchor-id="mathematics-of-cis">Mathematics of CIs</h4>
-<p>For the data from a <strong>normal distribution</strong>, the 95% CI for the mean is:</p>
+<p>If the population SD (<span class="math inline">\(\sigma\)</span>) is known, the 95% CI for the mean is:</p>
 <p><span class="math display">\[\text{CI} = \bar{x} \pm z \cdot \text{SEM}\]</span></p>
-<p>where <span class="math inline">\(z\)</span> is the critical value from the z-distribution with <span class="math inline">\(n-1\)</span> degrees of freedom.</p>
-<p>For data from a <strong>t-distribution</strong>, the 95% CI for the mean is:</p>
+<p>where <span class="math inline">\(z\)</span> is the critical value from the normal distribution.</p>
+<p>In practice, <span class="math inline">\(\sigma\)</span> is unknown, so we estimate <span class="math inline">\(\sigma\)</span> by s, and use the <strong>t-distribution</strong>, and the 95% CI for the mean is:</p>
 <p><span class="math display">\[\text{CI} = \bar{x} \pm t_{\alpha/2,\, n-1} \cdot \text{SEM}\]</span></p>
-<p>where <span class="math inline">\(t_{\alpha/2,\,n-1}\)</span> is the critical value from the t-distribution with <span class="math inline">\(n-1\)</span> degrees of freedom (for a 95% CI, <span class="math inline">\(\alpha = 0.05\)</span>, so <span class="math inline">\(t_{0.025,\,n-1}\)</span>).</p>
+<p><em>Why are the two CIs different?</em> The t-based CI is wider because it includes the extra uncertainty from estimating <span class="math inline">\(\sigma\)</span> with s. As n grows, t approaches z.</p>
 <p>Both <span class="math inline">\(z\)</span> and <span class="math inline">\(t_{\alpha/2,\,n-1}\)</span> can be found in look up tables, but in practice, we don’t calculate the CIs by hand, we use a computer that can determine these values.</p>
 <p>Below is an example of how we can calculate the CI for a dataset using scipy’s tool for confidence intervals.</p>
 <div>
@@ -622,7 +622,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZGF0YSA9IFs3OC4yLCA4Mi4x
 
 </div>
 <script type="pyodide-6-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZGF0YSA9IFs3OC4yLCA4Mi4xLCA3OS41LCA4NS4zLCA4My45LCA3OS44LCA3Ny40LCA4MS42LCA4MC4xLCA3Ni41XVxuXG4jIG5vdGU6IGJvdGggXCJkZlwiIGFuZCBcImRvZlwiIGFyZSB1c2VkIGZvciBkZWdyZWVzIG9mIGZyZWVkb21cbmNpOTUgPSBzcHN0YXRzLnQuaW50ZXJ2YWwoY29uZmlkZW5jZT0wLjk1LCBkZj1sZW4oZGF0YSkgLSAxKVxuXG5wcmludChjaTk1KVxuXG5wcmludChmXCI5NSUgQ0kgbG93ZXI6IHtweXN0YXRzLm1lYW4oZGF0YSk6LjJmfSArIHtjaTk1WzBdOi4yZn1cIilcbnByaW50KGZcIjk1JSBDSSB1cHBlcjoge3B5c3RhdHMubWVhbihkYXRhKTouMmZ9ICsge2NpOTVbMV06LjJmfVwiKSJ9
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZGF0YSA9IFs3OC4yLCA4Mi4xLCA3OS41LCA4NS4zLCA4My45LCA3OS44LCA3Ny40LCA4MS42LCA4MC4xLCA3Ni41XVxuXG4jIG5vdGU6IGJvdGggXCJkZlwiIGFuZCBcImRvZlwiIGFyZSB1c2VkIGZvciBkZWdyZWVzIG9mIGZyZWVkb21cbmNpOTUgPSBzcHN0YXRzLnQuaW50ZXJ2YWwoY29uZmlkZW5jZT0wLjk1LCBkZj1sZW4oZGF0YSkgLSAxLFxuICAgICAgICAgICAgICAgICAgICAgICAgICBsb2M9cHlzdGF0cy5tZWFuKGRhdGEpLCBzY2FsZT1zcHN0YXRzLnNlbShkYXRhKSlcblxucHJpbnQoY2k5NSlcblxucHJpbnQoZlwiOTUlIENJIGxvd2VyOiB7Y2k5NVswXTouMmZ9XCIpXG5wcmludChmXCI5NSUgQ0kgdXBwZXI6IHtjaTk1WzFdOi4yZn1cIikifQ==
 </script>
 </div>
 <p><strong>Refresher</strong>: why is it <code>ci95[0]</code> and <code>ci95[1]</code>? what is this doing? Hint: what does <code>print(ci95)</code> show: a scalar variable or a more complex output? Do you remember how to check the “type” of a variable</p>
@@ -709,7 +709,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiXG4jIEFERCBZT1VSIENPREUg
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> power_function(number, power<span class="op">=</span><span class="dv">2</span>):`</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> power_function(number, power<span class="op">=</span><span class="dv">2</span>):</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> number <span class="op">**</span> power</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><em>NOTE</em>: in the function definition line, parameters that have default values must come after parameters without default values.</p>
 </div>
@@ -755,7 +755,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZGF0YSA9IFs3OC4yLCA4Mi4x
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    mean <span class="op">=</span> pystats.mean(dataset)</span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    stdev <span class="op">=</span> pystats.stdev(dataset)</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    sem <span class="op">=</span> spstats.sem(dataset)</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    ci_lower_upper <span class="op">=</span> spstats.t.interval(confidence<span class="op">=</span>confidence, df<span class="op">=</span>n<span class="op">-</span><span class="dv">1</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    ci_lower_upper <span class="op">=</span> spstats.t.interval(confidence<span class="op">=</span>confidence, df<span class="op">=</span>n<span class="op">-</span><span class="dv">1</span>, loc<span class="op">=</span>mean, scale<span class="op">=</span>sem)</span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {</span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">"n"</span>: n,</span>
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">"mean"</span>: mean, </span>

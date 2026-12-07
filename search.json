@@ -342,8 +342,8 @@
     "objectID": "parts/sessions/L02.html#in-person-session",
     "href": "parts/sessions/L02.html#in-person-session",
     "title": "2. Experimental Design",
-    "section": "In person session",
-    "text": "In person session\nTBD",
+    "section": "In-person session",
+    "text": "In-person session\nSee OLAT",
     "crumbs": [
       "Foundations",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>2. Experimental Design</span>"
@@ -473,8 +473,8 @@
     "objectID": "parts/sessions/L03.html#in-person-session",
     "href": "parts/sessions/L03.html#in-person-session",
     "title": "3. Descriptive Statistics",
-    "section": "In person session",
-    "text": "In person session\nTBD",
+    "section": "In-person session",
+    "text": "In-person session\nSee OLAT",
     "crumbs": [
       "Describing Data",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>3. Descriptive Statistics</span>"
@@ -583,8 +583,8 @@
     "objectID": "parts/sessions/L04.html#in-person-session",
     "href": "parts/sessions/L04.html#in-person-session",
     "title": "4. Probability: Frequentist",
-    "section": "In person session",
-    "text": "In person session\nTBD",
+    "section": "In-person session",
+    "text": "In-person session\nSee OLAT",
     "crumbs": [
       "Describing Data",
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>4. Probability: Frequentist</span>"
@@ -770,8 +770,8 @@
     "objectID": "parts/sessions/L05.html#in-person-session",
     "href": "parts/sessions/L05.html#in-person-session",
     "title": "5. Probability: Frequentist (cont) and Bayesian",
-    "section": "In person session",
-    "text": "In person session\nTBD",
+    "section": "In-person session",
+    "text": "In-person session\nSee OLAT",
     "crumbs": [
       "Describing Data",
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>5. Probability: Frequentist (cont) and Bayesian</span>"
@@ -891,8 +891,8 @@
     "objectID": "parts/sessions/L06.html#in-person-session",
     "href": "parts/sessions/L06.html#in-person-session",
     "title": "6. Data Visualization",
-    "section": "In person session",
-    "text": "In person session\nTBD",
+    "section": "In-person session",
+    "text": "In-person session\nSee OLAT",
     "crumbs": [
       "Describing Data",
       "<span class='chapter-number'>8</span>  <span class='chapter-title'>6. Data Visualization</span>"
@@ -954,11 +954,11 @@
     ]
   },
   {
-    "objectID": "parts/sessions/L07.html#practice",
-    "href": "parts/sessions/L07.html#practice",
+    "objectID": "parts/sessions/L07.html#in-person-session",
+    "href": "parts/sessions/L07.html#in-person-session",
     "title": "7. Statistics by Estimation",
-    "section": "Practice",
-    "text": "Practice\nThe exercises for this session are provided as a Jupyter notebook on OLAT. Try calling estimate() on one of your own datasets, and confirm the SEM equals StDev / sqrt(n).",
+    "section": "In-person session",
+    "text": "In-person session\nSee OLAT",
     "crumbs": [
       "Describing Data",
       "<span class='chapter-number'>9</span>  <span class='chapter-title'>7. Statistics by Estimation</span>"
@@ -1085,11 +1085,11 @@
     ]
   },
   {
-    "objectID": "parts/sessions/L08.html#in-person",
-    "href": "parts/sessions/L08.html#in-person",
+    "objectID": "parts/sessions/L08.html#in-person-session",
+    "href": "parts/sessions/L08.html#in-person-session",
     "title": "8. Hypothesis Testing",
-    "section": "In person",
-    "text": "In person\nTBD",
+    "section": "In-person session",
+    "text": "In-person session\nSee OLAT",
     "crumbs": [
       "Inferential Statistics",
       "<span class='chapter-number'>10</span>  <span class='chapter-title'>8. Hypothesis Testing</span>"
@@ -1195,11 +1195,11 @@
     ]
   },
   {
-    "objectID": "parts/sessions/L09.html#in-person",
-    "href": "parts/sessions/L09.html#in-person",
+    "objectID": "parts/sessions/L09.html#in-person-session",
+    "href": "parts/sessions/L09.html#in-person-session",
     "title": "9. Effect Sizes, p-Values, and Statistical Power",
-    "section": "In person",
-    "text": "In person\nTBD",
+    "section": "In-person session",
+    "text": "In-person session\nSee OLAT",
     "crumbs": [
       "Inferential Statistics",
       "<span class='chapter-number'>11</span>  <span class='chapter-title'>9. Effect Sizes, p-Values, and Statistical Power</span>"
@@ -1294,11 +1294,11 @@
     ]
   },
   {
-    "objectID": "parts/sessions/L10.html#in-person",
-    "href": "parts/sessions/L10.html#in-person",
+    "objectID": "parts/sessions/L10.html#in-person-session",
+    "href": "parts/sessions/L10.html#in-person-session",
     "title": "10. Comparing more than two samples",
-    "section": "In Person",
-    "text": "In Person\nTBD",
+    "section": "In-person session",
+    "text": "In-person session\nSee OLAT",
     "crumbs": [
       "Inferential Statistics",
       "<span class='chapter-number'>12</span>  <span class='chapter-title'>10. Comparing more than two samples</span>"
@@ -1382,11 +1382,11 @@
     ]
   },
   {
-    "objectID": "parts/sessions/L11.html#in-person",
-    "href": "parts/sessions/L11.html#in-person",
+    "objectID": "parts/sessions/L11.html#in-person-session",
+    "href": "parts/sessions/L11.html#in-person-session",
     "title": "11. Non-normal data",
-    "section": "In Person",
-    "text": "In Person\nTBD",
+    "section": "In-person session",
+    "text": "In-person session\nSee OLAT",
     "crumbs": [
       "Inferential Statistics",
       "<span class='chapter-number'>13</span>  <span class='chapter-title'>11. Non-normal data</span>"
@@ -1437,11 +1437,11 @@
     ]
   },
   {
-    "objectID": "parts/sessions/L12.html#in-person",
-    "href": "parts/sessions/L12.html#in-person",
+    "objectID": "parts/sessions/L12.html#in-person-session",
+    "href": "parts/sessions/L12.html#in-person-session",
     "title": "12. Outliers and Transformations",
-    "section": "In Person",
-    "text": "In Person\nTBD",
+    "section": "In-person session",
+    "text": "In-person session\nSee OLAT",
     "crumbs": [
       "Inferential Statistics",
       "<span class='chapter-number'>14</span>  <span class='chapter-title'>12. Outliers  and Transformations</span>"
@@ -1605,8 +1605,8 @@
     "objectID": "parts/sessions/L14.html#in-person-session",
     "href": "parts/sessions/L14.html#in-person-session",
     "title": "14. Bayesian Statistics: An Alternative to Hypothesis Testing",
-    "section": "In Person Session",
-    "text": "In Person Session\nTBD",
+    "section": "In-person session",
+    "text": "In-person session\nSee OLAT",
     "crumbs": [
       "Inferential Statistics",
       "<span class='chapter-number'>16</span>  <span class='chapter-title'>14. Bayesian Statistics: An Alternative to Hypothesis Testing</span>"
@@ -1677,11 +1677,11 @@
     ]
   },
   {
-    "objectID": "parts/sessions/L19.html#in-person",
-    "href": "parts/sessions/L19.html#in-person",
+    "objectID": "parts/sessions/L19.html#in-person-session",
+    "href": "parts/sessions/L19.html#in-person-session",
     "title": "19. Correlation and Simple Linear Regression",
-    "section": "In Person",
-    "text": "In Person\nTBD",
+    "section": "In-person session",
+    "text": "In-person session\nSee OLAT",
     "crumbs": [
       "Modeling & Regression",
       "<span class='chapter-number'>18</span>  <span class='chapter-title'>19. Correlation and Simple Linear Regression</span>"
@@ -1732,11 +1732,11 @@
     ]
   },
   {
-    "objectID": "parts/sessions/L20.html#in-person",
-    "href": "parts/sessions/L20.html#in-person",
+    "objectID": "parts/sessions/L20.html#in-person-session",
+    "href": "parts/sessions/L20.html#in-person-session",
     "title": "20. Multiple Linear Regression and Model Comparison",
-    "section": "In person",
-    "text": "In person\nTBD",
+    "section": "In-person session",
+    "text": "In-person session\nSee OLAT",
     "crumbs": [
       "Modeling & Regression",
       "<span class='chapter-number'>19</span>  <span class='chapter-title'>20. Multiple Linear Regression and Model Comparison</span>"
@@ -1809,11 +1809,11 @@
     ]
   },
   {
-    "objectID": "parts/sessions/L21.html#in-person",
-    "href": "parts/sessions/L21.html#in-person",
+    "objectID": "parts/sessions/L21.html#in-person-session",
+    "href": "parts/sessions/L21.html#in-person-session",
     "title": "21. Nonlinear Regression",
-    "section": "In Person",
-    "text": "In Person\nTBD",
+    "section": "In-person session",
+    "text": "In-person session\nSee OLAT",
     "crumbs": [
       "Modeling & Regression",
       "<span class='chapter-number'>20</span>  <span class='chapter-title'>21. Nonlinear Regression</span>"
@@ -1908,11 +1908,11 @@
     ]
   },
   {
-    "objectID": "parts/sessions/L22.html#in-person",
-    "href": "parts/sessions/L22.html#in-person",
+    "objectID": "parts/sessions/L22.html#in-person-session",
+    "href": "parts/sessions/L22.html#in-person-session",
     "title": "22. Analysis of Categorical and Discrete Outcomes",
-    "section": "In Person",
-    "text": "In Person\nTBD",
+    "section": "In-person session",
+    "text": "In-person session\nSee OLAT",
     "crumbs": [
       "Modeling & Regression",
       "<span class='chapter-number'>21</span>  <span class='chapter-title'>22. Analysis of Categorical and Discrete Outcomes</span>"
@@ -2044,6 +2044,17 @@
     "title": "24. Multivariate Analysis",
     "section": "Python: MANOVA",
     "text": "Python: MANOVA\n\nThe data\nEighteen supported metal catalysts, six each on silica, alumina and carbon. For every run we measured conversion and selectivity, and we know the metal loading.\n\n\n\n\n\n\nThe two outcomes are strongly negatively correlated (r ≈ −0.93), and the supports sit in different regions of the plot.\n\n\nMANOVA: does the support affect conversion and selectivity jointly?\n\n\n\n\n\n\nAll four statistics agree (Pillai’s trace: p &lt; 0.001). The support affects the two outcomes jointly. Pillai’s trace can be larger than 1; its maximum is the number of outcomes (here 2).\n\n\nFollow-up: one ANOVA per outcome\n\n\n\n\n\n\nBoth outcomes differ between supports. Post-hoc tests (Session 10) would then show which supports differ: carbon gives the highest conversion, alumina the highest selectivity.\n\n\nMANCOVA (optional): adding metal loading as a covariate\n\n\n\n\n\n\nThe support effect remains clear after accounting for metal loading (Pillai’s trace: p &lt; 0.001), and metal loading itself also affects the outcomes (p ≈ 0.02). As with ANCOVA, check that the covariate has similar slopes in every group before relying on this model.\n\n\n\n\n\n\n\nTipKey takeaways\n\n\n\n\nANCOVA: one continuous outcome, one categorical factor plus one continuous covariate. It compares the groups at a common value of the covariate (adjusted means) and removes covariate-related noise, so it can find effects a plain ANOVA misses.\nBefore ANCOVA, check homogeneity of regression slopes (the group × covariate interaction should not be significant), plus linearity and the usual ANOVA assumptions. Report adjusted means and \\(\\eta^2\\).\nMANOVA: several correlated continuous outcomes, one or more categorical factors. One joint test instead of many ANOVAs, which keeps the Type I error rate under control. Report Pillai’s trace.\nMANCOVA: MANOVA plus a continuous covariate.\nAfter a significant MANOVA, follow up with one ANOVA per outcome, then post-hoc tests.",
+    "crumbs": [
+      "Advanced Analysis",
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>24. Multivariate Analysis</span>"
+    ]
+  },
+  {
+    "objectID": "parts/sessions/L24.html#in-person-session",
+    "href": "parts/sessions/L24.html#in-person-session",
+    "title": "24. Multivariate Analysis",
+    "section": "In-person session",
+    "text": "In-person session\nSee OLAT",
     "crumbs": [
       "Advanced Analysis",
       "<span class='chapter-number'>23</span>  <span class='chapter-title'>24. Multivariate Analysis</span>"

@@ -1,0 +1,8 @@
+---
+title: "Practice Final Exam"
+engine: markdown
+---
+
+The practice final exam covers Sessions 1-24. The time alloted is 2 h. A basic calculator is permitted.
+
+[Download the Practice Final Exam (PDF)](practice_final_exam.pdf){download="practice_final_exam.pdf"}

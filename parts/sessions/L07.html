@@ -615,6 +615,12 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZGF0YSA9IFs3OC4yLCA4Mi4x
 <p>In practice, <span class="math inline">\(\sigma\)</span> is unknown, so we estimate <span class="math inline">\(\sigma\)</span> by s, and use the <strong>t-distribution</strong>, and the 95% CI for the mean is:</p>
 <p><span class="math display">\[\text{CI} = \bar{x} \pm t_{\alpha/2,\, n-1} \cdot \text{SEM}\]</span></p>
 <p><em>Why are the two CIs different?</em> The t-based CI is wider because it includes the extra uncertainty from estimating <span class="math inline">\(\sigma\)</span> with s. As n grows, t approaches z.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/statistics/L07/images/L07_S12_CI_n.png" class="img-fluid figure-img"></p>
+<figcaption>Distribution and CI</figcaption>
+</figure>
+</div>
 <p>Both <span class="math inline">\(z\)</span> and <span class="math inline">\(t_{\alpha/2,\,n-1}\)</span> can be found in look up tables, but in practice, we don’t calculate the CIs by hand, we use a computer that can determine these values.</p>
 <p>Below is an example of how we can calculate the CI for a dataset using scipy’s tool for confidence intervals.</p>
 <div>
@@ -638,14 +644,6 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZGF0YSA9IFs3OC4yLCA4Mi4x
 <div class="callout-body-container callout-body">
 <p>In this course, we will not cover the mathematics behind CI calculations, but if you are interested the relevant information can be found through researching the cumulative distribution function (CDF) and the percent point function (PPF).</p>
 </div>
-</div>
-<p><em>Why are CIs different for the normal distribution and the t-distribution?</em></p>
-<p>If we think back to the normal distribution and the t-distribution, they have different shapes. Thus the math used to describe the expected shape of the dataset is different.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../images/statistics/L07/images/L07_S12_CI_n.png" class="img-fluid figure-img"></p>
-<figcaption>Distribution and CI</figcaption>
-</figure>
 </div>
 <hr>
 </section>

@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-10-15">
+<meta name="dcterms.date" content="2026-12-07">
 
 <title>Reference sheet: Choosing a Statistical Test – Introduction to Data Analytics and Python</title>
 <style>
@@ -81,6 +81,35 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
 <link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -287,7 +316,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../parts/sessions/L24.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">24. Multivariate Analysis and Dimensionality reduction</span></a>
+  <a href="../parts/sessions/L24.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">24. Multivariate Analysis</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,8 +357,23 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-decision-tree" id="toc-the-decision-tree" class="nav-link active" data-scroll-target="#the-decision-tree">1. The decision tree</a></li>
+  <li><a href="#check-the-assumptions-then-choose-the-version-of-the-test" id="toc-check-the-assumptions-then-choose-the-version-of-the-test" class="nav-link" data-scroll-target="#check-the-assumptions-then-choose-the-version-of-the-test">2. Check the assumptions, then choose the version of the test</a></li>
+  <li><a href="#outliers" id="toc-outliers" class="nav-link" data-scroll-target="#outliers">3. Outliers</a></li>
+  <li><a href="#effect-sizes" id="toc-effect-sizes" class="nav-link" data-scroll-target="#effect-sizes">4. Effect sizes</a></li>
+  <li><a href="#power-and-bayes-factors" id="toc-power-and-bayes-factors" class="nav-link" data-scroll-target="#power-and-bayes-factors">5. Power and Bayes factors</a></li>
+  <li><a href="#uncertainty-and-goodness-of-fit" id="toc-uncertainty-and-goodness-of-fit" class="nav-link" data-scroll-target="#uncertainty-and-goodness-of-fit">6. Uncertainty and goodness of fit</a></li>
+  <li><a href="#multiple-comparisons" id="toc-multiple-comparisons" class="nav-link" data-scroll-target="#multiple-comparisons">7. Multiple comparisons</a></li>
+  <li><a href="#the-analysis-workflow-discrete-or-categorical-inputs" id="toc-the-analysis-workflow-discrete-or-categorical-inputs" class="nav-link" data-scroll-target="#the-analysis-workflow-discrete-or-categorical-inputs">8. The analysis workflow (discrete or categorical inputs)</a></li>
+  <li><a href="#key-formulas" id="toc-key-formulas" class="nav-link" data-scroll-target="#key-formulas">9. Key formulas</a></li>
+  <li><a href="#python-quick-reference" id="toc-python-quick-reference" class="nav-link" data-scroll-target="#python-quick-reference">10. Python quick reference</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -347,7 +391,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">October 15, 2026</p>
+      <p class="date">December 7, 2026</p>
     </div>
   </div>
   
@@ -359,19 +403,437 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<p>This page gathers the decision logic and key formulas from across the course in one place. It is recommended as a lookup tool when studying for the exam. You do not need to memorize the formulas or the Python calls; you need to know <strong>which method fits which data, what to check first, and how to read the result</strong>.</p>
+<p><em>Please note that this reference is a general reference and does not discuss some topics that might be seen as “exceptions” that were mentioned in detail in their respective sections.</em></p>
+<section id="the-decision-tree" class="level2">
+<h2 class="anchored" data-anchor-id="the-decision-tree">1. The decision tree</h2>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart TD
+    A([What is your OUTCOME?]) --&gt; B[One continuous outcome]
+    A --&gt; M[Several continuous outcomes,&lt;br/&gt;analyzed together]
+    A --&gt; C[Categorical outcome]
+
+    B --&gt; D{What are the inputs?}
+    D --&gt;|Categorical groups| E{How many groups?}
+    D --&gt;|Categorical + continuous covariate| AC[ANCOVA]
+    D --&gt;|Continuous| F{Shape of the relationship?}
+
+    E --&gt;|2 groups| E1[t-test]
+    E --&gt;|3 or more groups,&lt;br/&gt;or several factors| E2[ANOVA + post-hoc test]
+
+    F --&gt;|Linear| F1[Linear / multiple regression]
+    F --&gt;|Nonlinear| F2[Nonlinear regression]
+
+    M --&gt;|Categorical inputs| M1[MANOVA]
+    M --&gt;|Categorical + continuous covariate| M2[MANCOVA]
+
+    C --&gt; G{What are the inputs?}
+    G --&gt;|Continuous| G1[Logistic regression]
+    G --&gt;|2 categorical variables| G2[Chi-squared test]
+    G --&gt;|3 or more categorical variables| G3[Log-linear model]
+</pre>
 </div>
-<div class="callout-title-container flex-fill">
-Note
+<p></p></figure><p></p>
 </div>
 </div>
-<div class="callout-body-container callout-body">
-<p>This section will be released later in the semester.</p>
 </div>
-</div>
+<hr>
+</section>
+<section id="check-the-assumptions-then-choose-the-version-of-the-test" class="level2">
+<h2 class="anchored" data-anchor-id="check-the-assumptions-then-choose-the-version-of-the-test">2. Check the assumptions, then choose the version of the test</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>How</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Normality</td>
+<td>Q-Q plot, Shapiro–Wilk</td>
+<td>Shapiro–Wilk is unreliable at very small and very large n: always look at the plot too</td>
+</tr>
+<tr class="even">
+<td>Equal variances</td>
+<td>Bartlett (normal data), Levene (more robust when normality is uncertain)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Independence</td>
+<td>From the design</td>
+<td>Paired / repeated measurements need paired tests</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situation</th>
+<th>2 independent groups</th>
+<th>2 paired measurements</th>
+<th>3 or more groups</th>
+<th>Post-hoc test after ANOVA</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Normal, equal variances, equal n</td>
+<td>t-test</td>
+<td>Paired t-test</td>
+<td>ANOVA</td>
+<td>Tukey</td>
+</tr>
+<tr class="even">
+<td>Normal, <strong>unequal variances or unequal n</strong></td>
+<td><strong>Welch</strong> t-test</td>
+<td>Paired t-test</td>
+<td><strong>Welch</strong> ANOVA</td>
+<td>Games–Howell</td>
+</tr>
+<tr class="odd">
+<td><strong>Non-normal</strong></td>
+<td>Mann–Whitney U</td>
+<td>Wilcoxon signed-rank</td>
+<td>Kruskal–Wallis</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Choose the test <strong>before</strong> looking at the results. Switching tests to reach significance is p-hacking.</li>
+</ul>
+<hr>
+</section>
+<section id="outliers" class="level2">
+<h2 class="anchored" data-anchor-id="outliers">3. Outliers</h2>
+<ol type="1">
+<li><strong>Gross errors first.</strong> Remove values with a known, documented gross error (for example a recorded balance error or a failed run), ideally while collecting the data. Do not remove values just because they are inconvenient.</li>
+<li><strong>Assess normality.</strong> If the data are normal, go on to the variance check.</li>
+<li><strong>If the data are non-normal, test for outliers.</strong> Options: a box plot or Q-Q plot; the inner fences (<span class="math inline">\(Q1 − 1.5 × IQR\)</span>, <span class="math inline">\(Q3 + 1.5 × IQR\)</span>); the <strong>median absolute deviation (MAD) rule</strong> (robust, finds several outliers); Grubbs’ test (one outlier at a time, uses the mean).</li>
+<li>If you remove a value: re-assess normality and variance, but <strong>do not run outlier detection again</strong> (that inflates the false discovery rate).</li>
+<li>Report every removed value and the reason.</li>
+</ol>
+<hr>
+</section>
+<section id="effect-sizes" class="level2">
+<h2 class="anchored" data-anchor-id="effect-sizes">4. Effect sizes</h2>
+<p>Always report an effect size with the p-value. The p-value tells you whether an effect is detectable with your data; the effect size tells you how large it is.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>Effect size</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>t-test, larger samples (n &gt; ~20 per group)</td>
+<td>Cohen’s d</td>
+<td>difference in means / pooled SD</td>
+</tr>
+<tr class="even">
+<td>t-test, small samples (typical in chemistry)</td>
+<td>Hedges’ g</td>
+<td>Cohen’s d with a small-sample correction</td>
+</tr>
+<tr class="odd">
+<td>ANOVA, ANCOVA</td>
+<td><span class="math inline">\(\eta^2\)</span> (eta-squared) = SS_effect / SS_total</td>
+<td>share of the total variation explained by the factor; overestimates the effect at small n (<span class="math inline">\(\omega^2\)</span> corrects this but is not available in many packages)</td>
+</tr>
+<tr class="even">
+<td>Non-parametric tests</td>
+<td>CLES</td>
+<td>probability that a random value from A exceeds one from B; 0.5 = no effect</td>
+</tr>
+<tr class="odd">
+<td>Chi-squared</td>
+<td>Cramér’s V</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Correlation / regression</td>
+<td>r, <span class="math inline">\(R^2\)</span></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="power-and-bayes-factors" class="level2">
+<h2 class="anchored" data-anchor-id="power-and-bayes-factors">5. Power and Bayes factors</h2>
+<ul>
+<li><strong>Power</strong> (1 − <span class="math inline">\(\beta\)</span>) is the probability of detecting a true effect of a given size. It depends on <strong>sample size, effect size, α and the standard deviation</strong>.</li>
+<li>A priori power calculations can be completed <strong>before</strong> the full confirmatory experiment, to choose the sample size, typically from an exploratory dataset.</li>
+<li>The 80% power target is a convention, not a rule.</li>
+<li><strong>Bayes factor</strong> <span class="math inline">\(BF_{10}\)</span> = how much more likely the data are under <span class="math inline">\(H_1\)</span> than under <span class="math inline">\(H_0\)</span>. <span class="math inline">\(BF_{10}\)</span> = 10: ten times more likely under <span class="math inline">\(H_1\)</span>. <span class="math inline">\(BF_{10}\)</span> = 1: no evidence either way. <span class="math inline">\(BF_{10}\)</span> = 0.1: evidence <strong>for</strong> <span class="math inline">\(H_0\)</span>, which a p-value cannot give.</li>
+</ul>
+<hr>
+</section>
+<section id="uncertainty-and-goodness-of-fit" class="level2">
+<h2 class="anchored" data-anchor-id="uncertainty-and-goodness-of-fit">6. Uncertainty and goodness of fit</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Measures</th>
+<th>Use for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Standard deviation (s)</td>
+<td>spread of individual values</td>
+<td>describing the variability of the data</td>
+</tr>
+<tr class="even">
+<td>SEM = s/<span class="math inline">\(\sqrt{n}\)</span></td>
+<td>precision of the estimated mean</td>
+<td>confidence intervals, tests</td>
+</tr>
+<tr class="odd">
+<td>95% CI = <span class="math inline">\(\bar{x}\)</span> <span class="math inline">\(\pm t \cdot \text{SEM}\)</span></td>
+<td>uncertainty of the mean</td>
+<td>reporting and comparing estimates</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(R^2\)</span></td>
+<td>fraction of variance explained</td>
+<td>linear models; not meaningful for nonlinear models</td>
+</tr>
+<tr class="odd">
+<td>Adjusted <span class="math inline">\(R^2\)</span></td>
+<td><span class="math inline">\(R^2\)</span> penalized for the number of predictors</td>
+<td>comparing multiple regression models</td>
+</tr>
+<tr class="even">
+<td>RMSE, MAE</td>
+<td>typical prediction error, in the units of the outcome</td>
+<td>linear and nonlinear models</td>
+</tr>
+<tr class="odd">
+<td>AIC, BIC</td>
+<td>fit penalized for complexity (lower is better)</td>
+<td>comparing models fitted to the same data</td>
+</tr>
+<tr class="even">
+<td>F-test for nested models</td>
+<td>whether the extra parameters improve the fit</td>
+<td>e.g.&nbsp;single vs.&nbsp;double exponential</td>
+</tr>
+<tr class="odd">
+<td>AUC-ROC, confusion matrix</td>
+<td>how well a classifier separates the classes</td>
+<td>logistic regression</td>
+</tr>
+<tr class="even">
+<td>Residual plots</td>
+<td>patterns the model misses</td>
+<td>every regression model: look for curvature and changing spread</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="multiple-comparisons" class="level2">
+<h2 class="anchored" data-anchor-id="multiple-comparisons">7. Multiple comparisons</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ANOVA, then a post-hoc test (Tukey or Games–Howell)</td>
+<td>comparing 3 or more groups; never run repeated t-tests</td>
+</tr>
+<tr class="even">
+<td>Bonferroni (<span class="math inline">\(\alpha\)</span> / m)</td>
+<td>a small number of planned comparisons; conservative, so it raises the Type II error rate as m grows</td>
+</tr>
+<tr class="odd">
+<td>MANOVA</td>
+<td>several correlated outcomes; one joint test instead of one ANOVA per outcome</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="the-analysis-workflow-discrete-or-categorical-inputs" class="level2">
+<h2 class="anchored" data-anchor-id="the-analysis-workflow-discrete-or-categorical-inputs">8. The analysis workflow (discrete or categorical inputs)</h2>
+<ol type="1">
+<li>Define the research question and hypotheses.</li>
+<li>Design the experiment: controls, replicates, blocking; use power to choose n.</li>
+<li>Collect the data; remove and document gross errors during the experiment.</li>
+<li>Visualize the data, and transform if necessary.</li>
+<li>Descriptive statistics and error metrics.</li>
+<li>Assess normality. If non-normal, test for outliers (section 3); if any are removed, re-assess normality and variance, but do not detect outliers again.</li>
+<li>Test variances, or use Welch by default; choose the test (section 2).</li>
+<li>Inferential statistics: p-value, <strong>effect size</strong> and confidence interval.</li>
+<li>Visualize the data with the inferential statistics.</li>
+<li>Interpret: statistical <strong>and</strong> practical significance.</li>
+<li>Report methods, results and conclusions, including any removed values.</li>
+</ol>
+<hr>
+</section>
+<section id="key-formulas" class="level2">
+<h2 class="anchored" data-anchor-id="key-formulas">9. Key formulas</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quantity</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sample standard deviation</td>
+<td><span class="math inline">\(s = \sqrt{\frac{1}{n-1}\sum (x_i-\bar{x})^2}\)</span></td>
+</tr>
+<tr class="even">
+<td>SEM</td>
+<td><span class="math inline">\(\text{SEM} = s/\sqrt{n}\)</span></td>
+</tr>
+<tr class="odd">
+<td>95% CI</td>
+<td><span class="math inline">\(\bar{x} \pm t_{0.025,\,n-1}\cdot \text{SEM}\)</span></td>
+</tr>
+<tr class="even">
+<td>Cohen’s d</td>
+<td><span class="math inline">\(d = (\bar{x}_1 - \bar{x}_2)/s_\text{pooled}\)</span></td>
+</tr>
+<tr class="odd">
+<td>Welch t</td>
+<td><span class="math inline">\(t = (\bar{x}_1 - \bar{x}_2)\big/\sqrt{s_1^2/n_1 + s_2^2/n_2}\)</span></td>
+</tr>
+<tr class="even">
+<td>Z-score</td>
+<td><span class="math inline">\(z = (x - \bar{x})/s\)</span></td>
+</tr>
+<tr class="odd">
+<td>LOD / LOQ</td>
+<td><span class="math inline">\(3.3\,\sigma/\text{slope}\)</span> &nbsp;/ &nbsp;<span class="math inline">\(10\,\sigma/\text{slope}\)</span> (<span class="math inline">\(\sigma\)</span> = SD of the blank)</td>
+</tr>
+<tr class="even">
+<td>Half-life (first order)</td>
+<td><span class="math inline">\(t_{1/2} = \ln 2 / k\)</span></td>
+</tr>
+<tr class="odd">
+<td>Bonferroni</td>
+<td><span class="math inline">\(\alpha_\text{corr} = \alpha / m\)</span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="python-quick-reference" class="level2">
+<h2 class="anchored" data-anchor-id="python-quick-reference">10. Python quick reference</h2>
+<p>For looking things up while you work. <strong>The exam does not ask for function names or syntax.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Call</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Descriptive statistics</td>
+<td><code>df.describe()</code>, <code>scipy.stats.sem(...)</code></td>
+</tr>
+<tr class="even">
+<td>t-test</td>
+<td><code>pg.ttest(a, b, paired=..., alternative=..., correction=True)</code> (<code>correction="auto"</code> applies Welch only when n differs)</td>
+</tr>
+<tr class="odd">
+<td>ANOVA and post-hoc</td>
+<td><code>pg.anova(...)</code>, <code>pg.welch_anova(...)</code>, <code>pg.pairwise_tukey(...)</code>, <code>pg.pairwise_gameshowell(...)</code></td>
+</tr>
+<tr class="even">
+<td>Non-parametric</td>
+<td><code>pg.mwu(...)</code>, <code>pg.wilcoxon(...)</code>, <code>pg.kruskal(...)</code></td>
+</tr>
+<tr class="odd">
+<td>Normality and variance</td>
+<td><code>pg.normality(...)</code>, <code>pg.homoscedasticity(..., method=...)</code></td>
+</tr>
+<tr class="even">
+<td>Outliers</td>
+<td><code>pg.madmedianrule(...)</code></td>
+</tr>
+<tr class="odd">
+<td>Effect size</td>
+<td><code>pg.compute_effsize(..., eftype=...)</code></td>
+</tr>
+<tr class="even">
+<td>Correlation</td>
+<td><code>pg.corr(x, y, method="pearson" or "spearman")</code></td>
+</tr>
+<tr class="odd">
+<td>Regression</td>
+<td><code>pg.linear_regression(...)</code>, <code>scipy.optimize.curve_fit(...)</code></td>
+</tr>
+<tr class="even">
+<td>Logistic regression</td>
+<td><code>LogisticRegression()</code> (scikit-learn)</td>
+</tr>
+<tr class="odd">
+<td>Chi-squared</td>
+<td><code>pg.chi2_independence(...)</code></td>
+</tr>
+<tr class="even">
+<td>ANCOVA</td>
+<td><code>smf.ols("y ~ C(group) + covariate", data=df)</code>, then <code>sm.stats.anova_lm(...)</code></td>
+</tr>
+<tr class="odd">
+<td>MANOVA / MANCOVA</td>
+<td><code>MANOVA.from_formula("y1 + y2 ~ group", data=df)</code></td>
+</tr>
+</tbody>
+</table>
 
 
 <script type="ojs-module-contents">
@@ -388,6 +850,7 @@ eyJjb250ZW50cyI6W119
 <script type="vfs-file">
 W10=
 </script>
+</section>
 
 </main> <!-- /main -->
 <script type="ojs-module-contents">

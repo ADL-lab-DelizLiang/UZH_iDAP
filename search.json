@@ -1997,12 +1997,56 @@
   {
     "objectID": "parts/sessions/L24.html",
     "href": "parts/sessions/L24.html",
-    "title": "24. Multivariate Analysis and Dimensionality reduction",
+    "title": "24. Multivariate Analysis",
     "section": "",
-    "text": "Note\n\n\n\nThis session will be released later in the semester.",
+    "text": "Where We Are in the Decision Tree\nSo far, almost every analysis in this course has had one continuous outcome and inputs that were either categorical (ANOVA) or continuous (regression). This session fills the remaining gaps:\nGeneral imports",
     "crumbs": [
       "Advanced Analysis",
-      "<span class='chapter-number'>23</span>  <span class='chapter-title'>24. Multivariate Analysis and Dimensionality reduction</span>"
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>24. Multivariate Analysis</span>"
+    ]
+  },
+  {
+    "objectID": "parts/sessions/L24.html#where-we-are-in-the-decision-tree",
+    "href": "parts/sessions/L24.html#where-we-are-in-the-decision-tree",
+    "title": "24. Multivariate Analysis",
+    "section": "",
+    "text": "Outcome(s)\nInput(s)\nMethod\n\n\n\n\nOne continuous\nOne or more categorical\nANOVA (Session 10)\n\n\nOne continuous\nOne or more continuous\nLinear / multiple regression (Sessions 19–20)\n\n\nOne continuous\nCategorical + continuous\nANCOVA\n\n\nSeveral continuous, analyzed together\nOne or more categorical\nMANOVA\n\n\nSeveral continuous, analyzed together\nCategorical + continuous\nMANCOVA\n\n\n\n\n\n\nDecision tree",
+    "crumbs": [
+      "Advanced Analysis",
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>24. Multivariate Analysis</span>"
+    ]
+  },
+  {
+    "objectID": "parts/sessions/L24.html#statistics",
+    "href": "parts/sessions/L24.html#statistics",
+    "title": "24. Multivariate Analysis",
+    "section": "Statistics",
+    "text": "Statistics\n\nANCOVA\nANCOVA (Analysis of Covariance) combines ANOVA and linear regression. Use it when:\n\nthe outcome is continuous;\none input is categorical (the factor you care about, e.g. acid identity);\nanother input is continuous (a covariate, e.g. pH) that also affects the outcome.\n\nExample: you compare three acids for reaction yield. The runs were not all done at the same pH, and yield drops with pH. If the citric acid runs happened to be done at higher pH, a plain ANOVA mixes the acid effect with the pH effect. ANCOVA estimates the acid effect at a common pH (adjusted means) and removes the pH-related variation from the error term, which usually makes the comparison much more sensitive.\n\n\n\nANCOVA example: reaction yield as a function of acid identity and pH.\n\n\nAssumptions (in addition to the ANOVA assumptions of normal residuals, equal variances and independence):\n\nLinearity: the outcome is linearly related to the covariate within each group.\nHomogeneity of regression slopes: the covariate has the same slope in every group (parallel lines). Check this by fitting the model with a group × covariate interaction: if the interaction is significant, the slopes differ and a standard ANCOVA is not appropriate.\nThe covariate is measured reliably, and is not itself changed by the treatment.\n\nEffect size: \\(\\eta^2\\), as for ANOVA: the share of the total variation in the outcome explained by the factor (\\(\\eta^2\\) = SS_effect / SS_total). Like any \\(\\eta^2\\), it overestimates the effect in small samples.\n\n\n\nMANOVA and MANCOVA\nWhen you measure several continuous outcomes on the same runs and want to analyze them together, use MANOVA (Multivariate ANOVA). With an added continuous covariate, it becomes MANCOVA (Multivariate ANCOVA): MANOVA is to ANOVA what MANCOVA is to ANCOVA.\nExample: you compare three catalyst supports and measure both conversion and selectivity on every run. You could run two separate ANOVAs, but:\n\neach extra test adds another chance of a false positive, so the overall Type I error rate grows (Session 10);\nseparate ANOVAs ignore that the outcomes are correlated (here, high conversion goes with low selectivity).\n\nMANOVA asks one question: does the support affect the outcomes jointly? If it does, follow up with a separate ANOVA for each outcome to see which outcomes differ, then post-hoc tests to see which groups differ.\nReading the output\nMANOVA reports four test statistics:\n\nWilks’ lambda,\nPillai’s trace,\nHotelling-Lawley trace, and\nRoy’s largest root\n\nThey usually agree. When they do not, default to Pillai’s trace because it is the most robust when assumptions are weak or group sizes are unequal. Read its p-value as you would read the p-value of an ANOVA.\nAssumptions (for awareness):\n\nindependent runs,\noutcomes roughly multivariate normal within each group,\nsimilar variances and correlations of the outcomes in every group,\nno strong outliers, and\nenough runs per group (more runs than outcomes).\n\nMANCOVA adds the ANCOVA assumptions for the covariate, including equal slopes.\nWhen not to use MANOVA: when the outcomes are unrelated, or when you care about each outcome as a separate question. Then separate ANOVAs, with a correction for multiple testing if needed, are simpler to interpret.\nThe mathematics for these methods are not covered in this course. For further reading: Applied Multivariate Statistical Analysis by Richard Johnson and Dean Wichern.",
+    "crumbs": [
+      "Advanced Analysis",
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>24. Multivariate Analysis</span>"
+    ]
+  },
+  {
+    "objectID": "parts/sessions/L24.html#python-ancova",
+    "href": "parts/sessions/L24.html#python-ancova",
+    "title": "24. Multivariate Analysis",
+    "section": "Python: ANCOVA",
+    "text": "Python: ANCOVA\n\nThe data\nReaction yield with three acids. The runs were done over a range of pH, and the citric acid runs happened to be at higher pH.\n\n\n\n\n\n\nThe raw mean yields are similar, but the plot shows three roughly parallel lines, with citric acid highest at any given pH.\n\n\nStep 1: What a plain ANOVA would say\n\n\n\n\n\n\nThe ANOVA finds no effect of acid (p ≈ 0.42), because the large pH-related variation is left in the error term, and the higher pH of the citric acid runs hides its advantage.\n\n\nStep 2: Check the homogeneity of slopes\n\n\n\n\n\n\nLook at the C(acid):pH row. Its p-value (≈ 0.64) is well above 0.05, so there is no evidence that the slopes differ. The ANCOVA assumption of parallel slopes is reasonable.\n\n\nStep 3: ANCOVA\n\n\n\n\n\n\nReading the output: once pH is accounted for, the effect of acid is large and clearly significant (p &lt; 0.001, \\(\\eta^2\\) ≈ 0.65: the variation explained by acid, beyond what pH explains, is about two thirds of the total variation in yield). Yield drops by about 5.9 percentage points per pH unit for all three acids. At a common pH, citric acid gives the highest yield and acetic acid the lowest, an ordering the raw means hid. As with ANOVA, a significant factor tells you the groups differ, not which ones: follow up with post-hoc comparisons of the adjusted means.\n\nYour turn! From the adjusted means, by how much does citric acid beat acetic acid at the same pH? Compare this with the difference in their raw means.\n\n\n\n\n\n\n\nUse the same two acid names as in the line above.\n\n\n\n\n\n\n\nNoteClick for an example solution\n\n\n\n\n\nprint(\"Adjusted difference (citric - acetic):\", round(adj[\"citric\"] - adj[\"acetic\"], 2))\nThe raw means suggest the two acids are similar, because the citric acid runs were done at higher pH, where yield is lower. At a common pH, citric acid gives clearly higher yield. This is the main reason to use ANCOVA.",
+    "crumbs": [
+      "Advanced Analysis",
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>24. Multivariate Analysis</span>"
+    ]
+  },
+  {
+    "objectID": "parts/sessions/L24.html#python-manova",
+    "href": "parts/sessions/L24.html#python-manova",
+    "title": "24. Multivariate Analysis",
+    "section": "Python: MANOVA",
+    "text": "Python: MANOVA\n\nThe data\nEighteen supported metal catalysts, six each on silica, alumina and carbon. For every run we measured conversion and selectivity, and we know the metal loading.\n\n\n\n\n\n\nThe two outcomes are strongly negatively correlated (r ≈ −0.93), and the supports sit in different regions of the plot.\n\n\nMANOVA: does the support affect conversion and selectivity jointly?\n\n\n\n\n\n\nAll four statistics agree (Pillai’s trace: p &lt; 0.001). The support affects the two outcomes jointly. Pillai’s trace can be larger than 1; its maximum is the number of outcomes (here 2).\n\n\nFollow-up: one ANOVA per outcome\n\n\n\n\n\n\nBoth outcomes differ between supports. Post-hoc tests (Session 10) would then show which supports differ: carbon gives the highest conversion, alumina the highest selectivity.\n\n\nMANCOVA (optional): adding metal loading as a covariate\n\n\n\n\n\n\nThe support effect remains clear after accounting for metal loading (Pillai’s trace: p &lt; 0.001), and metal loading itself also affects the outcomes (p ≈ 0.02). As with ANCOVA, check that the covariate has similar slopes in every group before relying on this model.\n\n\n\n\n\n\n\nTipKey takeaways\n\n\n\n\nANCOVA: one continuous outcome, one categorical factor plus one continuous covariate. It compares the groups at a common value of the covariate (adjusted means) and removes covariate-related noise, so it can find effects a plain ANOVA misses.\nBefore ANCOVA, check homogeneity of regression slopes (the group × covariate interaction should not be significant), plus linearity and the usual ANOVA assumptions. Report adjusted means and \\(\\eta^2\\).\nMANOVA: several correlated continuous outcomes, one or more categorical factors. One joint test instead of many ANOVAs, which keeps the Type I error rate under control. Report Pillai’s trace.\nMANCOVA: MANOVA plus a continuous covariate.\nAfter a significant MANOVA, follow up with one ANOVA per outcome, then post-hoc tests.",
+    "crumbs": [
+      "Advanced Analysis",
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>24. Multivariate Analysis</span>"
     ]
   },
   {
@@ -2021,7 +2065,106 @@
     "href": "parts/reference_sheet.html",
     "title": "Reference sheet: Choosing a Statistical Test",
     "section": "",
-    "text": "Note\n\n\n\nThis section will be released later in the semester.",
+    "text": "1. The decision tree\nThis page gathers the decision logic and key formulas from across the course in one place. It is recommended as a lookup tool when studying for the exam. You do not need to memorize the formulas or the Python calls; you need to know which method fits which data, what to check first, and how to read the result.\nPlease note that this reference is a general reference and does not discuss some topics that might be seen as “exceptions” that were mentioned in detail in their respective sections.\nflowchart TD\n    A([What is your OUTCOME?]) --&gt; B[One continuous outcome]\n    A --&gt; M[Several continuous outcomes,&lt;br/&gt;analyzed together]\n    A --&gt; C[Categorical outcome]\n\n    B --&gt; D{What are the inputs?}\n    D --&gt;|Categorical groups| E{How many groups?}\n    D --&gt;|Categorical + continuous covariate| AC[ANCOVA]\n    D --&gt;|Continuous| F{Shape of the relationship?}\n\n    E --&gt;|2 groups| E1[t-test]\n    E --&gt;|3 or more groups,&lt;br/&gt;or several factors| E2[ANOVA + post-hoc test]\n\n    F --&gt;|Linear| F1[Linear / multiple regression]\n    F --&gt;|Nonlinear| F2[Nonlinear regression]\n\n    M --&gt;|Categorical inputs| M1[MANOVA]\n    M --&gt;|Categorical + continuous covariate| M2[MANCOVA]\n\n    C --&gt; G{What are the inputs?}\n    G --&gt;|Continuous| G1[Logistic regression]\n    G --&gt;|2 categorical variables| G2[Chi-squared test]\n    G --&gt;|3 or more categorical variables| G3[Log-linear model]",
+    "crumbs": [
+      "Reference",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Reference sheet: Choosing a Statistical Test</span>"
+    ]
+  },
+  {
+    "objectID": "parts/reference_sheet.html#check-the-assumptions-then-choose-the-version-of-the-test",
+    "href": "parts/reference_sheet.html#check-the-assumptions-then-choose-the-version-of-the-test",
+    "title": "Reference sheet: Choosing a Statistical Test",
+    "section": "2. Check the assumptions, then choose the version of the test",
+    "text": "2. Check the assumptions, then choose the version of the test\n\n\n\n\n\n\n\n\nCheck\nHow\nNotes\n\n\n\n\nNormality\nQ-Q plot, Shapiro–Wilk\nShapiro–Wilk is unreliable at very small and very large n: always look at the plot too\n\n\nEqual variances\nBartlett (normal data), Levene (more robust when normality is uncertain)\n\n\n\nIndependence\nFrom the design\nPaired / repeated measurements need paired tests\n\n\n\n\n\n\n\n\n\n\n\n\n\nSituation\n2 independent groups\n2 paired measurements\n3 or more groups\nPost-hoc test after ANOVA\n\n\n\n\nNormal, equal variances, equal n\nt-test\nPaired t-test\nANOVA\nTukey\n\n\nNormal, unequal variances or unequal n\nWelch t-test\nPaired t-test\nWelch ANOVA\nGames–Howell\n\n\nNon-normal\nMann–Whitney U\nWilcoxon signed-rank\nKruskal–Wallis\n\n\n\n\n\nChoose the test before looking at the results. Switching tests to reach significance is p-hacking.",
+    "crumbs": [
+      "Reference",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Reference sheet: Choosing a Statistical Test</span>"
+    ]
+  },
+  {
+    "objectID": "parts/reference_sheet.html#outliers",
+    "href": "parts/reference_sheet.html#outliers",
+    "title": "Reference sheet: Choosing a Statistical Test",
+    "section": "3. Outliers",
+    "text": "3. Outliers\n\nGross errors first. Remove values with a known, documented gross error (for example a recorded balance error or a failed run), ideally while collecting the data. Do not remove values just because they are inconvenient.\nAssess normality. If the data are normal, go on to the variance check.\nIf the data are non-normal, test for outliers. Options: a box plot or Q-Q plot; the inner fences (\\(Q1 − 1.5 × IQR\\), \\(Q3 + 1.5 × IQR\\)); the median absolute deviation (MAD) rule (robust, finds several outliers); Grubbs’ test (one outlier at a time, uses the mean).\nIf you remove a value: re-assess normality and variance, but do not run outlier detection again (that inflates the false discovery rate).\nReport every removed value and the reason.",
+    "crumbs": [
+      "Reference",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Reference sheet: Choosing a Statistical Test</span>"
+    ]
+  },
+  {
+    "objectID": "parts/reference_sheet.html#effect-sizes",
+    "href": "parts/reference_sheet.html#effect-sizes",
+    "title": "Reference sheet: Choosing a Statistical Test",
+    "section": "4. Effect sizes",
+    "text": "4. Effect sizes\nAlways report an effect size with the p-value. The p-value tells you whether an effect is detectable with your data; the effect size tells you how large it is.\n\n\n\n\n\n\n\n\nTest\nEffect size\nNotes\n\n\n\n\nt-test, larger samples (n &gt; ~20 per group)\nCohen’s d\ndifference in means / pooled SD\n\n\nt-test, small samples (typical in chemistry)\nHedges’ g\nCohen’s d with a small-sample correction\n\n\nANOVA, ANCOVA\n\\(\\eta^2\\) (eta-squared) = SS_effect / SS_total\nshare of the total variation explained by the factor; overestimates the effect at small n (\\(\\omega^2\\) corrects this but is not available in many packages)\n\n\nNon-parametric tests\nCLES\nprobability that a random value from A exceeds one from B; 0.5 = no effect\n\n\nChi-squared\nCramér’s V\n\n\n\nCorrelation / regression\nr, \\(R^2\\)",
+    "crumbs": [
+      "Reference",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Reference sheet: Choosing a Statistical Test</span>"
+    ]
+  },
+  {
+    "objectID": "parts/reference_sheet.html#power-and-bayes-factors",
+    "href": "parts/reference_sheet.html#power-and-bayes-factors",
+    "title": "Reference sheet: Choosing a Statistical Test",
+    "section": "5. Power and Bayes factors",
+    "text": "5. Power and Bayes factors\n\nPower (1 − \\(\\beta\\)) is the probability of detecting a true effect of a given size. It depends on sample size, effect size, α and the standard deviation.\nA priori power calculations can be completed before the full confirmatory experiment, to choose the sample size, typically from an exploratory dataset.\nThe 80% power target is a convention, not a rule.\nBayes factor \\(BF_{10}\\) = how much more likely the data are under \\(H_1\\) than under \\(H_0\\). \\(BF_{10}\\) = 10: ten times more likely under \\(H_1\\). \\(BF_{10}\\) = 1: no evidence either way. \\(BF_{10}\\) = 0.1: evidence for \\(H_0\\), which a p-value cannot give.",
+    "crumbs": [
+      "Reference",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Reference sheet: Choosing a Statistical Test</span>"
+    ]
+  },
+  {
+    "objectID": "parts/reference_sheet.html#uncertainty-and-goodness-of-fit",
+    "href": "parts/reference_sheet.html#uncertainty-and-goodness-of-fit",
+    "title": "Reference sheet: Choosing a Statistical Test",
+    "section": "6. Uncertainty and goodness of fit",
+    "text": "6. Uncertainty and goodness of fit\n\n\n\n\n\n\n\n\nMetric\nMeasures\nUse for\n\n\n\n\nStandard deviation (s)\nspread of individual values\ndescribing the variability of the data\n\n\nSEM = s/\\(\\sqrt{n}\\)\nprecision of the estimated mean\nconfidence intervals, tests\n\n\n95% CI = \\(\\bar{x}\\) \\(\\pm t \\cdot \\text{SEM}\\)\nuncertainty of the mean\nreporting and comparing estimates\n\n\n\\(R^2\\)\nfraction of variance explained\nlinear models; not meaningful for nonlinear models\n\n\nAdjusted \\(R^2\\)\n\\(R^2\\) penalized for the number of predictors\ncomparing multiple regression models\n\n\nRMSE, MAE\ntypical prediction error, in the units of the outcome\nlinear and nonlinear models\n\n\nAIC, BIC\nfit penalized for complexity (lower is better)\ncomparing models fitted to the same data\n\n\nF-test for nested models\nwhether the extra parameters improve the fit\ne.g. single vs. double exponential\n\n\nAUC-ROC, confusion matrix\nhow well a classifier separates the classes\nlogistic regression\n\n\nResidual plots\npatterns the model misses\nevery regression model: look for curvature and changing spread",
+    "crumbs": [
+      "Reference",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Reference sheet: Choosing a Statistical Test</span>"
+    ]
+  },
+  {
+    "objectID": "parts/reference_sheet.html#multiple-comparisons",
+    "href": "parts/reference_sheet.html#multiple-comparisons",
+    "title": "Reference sheet: Choosing a Statistical Test",
+    "section": "7. Multiple comparisons",
+    "text": "7. Multiple comparisons\n\n\n\n\n\n\n\nMethod\nUse when\n\n\n\n\nANOVA, then a post-hoc test (Tukey or Games–Howell)\ncomparing 3 or more groups; never run repeated t-tests\n\n\nBonferroni (\\(\\alpha\\) / m)\na small number of planned comparisons; conservative, so it raises the Type II error rate as m grows\n\n\nMANOVA\nseveral correlated outcomes; one joint test instead of one ANOVA per outcome",
+    "crumbs": [
+      "Reference",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Reference sheet: Choosing a Statistical Test</span>"
+    ]
+  },
+  {
+    "objectID": "parts/reference_sheet.html#the-analysis-workflow-discrete-or-categorical-inputs",
+    "href": "parts/reference_sheet.html#the-analysis-workflow-discrete-or-categorical-inputs",
+    "title": "Reference sheet: Choosing a Statistical Test",
+    "section": "8. The analysis workflow (discrete or categorical inputs)",
+    "text": "8. The analysis workflow (discrete or categorical inputs)\n\nDefine the research question and hypotheses.\nDesign the experiment: controls, replicates, blocking; use power to choose n.\nCollect the data; remove and document gross errors during the experiment.\nVisualize the data, and transform if necessary.\nDescriptive statistics and error metrics.\nAssess normality. If non-normal, test for outliers (section 3); if any are removed, re-assess normality and variance, but do not detect outliers again.\nTest variances, or use Welch by default; choose the test (section 2).\nInferential statistics: p-value, effect size and confidence interval.\nVisualize the data with the inferential statistics.\nInterpret: statistical and practical significance.\nReport methods, results and conclusions, including any removed values.",
+    "crumbs": [
+      "Reference",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Reference sheet: Choosing a Statistical Test</span>"
+    ]
+  },
+  {
+    "objectID": "parts/reference_sheet.html#key-formulas",
+    "href": "parts/reference_sheet.html#key-formulas",
+    "title": "Reference sheet: Choosing a Statistical Test",
+    "section": "9. Key formulas",
+    "text": "9. Key formulas\n\n\n\n\n\n\n\nQuantity\nFormula\n\n\n\n\nSample standard deviation\n\\(s = \\sqrt{\\frac{1}{n-1}\\sum (x_i-\\bar{x})^2}\\)\n\n\nSEM\n\\(\\text{SEM} = s/\\sqrt{n}\\)\n\n\n95% CI\n\\(\\bar{x} \\pm t_{0.025,\\,n-1}\\cdot \\text{SEM}\\)\n\n\nCohen’s d\n\\(d = (\\bar{x}_1 - \\bar{x}_2)/s_\\text{pooled}\\)\n\n\nWelch t\n\\(t = (\\bar{x}_1 - \\bar{x}_2)\\big/\\sqrt{s_1^2/n_1 + s_2^2/n_2}\\)\n\n\nZ-score\n\\(z = (x - \\bar{x})/s\\)\n\n\nLOD / LOQ\n\\(3.3\\,\\sigma/\\text{slope}\\)  /  \\(10\\,\\sigma/\\text{slope}\\) (\\(\\sigma\\) = SD of the blank)\n\n\nHalf-life (first order)\n\\(t_{1/2} = \\ln 2 / k\\)\n\n\nBonferroni\n\\(\\alpha_\\text{corr} = \\alpha / m\\)",
+    "crumbs": [
+      "Reference",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Reference sheet: Choosing a Statistical Test</span>"
+    ]
+  },
+  {
+    "objectID": "parts/reference_sheet.html#python-quick-reference",
+    "href": "parts/reference_sheet.html#python-quick-reference",
+    "title": "Reference sheet: Choosing a Statistical Test",
+    "section": "10. Python quick reference",
+    "text": "10. Python quick reference\nFor looking things up while you work. The exam does not ask for function names or syntax.\n\n\n\n\n\n\n\nTask\nCall\n\n\n\n\nDescriptive statistics\ndf.describe(), scipy.stats.sem(...)\n\n\nt-test\npg.ttest(a, b, paired=..., alternative=..., correction=True) (correction=\"auto\" applies Welch only when n differs)\n\n\nANOVA and post-hoc\npg.anova(...), pg.welch_anova(...), pg.pairwise_tukey(...), pg.pairwise_gameshowell(...)\n\n\nNon-parametric\npg.mwu(...), pg.wilcoxon(...), pg.kruskal(...)\n\n\nNormality and variance\npg.normality(...), pg.homoscedasticity(..., method=...)\n\n\nOutliers\npg.madmedianrule(...)\n\n\nEffect size\npg.compute_effsize(..., eftype=...)\n\n\nCorrelation\npg.corr(x, y, method=\"pearson\" or \"spearman\")\n\n\nRegression\npg.linear_regression(...), scipy.optimize.curve_fit(...)\n\n\nLogistic regression\nLogisticRegression() (scikit-learn)\n\n\nChi-squared\npg.chi2_independence(...)\n\n\nANCOVA\nsmf.ols(\"y ~ C(group) + covariate\", data=df), then sm.stats.anova_lm(...)\n\n\nMANOVA / MANCOVA\nMANOVA.from_formula(\"y1 + y2 ~ group\", data=df)",
     "crumbs": [
       "Reference",
       "<span class='chapter-number'>25</span>  <span class='chapter-title'>Reference sheet: Choosing a Statistical Test</span>"

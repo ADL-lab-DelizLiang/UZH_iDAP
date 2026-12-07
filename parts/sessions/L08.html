@@ -452,7 +452,7 @@ window.Quarto = {
 </header>
 
 
-<p>This session introduces the framework of hypothesis testing and, alongside it, how to run the most common test — the <strong>t-test</strong> — in Python with <code>pingouin</code>.</p>
+<p>This session introduces the framework of hypothesis testing and, alongside it, how to run the most common test (the <strong>t-test</strong>) in Python with <code>pingouin</code>.</p>
 <hr>
 <p>General imports for this lecture</p>
 <div>
@@ -460,7 +460,7 @@ window.Quarto = {
 
 </div>
 <script type="pyodide-1-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSdW4gdGhpcyBjZWxsIGZpcnN0IOKAlCBsb2FkcyB0aGUgbGlicmFyaWVzIHVzZWQgaW4gdGhpcyBzZXNzaW9uXG5pbXBvcnQgbWljcm9waXBcbmF3YWl0IG1pY3JvcGlwLmluc3RhbGwoW1wibnVtcHlcIiwgXCJzY2lweVwiLCBcInBhbmRhc1wiLCBcIm1hdHBsb3RsaWJcIiwgXCJzdGF0c21vZGVsc1wiLCBcInNjaWtpdC1sZWFyblwiLCBcInBhbmRhc19mbGF2b3JcIiwgXCJ0YWJ1bGF0ZVwiXSlcbmF3YWl0IG1pY3JvcGlwLmluc3RhbGwoXCJwaW5nb3Vpbj09MC41LjVcIiwgZGVwcz1GYWxzZSlcbmltcG9ydCBwYW5kYXMgYXMgcGRcbmltcG9ydCBtYXRwbG90bGliLnB5cGxvdCBhcyBwbHRcbmltcG9ydCBzZWFib3JuIGFzIHNuc1xuaW1wb3J0IHN0YXRpc3RpY3MgYXMgc3RhdHNcbmltcG9ydCBwaW5nb3VpbiBhcyBwZ1xuZnJvbSBzdGF0c21vZGVscy5zdGF0cy5kZXNjcmlwdGl2ZXN0YXRzIGltcG9ydCBkZXNjcmliZSBhcyBzdGF0c21vZGVsc19kZXNjcmliZVxucHJpbnQoXCJDb21wbGV0ZVwiKSJ9
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSdW4gdGhpcyBjZWxsIGZpcnN0LCBsb2FkcyB0aGUgbGlicmFyaWVzIHVzZWQgaW4gdGhpcyBzZXNzaW9uXG5pbXBvcnQgbWljcm9waXBcbmF3YWl0IG1pY3JvcGlwLmluc3RhbGwoW1wibnVtcHlcIiwgXCJzY2lweVwiLCBcInBhbmRhc1wiLCBcIm1hdHBsb3RsaWJcIiwgXCJzdGF0c21vZGVsc1wiLCBcInNjaWtpdC1sZWFyblwiLCBcInBhbmRhc19mbGF2b3JcIiwgXCJ0YWJ1bGF0ZVwiXSlcbmF3YWl0IG1pY3JvcGlwLmluc3RhbGwoXCJwaW5nb3Vpbj09MC41LjVcIiwgZGVwcz1GYWxzZSlcbmltcG9ydCBwYW5kYXMgYXMgcGRcbmltcG9ydCBtYXRwbG90bGliLnB5cGxvdCBhcyBwbHRcbmltcG9ydCBzZWFib3JuIGFzIHNuc1xuaW1wb3J0IHN0YXRpc3RpY3MgYXMgc3RhdHNcbmltcG9ydCBwaW5nb3VpbiBhcyBwZ1xuZnJvbSBzdGF0c21vZGVscy5zdGF0cy5kZXNjcmlwdGl2ZXN0YXRzIGltcG9ydCBkZXNjcmliZSBhcyBzdGF0c21vZGVsc19kZXNjcmliZVxucHJpbnQoXCJDb21wbGV0ZVwiKSJ9
 </script>
 </div>
 <section id="hypothesis-testing" class="level1">
@@ -761,7 +761,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBjaGFuZ2UgdGhlIFwiX19f
 <li><strong>Two-tailed:</strong> the effect can operate in either direction (example: is A different from B, includes both better or worse?)</li>
 <li><strong>One-tailed:</strong> the effect is being tested in only one direction (example: is A better than B?)</li>
 </ul>
-<p>If you can legitimately simplify from a two-tailed to a one-tailed test, you halve the p-value for the favored direction — because all the rejection region is concentrated in one tail instead of two.</p>
+<p>If you can legitimately simplify from a two-tailed to a one-tailed test, you halve the p-value for the favored direction because all the rejection region is concentrated in one tail instead of two.</p>
 <p>One-tailed tests are only justified when you have a strong scientific reason to test only one direction <em>before</em> seeing the data. The practical guideline: use two-tailed unless the study design explicitly committed to a directional hypothesis from the start.</p>
 <p>If you switch to a one-tailed test after seeing the results of a two-tailed t-test, <em>this is termed</em> <strong><em><font color="red">p-hacking</font></em></strong> (<strong><font color="red">= very, very bad</font></strong>): you are using the data to choose the test, which <strong>invalidates</strong> the conclusions.</p>
 <p><strong>Paired vs.&nbsp;independent:</strong></p>
@@ -812,10 +812,10 @@ Warning
 <p>Statistical significance does not imply practical or scientific significance.</p>
 <ul>
 <li>A statistically significant result with a tiny effect size may be scientifically irrelevant</li>
-<li>A non-significant result does not mean there is no effect — it may mean the study lacked power to detect it</li>
+<li>A non-significant result does not mean there is no effect; it may mean the study lacked power to detect it</li>
 <li>Statistical significance depends on sample size: with enough replicates, even trivially small effects become “significant”</li>
 </ul>
-<p>These limitations motivate the use of <strong>effect sizes</strong> and <strong>power analysis</strong> — the topics of Session 9, where we extend exactly this t-test workflow. The p-value should always be reported with context: sample size, effect size, and the actual numerical p-value (not just a significance symbol).</p>
+<p>These limitations motivate the use of <strong>effect sizes</strong> and <strong>power analysis</strong>; these topics are covered in Session 9, where we extend exactly this t-test workflow. The p-value should always be reported with context: sample size, effect size, and the actual numerical p-value (not just a significance symbol).</p>
 </section>
 <section id="the-fault-in-hypothesis-testing" class="level2">
 <h2 class="anchored" data-anchor-id="the-fault-in-hypothesis-testing">The fault in hypothesis testing</h2>

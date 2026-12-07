@@ -410,7 +410,7 @@ window.Quarto = {
 </header>
 
 
-<p>This session covers <strong>correlation and simple linear regression</strong> — measuring, then modeling, the relationship between two continuous variables — implemented in Python with <code>pingouin</code> and <code>scipy</code>.</p>
+<p>This session covers <strong>correlation and simple linear regression</strong>: measuring, then modeling, the relationship between two continuous variables, implemented in Python with <code>pingouin</code> and <code>scipy</code>.</p>
 <hr>
 <section id="code-set-up" class="level2">
 <h2 class="anchored" data-anchor-id="code-set-up">Code set up</h2>
@@ -532,7 +532,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoieCA9IFswLjk1NiwgMi45NTYs
 <h4 class="anchored" data-anchor-id="residual-analysis">Residual Analysis</h4>
 <p>The residuals must be examined after any regression to verify that the model assumptions are met. The following properties are assumed by simple linear regression. The list also includes how to evaluate these properties.</p>
 <ul>
-<li><strong>Linearity:</strong> residuals should show no systematic pattern when plotted against the input values (or fitted values). A curved pattern indicates non-linearity — a more complex model is needed.</li>
+<li><strong>Linearity:</strong> residuals should show no systematic pattern when plotted against the input values (or fitted values). A curved pattern indicates non-linearity: a more complex model is needed.</li>
 <li><strong>Independence:</strong> assessed at the experimental design stage (are the observations independent?)</li>
 <li><strong>Normality of errors:</strong> Q-Q plot of the residuals should be approximately linear</li>
 <li><strong>Homoscedasticity (equal variance):</strong> the spread of residuals should be consistent across the range of x values</li>
@@ -676,7 +676,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBBZGQgYSBmaWd1cmVcbmZp
 
 </div>
 <script type="pyodide-10-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBDYWxpYnJhdGlvbiBzdGFuZGFyZHNcbmNvbmMgICA9IG5wLmFycmF5KFswLCAxLCAyLCAzLCA0LCA1XSkgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAjIMK1TVxuc2lnbmFsID0gbnAuYXJyYXkoWzAuMDEyLCAwLjIwNSwgMC40MDIsIDAuNTg1LCAwLjgwOCwgMS4wMDFdKSAgICAgIyBhYnNvcmJhbmNlXG5zaWduYWxfdW5rbm93biA9IDAuNTAwXG5cbmZpdCA9IHN0YXRzLmxpbnJlZ3Jlc3MoY29uYywgc2lnbmFsKVxucHJpbnQoZlwiU2xvcGUgKHNlbnNpdGl2aXR5KToge2ZpdC5zbG9wZTouNGZ9IEFVL8K1TVwiKVxucHJpbnQoZlwiSW50ZXJjZXB0OiAgICAgICAgICAge2ZpdC5pbnRlcmNlcHQ6LjRmfSBBVVwiKVxucHJpbnQoZlwiUl4yOiAgICAgICAgICAgICAgICAgIHtmaXQucnZhbHVlKioyOi40Zn1cIilcblxuIyBRdWFudGlmeSB0aGUgdW5rbm93biBieSByZWFycmFuZ2luZyB0aGUgZml0dGVkIGxpbmVcbmNvbmNfdW5rbm93biA9IChzaWduYWxfdW5rbm93biAtIGZpdC5pbnRlcmNlcHQpIC8gZml0LnNsb3BlXG5wcmludChmXCJVbmtub3duIGNvbmNlbnRyYXRpb246IHtjb25jX3Vua25vd246LjNmfSDCtU1cIilcblxuIyBMT0QgLyBMT1Eg4oCUIHVzZSB0aGUgc3RhbmRhcmQgZXJyb3Igb2YgdGhlIGludGVyY2VwdCBhcyB0aGUgYmxhbmsgbm9pc2UgKHNpZ21hKVxuc2lnbWEgPSBmaXQuaW50ZXJjZXB0X3N0ZGVyclxucHJpbnQoZlwiTE9EOiB7My4zICogc2lnbWEgLyBmaXQuc2xvcGU6LjNmfSDCtU1cIilcbnByaW50KGZcIkxPUTogezEwICAqIHNpZ21hIC8gZml0LnNsb3BlOi4zZn0gwrVNXCIpIn0=
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBDYWxpYnJhdGlvbiBzdGFuZGFyZHNcbmNvbmMgICA9IG5wLmFycmF5KFswLCAxLCAyLCAzLCA0LCA1XSkgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAjIMK1TVxuc2lnbmFsID0gbnAuYXJyYXkoWzAuMDEyLCAwLjIwNSwgMC40MDIsIDAuNTg1LCAwLjgwOCwgMS4wMDFdKSAgICAgIyBhYnNvcmJhbmNlXG5zaWduYWxfdW5rbm93biA9IDAuNTAwXG5cbmZpdCA9IHN0YXRzLmxpbnJlZ3Jlc3MoY29uYywgc2lnbmFsKVxucHJpbnQoZlwiU2xvcGUgKHNlbnNpdGl2aXR5KToge2ZpdC5zbG9wZTouNGZ9IEFVL8K1TVwiKVxucHJpbnQoZlwiSW50ZXJjZXB0OiAgICAgICAgICAge2ZpdC5pbnRlcmNlcHQ6LjRmfSBBVVwiKVxucHJpbnQoZlwiUl4yOiAgICAgICAgICAgICAgICAgIHtmaXQucnZhbHVlKioyOi40Zn1cIilcblxuIyBRdWFudGlmeSB0aGUgdW5rbm93biBieSByZWFycmFuZ2luZyB0aGUgZml0dGVkIGxpbmVcbmNvbmNfdW5rbm93biA9IChzaWduYWxfdW5rbm93biAtIGZpdC5pbnRlcmNlcHQpIC8gZml0LnNsb3BlXG5wcmludChmXCJVbmtub3duIGNvbmNlbnRyYXRpb246IHtjb25jX3Vua25vd246LjNmfSDCtU1cIilcblxuIyBMT0QgLyBMT1E6IHVzZSB0aGUgc3RhbmRhcmQgZXJyb3Igb2YgdGhlIGludGVyY2VwdCBhcyB0aGUgYmxhbmsgbm9pc2UgKHNpZ21hKVxuc2lnbWEgPSBmaXQuaW50ZXJjZXB0X3N0ZGVyclxucHJpbnQoZlwiTE9EOiB7My4zICogc2lnbWEgLyBmaXQuc2xvcGU6LjNmfSDCtU1cIilcbnByaW50KGZcIkxPUTogezEwICAqIHNpZ21hIC8gZml0LnNsb3BlOi4zZn0gwrVNXCIpIn0=
 </script>
 </div>
 <!--

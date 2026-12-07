@@ -417,7 +417,7 @@ window.Quarto = {
 </header>
 
 
-<p>This session covers <strong>combining probabilities</strong> and the <strong>Bayesian</strong> view of probability as a degree of belief updated by evidence. The Python introduces <strong>conditional statements</strong> (<code>if</code>/<code>elif</code>/<code>else</code>) — how code makes decisions — along with controlling the display precision of numbers.</p>
+<p>This session covers <strong>combining probabilities</strong> and the <strong>Bayesian</strong> view of probability as a degree of belief updated by evidence. The Python introduces <strong>conditional statements</strong> (<code>if</code>/<code>elif</code>/<code>else</code>), which is how we can input decisions into code makes; along with controlling the display precision of numbers.</p>
 <hr>
 <section id="calculating-probabilities" class="level2">
 <h2 class="anchored" data-anchor-id="calculating-probabilities">Calculating Probabilities</h2>
@@ -443,9 +443,9 @@ window.Quarto = {
 </section>
 <section id="the-bayesian-approach" class="level2">
 <h2 class="anchored" data-anchor-id="the-bayesian-approach">The Bayesian Approach</h2>
-<p>In the frequentist approach (Session 4), probability is the long-run frequency of an event. In the <strong>Bayesian approach</strong>, probability is a <strong>degree of belief</strong> — how strongly one believes a hypothesis to be true, given all available evidence.</p>
+<p>In the frequentist approach (Session 4), probability is the long-run frequency of an event. In the <strong>Bayesian approach</strong>, probability is a <strong>degree of belief</strong>: how strongly one believes a hypothesis to be true, given all available evidence.</p>
 <p>Bayesian statistics provides a framework for <strong>updating beliefs</strong> in light of new data: starting from a prior estimate and producing a revised posterior estimate.</p>
-<p>Brief history: Reverend Thomas Bayes formulated this approach in the mid-1700s. Pierre-Simon Laplace independently arrived at similar conclusions a few years later — a useful reminder of how slowly scientific ideas once spread.</p>
+<p>Brief history: Reverend Thomas Bayes formulated this approach in the mid-1700s. Pierre-Simon Laplace independently arrived at similar conclusions a few years later: a useful reminder of how slowly scientific ideas once spread.</p>
 <hr>
 </section>
 <section id="bayes-theorem" class="level2">
@@ -564,17 +564,17 @@ window.Quarto = {
 <section id="other-approaches-for-awareness" class="level2">
 <h2 class="anchored" data-anchor-id="other-approaches-for-awareness">Other Approaches (for Awareness)</h2>
 <p><strong>Likelihood approach:</strong> focuses on estimation rather than testing. Provides a middle ground between frequentist and Bayesian frameworks. Does not rely on p-values or arbitrary significance thresholds.</p>
-<p><strong>Information-theoretic approach:</strong> focuses on the information content of models. AIC and BIC — covered in Sessions 20 and 21 — are information-theoretic metrics. Uses relative model support rather than absolute significance.</p>
+<p><strong>Information-theoretic approach:</strong> focuses on the information content of models. AIC and BIC (covered in Sessions 20 and 21) are information-theoretic metrics. Uses relative model support rather than absolute significance.</p>
 <hr>
 </section>
 <section id="a-caution-on-misuse-of-probability" class="level2">
 <h2 class="anchored" data-anchor-id="a-caution-on-misuse-of-probability">A Caution on Misuse of Probability</h2>
-<p>Misunderstandings about how probabilities combine have had serious real-world consequences — courts have convicted individuals based on incorrectly combined probabilities where independence was assumed when events were correlated. The principle applies directly to science: always verify that the independence assumption is satisfied before multiplying probabilities together.</p>
+<p>Misunderstandings about how probabilities combine have had serious real-world consequences. Courts have even convicted individuals based on incorrectly combined probabilities where independence was assumed when events were correlated. The principle applies directly to science: always verify that the independence assumption is satisfied before multiplying probabilities together.</p>
 <!--
 FIX or consider
 
 - "Removed slides on Bonferroni and Bernoulli in the interest of time. Consider re-introducing in the future if there is time." (final slide note in deck)
-- Group exercise from slide 6: gene types AB:Ab:aB:ab expected in 9:3:3:1 ratio — calculate probabilities and expected counts from 200 observations.
+- Group exercise from slide 6: gene types AB:Ab:aB:ab expected in 9:3:3:1 ratio; calculate probabilities and expected counts from 200 observations.
 - Science podcast reference on misuse of combined probabilities in medical murder cases: https://www.science.org/content/podcast/bad-stats-overturn-medical-murders-and-linking-allergies-climate-change
 -->
 <hr>
@@ -721,7 +721,7 @@ Tip
 </div>
 <div class="callout-body-container callout-body">
 <p><strong>Why <code>:.Nf</code> and not <code>round()</code>?</strong></p>
-<p><code>round(x, 2)</code> changes the stored value to 2 decimal places — which can introduce floating-point rounding artefacts in subsequent calculations.</p>
+<p><code>round(x, 2)</code> changes the stored value to 2 decimal places, which can introduce floating-point rounding artefacts in subsequent calculations.</p>
 <p><code>f"{x:.2f}"</code> formats only the display. The full-precision value is retained internally, so downstream calculations are unaffected. Use <code>:.Nf</code> whenever you want to control what is <em>shown</em>, not what is <em>stored</em>.</p>
 </div>
 </div>
@@ -749,7 +749,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiYmF0Y2hlcyA9IHtcbiAgICBc
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li>Combine probabilities: AND = × (independent events), OR = + − overlap — always check independence.</li>
+<li>Combine probabilities: AND = × (independent events), OR = + − overlap; always check independence.</li>
 <li>Bayesian probability = degree of belief; update prior → posterior with Bayes’ theorem.</li>
 <li>Base rates matter: a ‘reliable’ test can still yield mostly false positives when prevalence is low.</li>
 <li>This course is primarily frequentist; know enough Bayesian reasoning to read results.</li>

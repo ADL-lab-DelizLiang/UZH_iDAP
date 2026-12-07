@@ -711,7 +711,7 @@ print(median_c2)</code>
 
 </div>
 <script type="pyodide-9-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZGF0YSA9IFszOCwgMjksIDM0LCAzMCwgMzZdXG5cbnByaW50KHB5c3RhdHMuc3RkZXYoZGF0YSkpICAgICAgICAjIHVzZXMgbi0xLCBjb3JyZWN0IGZvciBzYW1wbGVzXG5wcmludChucC5zdGQoZGF0YSkpICAgICAgICAgICAgICAgIyB1c2VzIG4g4oCUIHVuZGVyZXN0aW1hdGVzXG5wcmludChucC5zdGQoZGF0YSwgZGRvZj0xKSkgICAgICAgIyB1c2VzIG4tMSwgY29ycmVjdCBmb3Igc2FtcGxlcyJ9
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZGF0YSA9IFszOCwgMjksIDM0LCAzMCwgMzZdXG5cbnByaW50KHB5c3RhdHMuc3RkZXYoZGF0YSkpICAgICAgICAjIHVzZXMgbi0xLCBjb3JyZWN0IGZvciBzYW1wbGVzXG5wcmludChucC5zdGQoZGF0YSkpICAgICAgICAgICAgICAgIyB1c2VzIG4sIHVuZGVyZXN0aW1hdGVzXG5wcmludChucC5zdGQoZGF0YSwgZGRvZj0xKSkgICAgICAgIyB1c2VzIG4tMSwgY29ycmVjdCBmb3Igc2FtcGxlcyJ9
 </script>
 </div>
 <p><strong>Your turn.</strong> Compute the <strong>sample standard deviation</strong> of <code>c2</code> with numpy, choosing the correct <code>ddof</code>:</p>
@@ -755,8 +755,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZGZbW1wiYzFcIiwgXCJjMlwi
 <section id="error-propagation" class="level2">
 <h2 class="anchored" data-anchor-id="error-propagation">Error Propagation</h2>
 <p>When a calculated result depends on multiple measured quantities, each with their own uncertainty, the uncertainties combine according to specific rules.</p>
-<p><strong>Addition and subtraction</strong> — absolute uncertainties combine in quadrature: <span class="math display">\[\sigma_z = \sqrt{\sigma_a^2 + \sigma_b^2} \quad \text{for} \quad z = a \pm b\]</span></p>
-<p><strong>Multiplication and division</strong> — relative uncertainties combine in quadrature: <span class="math display">\[\frac{\sigma_z}{z} = \sqrt{\left(\frac{\sigma_a}{a}\right)^2 + \left(\frac{\sigma_b}{b}\right)^2} \quad \text{for} \quad z = a \cdot b \;\text{or}\; z = a/b\]</span></p>
+<p><strong>Addition and subtraction</strong>: absolute uncertainties combine in quadrature: <span class="math display">\[\sigma_z = \sqrt{\sigma_a^2 + \sigma_b^2} \quad \text{for} \quad z = a \pm b\]</span></p>
+<p><strong>Multiplication and division</strong>: relative uncertainties combine in quadrature: <span class="math display">\[\frac{\sigma_z}{z} = \sqrt{\left(\frac{\sigma_a}{a}\right)^2 + \left(\frac{\sigma_b}{b}\right)^2} \quad \text{for} \quad z = a \cdot b \;\text{or}\; z = a/b\]</span></p>
 <p><strong>Reporting conventions:</strong> the ± notation carries two significant figures in the uncertainty; parenthetical notation carries one.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
@@ -795,7 +795,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiYSwgc2EgPSA1LjAwLCAwLjA1
 </section>
 <section id="numpy-arrays" class="level2">
 <h2 class="anchored" data-anchor-id="numpy-arrays">Numpy Arrays</h2>
-<p>Alongside the DataFrame, the <strong>numpy array</strong> is the other core structure. The DataFrame is a two dimensional structure (spreadsheet). In contrast, the numpy array can be multidimensional. Arrays hold purely numerical data, are memory-efficient, and support <strong>vectorized</strong> operations (a calculation applied to every element at once). They appear mainly in regression, PCA, and Machine Learning; all of which will be covered in later sessions. Importantly, any DataFrame can be converted to one with <code>.to_numpy()</code>.</p>
+<p>Alongside the DataFrame, the <strong>numpy array</strong> is the other core structure. The DataFrame is a two dimensional structure (spreadsheet). In contrast, the numpy array can be multidimensional. Arrays hold purely numerical data, are memory-efficient, and support <strong>vectorized</strong> operations (a calculation applied to every element at once). They appear mainly in regression, dimensionality reduction, and Machine Learning; all of which will be covered in later sessions. Importantly, any DataFrame can be converted to one with <code>.to_numpy()</code>.</p>
 <div>
 <div id="pyodide-17" class="exercise-cell">
 
@@ -820,7 +820,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiYXJyID0gbnAuYXJyYXkoWzM4
 <li>Precision ≠ accuracy.</li>
 <li>Error types: gross (document and exclude), systematic (impacts accuracy), random (impacts precision).</li>
 <li>Central tendency: mean (sensitive to outliers), median (robust), mode (categorical).</li>
-<li>Sample variance/SD divide by n−1 (Bessel’s correction) — <code>numpy.std</code> needs <code>ddof=1</code>.</li>
+<li>Sample variance/SD divide by n−1 (Bessel’s correction); <code>numpy.std</code> needs <code>ddof=1</code>.</li>
 <li>Error propagation: absolute errors add in quadrature for ±; relative errors for ×/÷.</li>
 <li>In Python, store data in a DataFrame (or array) and summarize it with <code>statistics</code> / <code>numpy</code> / <code>pandas</code>.</li>
 </ul>

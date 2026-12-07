@@ -455,8 +455,8 @@ window.Quarto = {
 <p>A useful mental checklist before writing any code:</p>
 <ol type="1">
 <li><strong>What do I have, and what do I need?</strong></li>
-<li><strong>Is there repetition?</strong> — if you are about to do the same thing many times, write a loop or a comprehension.</li>
-<li><strong>Choose the tool</strong> — a loop, a comprehension, or (later sessions) a function.</li>
+<li><strong>Is there repetition?</strong>: if you are about to do the same thing many times, write a loop or a comprehension.</li>
+<li><strong>Choose the tool</strong>: a loop, a comprehension, or (later sessions) a function.</li>
 <li><strong>Plan in plain language first, then translate to code.</strong></li>
 </ol>
 <p>The tool for repetition is the <strong><code>for</code> loop</strong>. <code>range()</code> generates a sequence of integers the range function can take two or three inputs: start, stop <em>exclusive</em>, and an optional step (in that order).</p>
@@ -497,7 +497,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoieWllbGRfYnlfYmFzZSA9IHtc
 </div>
 <section id="list-comprehension" class="level3">
 <h3 class="anchored" data-anchor-id="list-comprehension">List Comprehension</h3>
-<p>A <strong>list comprehension</strong> builds a list in one readable line — the same loop, compressed:</p>
+<p>A <strong>list comprehension</strong> builds a list in one readable line. Below is an example of the for loop above now represented as a list comphrension:</p>
 <pre><code>[output_expression for item in collection]
 [output_expression for item in collection if condition]</code></pre>
 <p>Converting reaction masses to percent yield (theoretical yield = 1.54 g), the long way and the short way:</p>
@@ -506,7 +506,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoieWllbGRfYnlfYmFzZSA9IHtc
 
 </div>
 <script type="pyodide-5-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoieWllbGRzX2cgPSBbMC41NDYsIDAuNzY1LCAxLjIxLCAwLjY4OSwgMC4zMjEsIDAuNzc1LCAwLjkzMV1cblxuIyBmb3ItbG9vcCB2ZXJzaW9uIChleHBsaWNpdClcbnBlcmNlbnRfeWllbGRzID0gW11cbmZvciBtYXNzIGluIHlpZWxkc19nOlxuICAgIHBlcmNlbnRfeWllbGRzLmFwcGVuZChtYXNzICogMTAwIC8gMS41NClcblxuIyBjb21wcmVoZW5zaW9uIHZlcnNpb24gKGNvbmNpc2UpIOKAlCBpZGVudGljYWwgcmVzdWx0XG5wZXJjZW50X3lpZWxkcyA9IFttYXNzICogMTAwIC8gMS41NCBmb3IgbWFzcyBpbiB5aWVsZHNfZ11cblxucHJpbnQoW2ZcIntwOi4xZn0lXCIgZm9yIHAgaW4gcGVyY2VudF95aWVsZHNdKSJ9
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoieWllbGRzX2cgPSBbMC41NDYsIDAuNzY1LCAxLjIxLCAwLjY4OSwgMC4zMjEsIDAuNzc1LCAwLjkzMV1cblxuIyBmb3ItbG9vcCB2ZXJzaW9uIChleHBsaWNpdClcbnBlcmNlbnRfeWllbGRzID0gW11cbmZvciBtYXNzIGluIHlpZWxkc19nOlxuICAgIHBlcmNlbnRfeWllbGRzLmFwcGVuZChtYXNzICogMTAwIC8gMS41NClcblxuIyBjb21wcmVoZW5zaW9uIHZlcnNpb24gKGNvbmNpc2UpLCBpZGVudGljYWwgcmVzdWx0XG5wZXJjZW50X3lpZWxkcyA9IFttYXNzICogMTAwIC8gMS41NCBmb3IgbWFzcyBpbiB5aWVsZHNfZ11cblxucHJpbnQoW2ZcIntwOi4xZn0lXCIgZm9yIHAgaW4gcGVyY2VudF95aWVsZHNdKSJ9
 </script>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -579,7 +579,7 @@ Tip
 </table>
 <section id="simulating-and-visualizing-distributions" class="level3">
 <h3 class="anchored" data-anchor-id="simulating-and-visualizing-distributions">Simulating and Visualizing Distributions</h3>
-<p>A <strong>histogram</strong> shows the frequency of observations across bins — and “simulate many draws, then count how often each outcome appears” is exactly the frequentist idea, expressed with repetition. We can draw 1000 values from a distribution and plot them:</p>
+<p>A <strong>histogram</strong> shows the frequency of observations across bins. “Simulate many draws, then count how often each outcome appears” is exactly the frequentist idea, expressed with repetition. We can draw 1000 values from a distribution and plot them:</p>
 <div>
 <div id="pyodide-6" class="exercise-cell">
 
@@ -612,7 +612,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiaW1wb3J0IG51bXB5IGFzIG5w
 <li>95% of observations fall within μ ± 2σ</li>
 <li>99.7% of observations fall within μ ± 3σ</li>
 </ul>
-<p>We can <em>check</em> this rule by simulation — draw a large normal sample and count the fraction within each band (probability as a long-run frequency):</p>
+<p>We can <em>check</em> this rule by simulation: draw a large normal sample and count the fraction within each band (probability as a long-run frequency).</p>
 <div>
 <div id="pyodide-7" class="exercise-cell">
 
@@ -624,7 +624,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoieCA9IHJuZy5ub3JtYWwoMCwg
 <p>The 68–95–99.7 rule enables rapid mental estimation of how unusual any observation is. An observation more than 2σ from the mean should occur only 5% of the time by chance. This is precisely the intuition behind the conventional p &lt; 0.05 significance threshold. An observation more than 3σ away is genuinely rare (0.3%), which is why outlier detection methods often use 3σ as a threshold. Knowing these percentages allows you to sanity-check statistical results without software.</p>
 <section id="why-does-the-normal-distribution-dominate" class="level3">
 <h3 class="anchored" data-anchor-id="why-does-the-normal-distribution-dominate">Why does the normal distribution dominate?</h3>
-<p><strong>1. The Central Limit Theorem (CLT):</strong> regardless of the distribution of individual measurements, the distribution of the <em>sample mean</em> approaches normal as sample size increases. This is why parametric tests — which compare means between conditions — work even when raw data are not perfectly normal.</p>
+<p><strong>1. The Central Limit Theorem (CLT):</strong> regardless of the distribution of individual measurements, the distribution of the <em>sample mean</em> approaches normal as sample size increases. This is why parametric tests (which compare means between conditions) work even when raw data are not perfectly normal.</p>
 <p><strong>2. Natural prevalence:</strong> many physical phenomena, particularly measurement errors, are approximately normally distributed.</p>
 <p><strong>3. Mathematical tractability:</strong> the normal distribution has simple, well-studied properties that form the foundation of t-tests, ANOVA, and regression.</p>
 <hr>
@@ -633,8 +633,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoieCA9IHJuZy5ub3JtYWwoMCwg
 <section id="describing-distribution-shape" class="level2">
 <h2 class="anchored" data-anchor-id="describing-distribution-shape">Describing Distribution Shape</h2>
 <p>Two additional metrics describe shape beyond mean and variance:</p>
-<p><strong>Skewness</strong> — how much the distribution leans to one side. Positive skew: long right tail. Negative skew: long left tail. Normal distribution: zero skewness.</p>
-<p><strong>Kurtosis</strong> — the “tailedness”. High kurtosis (leptokurtic): heavy tails, sharp peak. Low kurtosis (platykurtic): light tails, flat peak.</p>
+<p><strong>Skewness</strong>: how much the distribution leans to one side. Positive skew: long right tail. Negative skew: long left tail. Normal distribution: zero skewness.</p>
+<p><strong>Kurtosis</strong>: the “tailedness”. High kurtosis (leptokurtic): heavy tails, sharp peak. Low kurtosis (platykurtic): light tails, flat peak.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../images/statistics/L04/images/slide15_img1.png" class="img-fluid figure-img"></p>
@@ -651,7 +651,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoieCA9IHJuZy5ub3JtYWwoMCwg
 </section>
 <section id="the-students-t-distribution" class="level2">
 <h2 class="anchored" data-anchor-id="the-students-t-distribution">The Student’s t-Distribution</h2>
-<p>The t-distribution resembles the normal distribution but has <strong>heavier tails</strong> (kurtosis) — more probability is assigned to extreme values. Its shape depends on the <strong>degrees of freedom</strong> (df = n − 1).</p>
+<p>The t-distribution resembles the normal distribution but has <strong>heavier tails</strong> (kurtosis), meaning more probability is assigned to extreme values. Its shape depends on the <strong>degrees of freedom</strong> (df = n − 1).</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../images/statistics/L04/images/slide13_img1.png" class="img-fluid figure-img"></p>
@@ -677,7 +677,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoieCA9IHJuZy5ub3JtYWwoMCwg
 <li>Uncontrolled factors introducing structured variability</li>
 <li>Extreme outliers</li>
 </ul>
-<p>When normality cannot be assumed, non-parametric alternatives are required — covered in Session 11.</p>
+<p>When normality cannot be assumed, non-parametric alternatives are required (covered in Session 11).</p>
 <section id="transforming-data" class="level3">
 <h3 class="anchored" data-anchor-id="transforming-data">Transforming Data</h3>
 <p>Sometimes a non-normal variable can be transformed to approximate normality. The most common example is the <strong>log transformation</strong>: if raw data follow a lognormal distribution (right-skewed, positive values only), taking the logarithm produces approximately normal values.</p>
@@ -723,8 +723,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoieCA9IHJuZy5ub3JtYWwoMCwg
 </tr>
 </tbody>
 </table>
-<p><strong>The scaffolding approach</strong> for any non-trivial task: <strong>solve one case → test it → wrap it in a loop → test again → (later) refactor into a function.</strong> This same decompose-and-test habit is exactly what lets you direct — and check — code written by an LLM.</p>
-<p>A worked example combining loops, dictionaries, and f-strings — a molecular-weight calculator with a <strong>nested</strong> loop (outer over compounds, inner over elements):</p>
+<p><strong>The scaffolding approach</strong> for any non-trivial task: <strong>solve one case → test it → wrap it in a loop → test again → (later) refactor into a function.</strong></p>
+<p>A worked example combining loops, dictionaries, and f-strings is below: a molecular-weight calculator with a <strong>nested</strong> loop (outer over compounds, inner over elements).</p>
 <div>
 <div id="pyodide-8" class="exercise-cell">
 
@@ -747,8 +747,8 @@ INSTRUCTOR NOTES (not rendered in the site):
 
 - "Lecture was way too long, removed some of the mathematical explanation and removed the interactive parts – not sure if the latter was the best choice (see how it goes in 2025)."
 - Binomial and Bernoulli distribution slides explicitly removed: "Consider re-introducing in the future if there is time." (final slide note in the deck)
-- Python code for generating distributions included on slide 17 — incorporated as a code block above.
-- CLT alternative POV: 10.3758/s13428-021-01587-5 — same paper cited in L11 on how much normality matters.
+- Python code for generating distributions included on slide 17: incorporated as a code block above.
+- CLT alternative POV: 10.3758/s13428-021-01587-5: same paper cited in L11 on how much normality matters.
 - PILOT NOTE: Python reframed as "Thinking Programmatically: Iteration" per the synchronization plan (iteration taught as the embodiment of programmatic thinking, introduced early). Distribution simulation + a CLT demo tie the iteration to the probability topic. The read_csv example was replaced with inline data (real c1/c2/c3 columns) so cells run in-browser.
 -->
 <hr>

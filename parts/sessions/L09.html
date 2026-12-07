@@ -435,10 +435,10 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSdW4gdGhpcyBjZWxsIGZp
 <p>Consider this result: a p-value &lt; 0.001 (***) comparing an engineered enzyme to its starting material, but looking at the error bars in the figure, the improvement is visually unimpressive.</p>
 <p>How do we contextualize what a p-value means in practice? Four metrics help:</p>
 <ol type="1">
-<li><strong>Fold-change</strong> — the ratio of the two means</li>
-<li><strong>Effect size</strong> — the difference between means, normalized by variability</li>
-<li><strong>Power analysis</strong> — the probability that the test would detect a real effect</li>
-<li><strong>Bayesian statistics</strong> — an alternative framework (covered in Sessions 5 and 14)</li>
+<li><strong>Fold-change</strong>: the ratio of the two means</li>
+<li><strong>Effect size</strong>: the difference between means, normalized by variability</li>
+<li><strong>Power analysis</strong>: the probability that the test would detect a real effect</li>
+<li><strong>Bayesian statistics</strong>: an alternative framework (covered in Sessions 5 and 14)</li>
 </ol>
 <hr>
 <section id="p-values-revisited" class="level2">
@@ -451,7 +451,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSdW4gdGhpcyBjZWxsIGZp
 <figcaption>A study of psychology professors and students found that most agreed with at least one false statement about the meaning of a p-value: <a href="https://www.sciencedirect.com/science/article/pii/S1053535704000927" target="blank">research article</a> and <a href="https://www.sciencenews.org/article/statistical-significance-p-value-null-hypothesis-origins" target="blank">news article</a>.</figcaption>
 </figure>
 </div>
-<p><strong>A p-value is:</strong> The probability of obtaining a test statistic at least as extreme as the one observed, <em>assuming the model — including H₀ and all statistical assumptions — is correct.</em></p>
+<p><strong>A p-value is:</strong> The probability of obtaining a test statistic at least as extreme as the one observed, <em>assuming the model (including H₀ and all statistical assumptions) is correct.</em></p>
 <p><strong>A p-value is NOT:</strong> - The probability that H₀ is true - The probability that the result occurred by chance - A measure of effect size - Sufficient alone to evaluate a result</p>
 <p>The phrase “assuming the model is correct” is important and often overlooked. The p-value reflects not only H₀ but also the assumptions of the test (normality, homoscedasticity, independence), the quality of the data collection, and the choice of test statistic. A small p-value may reflect a true effect, a violated assumption, biased sampling, or all three at once. This is why reporting the full analysis is essential for interpreting a p-value clearly.</p>
 <p>As discussed in the last session, there is a lot of critique of p-values, rightly so. But these methods are pervasive in scientific literature. What can help us interpret and report p-values in a useful and honest way?</p>
@@ -460,7 +460,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSdW4gdGhpcyBjZWxsIGZp
 <h2 class="anchored" data-anchor-id="fold-change">Fold-Change</h2>
 <p>Fold-change is the ratio of the means of two conditions:</p>
 <p><span class="math display">\[\text{Fold-change} = \frac{\bar{x}_{\text{treatment}}}{\bar{x}_{\text{control}}}\]</span></p>
-<p>Example: catalysts A and B yield 220 ± 30 and 340 ± 60 turnover numbers (n = 5). The fold-change is 340/220 ≈ 1.55 — catalyst B gives 55% more turnover.</p>
+<p>Example: catalysts A and B yield 220 ± 30 and 340 ± 60 turnover numbers (n = 5). The fold-change is 340/220 ≈ 1.55; catalyst B gives 55% more turnover.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../images/statistics/L09/images/L09_S10_example.png" class="img-fluid figure-img" width="300"></p>
@@ -639,11 +639,11 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBwb3dlciBhdCB0aGUgY3Vy
 <h2 class="anchored" data-anchor-id="further-reading">Further Reading</h2>
 <p>The following papers address the relationship between p-values, power, and effect sizes in depth:</p>
 <ul>
-<li>10.1080/00031305.2016.1154108 — American Statistical Association statement on p-values</li>
-<li>10.1038/nmeth.4120 — P values and the search for significance</li>
-<li>10.1038/d41586-019-00857-9 — Scientists rise up against statistical significance</li>
-<li>10.1098/rsbl.2019.0174 — What alternatives could fill the power vacuum?</li>
-<li>10.4300/JGME-D-12-00156.1 — Importance of effect size</li>
+<li>10.1080/00031305.2016.1154108: American Statistical Association statement on p-values</li>
+<li>10.1038/nmeth.4120: P values and the search for significance</li>
+<li>10.1038/d41586-019-00857-9: Scientists rise up against statistical significance</li>
+<li>10.1098/rsbl.2019.0174: What alternatives could fill the power vacuum?</li>
+<li>10.4300/JGME-D-12-00156.1: Importance of effect size</li>
 </ul>
 <!-- FIX
 Consider adding:

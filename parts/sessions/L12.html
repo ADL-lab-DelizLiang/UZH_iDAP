@@ -415,7 +415,7 @@ window.Quarto = {
 <p><strong>Legitimate reasons to remove an outlier:</strong> - Gross error (confirmed equipment failure, contamination, transcription error) - Significant reason to believe there was a measurement error at that specific point - The observation is the result of an uncontrolled factor that was identified independently</p>
 <section id="methods-for-identifying-outliers" class="level3">
 <h3 class="anchored" data-anchor-id="methods-for-identifying-outliers">Methods for Identifying Outliers</h3>
-<p><strong>Visual inspection:</strong> histogram or Q-Q plot — look for isolated points far from the main distribution.</p>
+<p><strong>Visual inspection:</strong> histogram or Q-Q plot, look for isolated points far from the main distribution.</p>
 <p><strong>Inner fence method:</strong> <span class="math display">\[\text{Lower fence} = Q1 - 1.5 \times \text{IQR}\]</span> <span class="math display">\[\text{Upper fence} = Q3 + 1.5 \times \text{IQR}\]</span> Points outside these fences are potential outliers. Box plots with whiskers at the fence limits show these automatically.</p>
 <p><strong>Grubbs’ test:</strong> hypothesis test using the mean; applicable for identifying one outlier at a time.</p>
 <p><strong>Median Absolute Deviation (MAD) rule</strong> (<code>pg.madmedianrule(a)</code> in pingouin): uses the median instead of the mean; robust for identifying multiple outliers when the dataset may contain more than one.</p>
@@ -429,7 +429,7 @@ window.Quarto = {
 
 </div>
 <script type="pyodide-1-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSdW4gdGhpcyBjZWxsIGZpcnN0IOKAlCBsb2FkcyB0aGUgbGlicmFyaWVzIHVzZWQgaW4gdGhpcyBzZXNzaW9uXG5pbXBvcnQgbWljcm9waXBcbmF3YWl0IG1pY3JvcGlwLmluc3RhbGwoW1wibnVtcHlcIiwgXCJzY2lweVwiLCBcInBhbmRhc1wiLCBcIm1hdHBsb3RsaWJcIiwgXCJzdGF0c21vZGVsc1wiLCBcInNjaWtpdC1sZWFyblwiLCBcInBhbmRhc19mbGF2b3JcIiwgXCJ0YWJ1bGF0ZVwiXSlcbmF3YWl0IG1pY3JvcGlwLmluc3RhbGwoXCJwaW5nb3Vpbj09MC41LjVcIiwgZGVwcz1GYWxzZSlcbmltcG9ydCBudW1weSBhcyBucFxuaW1wb3J0IHBhbmRhcyBhcyBwZFxuaW1wb3J0IG1hdHBsb3RsaWIucHlwbG90IGFzIHBsdFxuaW1wb3J0IHNlYWJvcm4gYXMgc25zXG5pbXBvcnQgcGluZ291aW4gYXMgcGdcbmltcG9ydCBzdGF0aXN0aWNzIGFzIHN0YXRzIn0=
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSdW4gdGhpcyBjZWxsIGZpcnN0LCBsb2FkcyB0aGUgbGlicmFyaWVzIHVzZWQgaW4gdGhpcyBzZXNzaW9uXG5pbXBvcnQgbWljcm9waXBcbmF3YWl0IG1pY3JvcGlwLmluc3RhbGwoW1wibnVtcHlcIiwgXCJzY2lweVwiLCBcInBhbmRhc1wiLCBcIm1hdHBsb3RsaWJcIiwgXCJzdGF0c21vZGVsc1wiLCBcInNjaWtpdC1sZWFyblwiLCBcInBhbmRhc19mbGF2b3JcIiwgXCJ0YWJ1bGF0ZVwiXSlcbmF3YWl0IG1pY3JvcGlwLmluc3RhbGwoXCJwaW5nb3Vpbj09MC41LjVcIiwgZGVwcz1GYWxzZSlcbmltcG9ydCBudW1weSBhcyBucFxuaW1wb3J0IHBhbmRhcyBhcyBwZFxuaW1wb3J0IG1hdHBsb3RsaWIucHlwbG90IGFzIHBsdFxuaW1wb3J0IHNlYWJvcm4gYXMgc25zXG5pbXBvcnQgcGluZ291aW4gYXMgcGdcbmltcG9ydCBzdGF0aXN0aWNzIGFzIHN0YXRzIn0=
 </script>
 </div>
 <p>Let’s assume that we have already defined our research question and hypotheses, designed our experiment, collected, transformed and visualized our data (below).</p>
@@ -504,7 +504,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoicGcubm9ybWFsaXR5KGRmX2Ns
 eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoicGcuaG9tb3NjZWRhc3RpY2l0eShkZl9jbGVhbiwgbWV0aG9kPVwiYmFydGxldHRcIilcbiMg4oaSIGNob29zZSBhcHByb3ByaWF0ZSB0ZXN0In0=
 </script>
 </div>
-<p><strong>Do NOT detect outliers again</strong> — this would inflate the false discovery rate!</p>
+<p><strong>Do NOT detect outliers again</strong>; this would inflate the false discovery rate!</p>
 <hr>
 </section>
 </section>
@@ -530,7 +530,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoicGcuaG9tb3NjZWRhc3RpY2l0
 <ul>
 <li><strong>Standard normalization</strong>: dividing by a specific reference value meaningful to the domain (e.g.&nbsp;catalytic activity per mg of enzyme)</li>
 <li><strong>Min-max scaling</strong>: rescaling all values to the range [0, 1]: <span class="math inline">\(x' = (x - x_{\min}) / (x_{\max} - x_{\min})\)</span>. Useful for combining variables with different units. Sensitive to outliers.</li>
-<li><strong>Z-score standardization</strong>: subtracting the mean and dividing by the standard deviation: <span class="math inline">\(z = (x - \bar{x}) / s\)</span>. Centers the data at zero with unit variance. Very common in machine learning (preprocessing for PCA, linear regression with multiple inputs).</li>
+<li><strong>Z-score standardization</strong>: subtracting the mean and dividing by the standard deviation: <span class="math inline">\(z = (x - \bar{x}) / s\)</span>. Centers the data at zero with unit variance. Very common in machine learning (preprocessing for dimensionality reduction, linear regression with multiple inputs).</li>
 </ul>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -538,7 +538,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoicGcuaG9tb3NjZWRhc3RpY2l0
 <figcaption>Comparison of Min-max and z-scoring</figcaption>
 </figure>
 </div>
-<p>Z-score standardization is particularly important in PCA (Session 24) because features with larger ranges would otherwise dominate the first principal components.</p>
+<p>Z-score standardization is particularly important in dimensionality reduction (discussed later as an advanced topic) because features with larger ranges would otherwise dominate the first principal components.</p>
 <p>Sometimes, both background subtraction and normalization are necessary to work up a dataset.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -574,7 +574,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZDEgPSBbNTguNDgsIDYwLjYw
 </script>
 </div>
 <p><strong>Z-score standardization</strong></p>
-<p>Rescales data to mean = 0, standard deviation = 1. Often needed before multiple linear regression or PCA if direct comparisons are wanted (later in the semester).</p>
+<p>Rescales data to mean = 0, standard deviation = 1. Often needed before multiple linear regression or dimensionality reduction if direct comparisons are wanted (later in the semester).</p>
 <div>
 <div id="pyodide-10" class="exercise-cell">
 
@@ -607,7 +607,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZmlnLCBheGVzID0gcGx0LnN1
 <ul>
 <li><strong>Background subtraction:</strong> Use when a blank/control measurement captures assay noise that applies equally to all samples.</li>
 <li><strong>Standard normalization:</strong> When a comparison to a known standard is necessary for clear interpretation.</li>
-<li><strong>Z-score standardization:</strong> When comparing/combining variables measured in different units (often the case in PCA or many ML tasks).</li>
+<li><strong>Z-score standardization:</strong> When comparing/combining variables measured in different units (often the case in dimensionality reduction or many ML tasks).</li>
 <li><strong>Min-max scaling:</strong> Use when you need values bounded between 0 and 1 and are not concerned about outlier sensitivity. Sensitive to outliers.</li>
 </ul>
 <hr>
@@ -644,7 +644,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZmlnLCBheGVzID0gcGx0LnN1
 <ul>
 <li>Identify outliers with IQR fences, Grubbs, or the <strong>MAD rule</strong> (robust to multiple outliers / masking).</li>
 <li>Remove outliers only with documented justification; re-check assumptions afterward and do not re-detect.</li>
-<li>Common transforms: background subtraction, min–max scaling, and z-score (required before PCA).</li>
+<li>Common transforms: background subtraction, min–max scaling, and z-score (required before dimensionality reduction if quantitative comparisons are required).</li>
 <li>In Python: <code>pg.madmedianrule(...)</code>, mark with <code>np.nan</code>, then <code>StandardScaler</code> (z-score) or min–max scaling.</li>
 </ul>
 </div>

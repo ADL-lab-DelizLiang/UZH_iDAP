@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-11-30">
+<meta name="dcterms.date" content="2026-12-07">
 
 <title>22. Analysis of Categorical and Discrete Outcomes – Introduction to Data Analytics and Python</title>
 <style>
@@ -397,7 +397,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 30, 2026</p>
+      <p class="date">December 7, 2026</p>
     </div>
   </div>
   
@@ -585,7 +585,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSdW4gdGhpcyBjZWxsIGZp
 <li>Random sampling</li>
 </ul>
 <p><strong>Effect size:</strong> Cramer’s V</p>
-<p><strong>Practical example:</strong> testing whether the distribution of reaction products matches a theoretically predicted stoichiometric ratio.</p>
+<p><strong>Practical example:</strong> testing whether catalyst choice and success/failure are related, using the number of reactions in each category (counts, not yields or amounts).</p>
 <hr>
 </section>
 <section id="log-linear-models" class="level2">
@@ -598,7 +598,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSdW4gdGhpcyBjZWxsIGZp
 <li>Random sampling</li>
 <li>Large datasets with adequate cell frequencies (&gt;5)</li>
 </ul>
-<p><strong>Evaluation:</strong> F-test, AIC, BIC (same as regression model comparison)</p>
+<p><strong>Evaluation:</strong> AIC, BIC, or likelihood-ratio tests (not covered in this course)</p>
 <p>If you have two categorical variables and want to know whether they are independent, use chi-squared. If you have three or more categorical variables and want to model their interactions, log-linear is appropriate. The distinction parallels the t-test vs.&nbsp;ANOVA progression: as the number of groups increases, a more general framework is needed to control error rates and model interactions.</p>
 <hr>
 </section>
